@@ -1,0 +1,35 @@
+{
+  "name": "donnalucata",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --turbopack --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint .",
+    "clean": "rimraf .next .turbo"
+  },
+  "dependencies": {
+    "@repo/ui": "workspace:*",
+    "next": "^15.5.4",
+    "next-intl": "^4.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@repo/config-tailwind": "workspace:*",
+    "@repo/config-ts": "workspace:*",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.5.4",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "rimraf": "^6.0.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.3"
+  }
+}

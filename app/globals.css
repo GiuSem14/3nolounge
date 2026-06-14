@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@repo/config-tailwind/shared.css';
+
+/* Includiamo i sorgenti del pacchetto UI nella scansione delle classi. */
+@source '../../../packages/ui/src';
+
+/*
+ * Donnalucata ha un'unica identità visiva (non usa il sistema multi-tema di
+ * Al Fogher): i token sono definiti staticamente qui. Palette marina e
+ * leggera, coerente con il tono "meno abbottonato" indicato in CLAUDE.md.
+ * I nomi dei token coincidono con quelli usati dal pacchetto @repo/ui.
+ */
+@theme {
+  --color-background: #f7f9fa;
+  --color-foreground: #16282f;
+  --color-primary: #1f6f7e;
+  --color-secondary: #e0c9a6;
+  --color-accent: #e2603f;
+  --color-muted: #6b7d83;
+
+  --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}

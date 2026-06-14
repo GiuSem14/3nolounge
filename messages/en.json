@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "title": "Donnalucata",
+    "description": "Donnalucata: chef Nicolò Treno's new restaurant by the sea in Donnalucata. Light, contemporary Sicilian seafood cuisine."
+  },
+  "HomePage": {
+    "eyebrow": "Donnalucata · opening soon",
+    "title": "The sea, on the table",
+    "subtitle": "Nicolò Treno's cuisine: the same family values, in a lighter, sea-facing key.",
+    "ctaReservations": "Stay updated",
+    "ctaStory": "Find out more"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
+  }
+}

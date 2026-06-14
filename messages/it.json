@@ -1,0 +1,18 @@
+{
+  "Metadata": {
+    "title": "Donnalucata",
+    "description": "Donnalucata: il nuovo ristorante dello chef Nicolò Treno sul mare di Donnalucata. Cucina siciliana marina, leggera e contemporanea."
+  },
+  "HomePage": {
+    "eyebrow": "Donnalucata · prossima apertura",
+    "title": "Il mare, in tavola",
+    "subtitle": "La cucina di Nicolò Treno: gli stessi valori di famiglia, in chiave più leggera e marina.",
+    "ctaReservations": "Resta aggiornato",
+    "ctaStory": "Scopri di più"
+  },
+  "NotFound": {
+    "title": "Pagina non trovata",
+    "description": "La pagina che cerchi non esiste o è stata spostata.",
+    "backHome": "Torna alla home"
+  }
+}
