@@ -17,6 +17,10 @@
   --color-secondary: #e0c9a6;
   --color-accent: #e2603f;
   --color-muted: #6b7d83;
+  --color-primary-foreground: #f7f9fa; /* chiaro sul teal: contrasto AA */
+  --color-secondary-foreground: #16282f; /* scuro sulla sabbia chiara */
+  --color-border: #d9e2e5; /* grigio-azzurro tra background e muted */
+  --color-surface-dark: #10222b; /* blu notte marino */
 
   --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
