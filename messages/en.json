@@ -10,6 +10,15 @@
     "ctaReservations": "Stay updated",
     "ctaStory": "Find out more"
   },
+  "Reservation": {
+    "title": "Reserve a table",
+    "description": "Message us on WhatsApp or give us a call: we answer in person.",
+    "whatsappCta": "Reserve on WhatsApp",
+    "phoneCta": "Call {phone}",
+    "floatingLabel": "Reserve a table on WhatsApp",
+    "whatsappMessage": "Hello 3No! I would like to reserve a table.\n\nName:\nGuests:\nDate:\nTime:\nNotes:",
+    "hoursNote": "We reply during opening hours."
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",
