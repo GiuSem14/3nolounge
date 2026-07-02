@@ -4,7 +4,7 @@ import {setRequestLocale} from 'next-intl/server';
 import {Button, cn, Container, Heading, Section} from '@repo/ui';
 import {Link} from '@/i18n/navigation';
 
-// Home di scaffolding per Donnalucata (contenuti reali in attesa di nome
+// Home di scaffolding per 3No (contenuti reali in attesa di nome
 // definitivo, foto e materiali — vedi CLAUDE.md).
 export default function HomePage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = use(params);

@@ -5,7 +5,7 @@
 @source '../../../packages/ui/src';
 
 /*
- * Donnalucata ha un'unica identità visiva (non usa il sistema multi-tema di
+ * 3No ha un'unica identità visiva (non usa il sistema multi-tema di
  * Al Fogher): i token sono definiti staticamente qui. Palette marina e
  * leggera, coerente con il tono "meno abbottonato" indicato in CLAUDE.md.
  * I nomi dei token coincidono con quelli usati dal pacchetto @repo/ui.
