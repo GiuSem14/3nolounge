@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@repo/config-tailwind/shared.css';
+@import '@repo/config-tailwind/animations.css';
 
 /* Includiamo i sorgenti del pacchetto UI nella scansione delle classi. */
 @source '../../../packages/ui/src';
