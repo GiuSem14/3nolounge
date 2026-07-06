@@ -17,6 +17,8 @@ import type {RestaurantConfig} from '@repo/ui';
  * i dati reali del ristorante.
  */
 export const restaurantConfig: RestaurantConfig = {
+  // 3No non è ancora aperto: dati tutti placeholder. Vedi @repo/ui/guard.
+  isDraft: true,
   identity: {
     // TODO: nome definitivo del ristorante ('3No' è provvisorio).
     name: '3No',
