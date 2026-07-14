@@ -60,6 +60,8 @@ export const restaurantConfig: RestaurantConfig = {
     // TODO: FOTO FAMIGLIA REALE — nessuna immagine ancora in public/ (solo .gitkeep).
     familyImage: '/images/storia/family.webp'
   },
+  // TODO: VETRINA MENÙ — nessun piatto ancora (ristorante non aperto).
+  menu: {dishes: []},
   /*
    * Modulo prenotazione predisposto ma NON montato (ristorante non aperto).
    * Per attivarlo, quando sarà il momento:
