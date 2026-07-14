@@ -54,7 +54,11 @@ export const restaurantConfig: RestaurantConfig = {
   },
   assets: {
     // TODO: HERO REALE — nessuna immagine ancora in public/ (solo .gitkeep).
-    heroImage: '/images/hero/hero-home.webp'
+    heroImage: '/images/hero/hero-home.webp',
+    // TODO: FOTO STORIA REALE — nessuna immagine ancora in public/ (solo .gitkeep).
+    storyImage: '/images/storia/story.webp',
+    // TODO: FOTO FAMIGLIA REALE — nessuna immagine ancora in public/ (solo .gitkeep).
+    familyImage: '/images/storia/family.webp'
   },
   /*
    * Modulo prenotazione predisposto ma NON montato (ristorante non aperto).
