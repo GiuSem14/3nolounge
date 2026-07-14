@@ -62,6 +62,8 @@ export const restaurantConfig: RestaurantConfig = {
   },
   // TODO: VETRINA MENÙ — nessun piatto ancora (ristorante non aperto).
   menu: {dishes: []},
+  // TODO: CANTINA — numero etichette reale da definire.
+  cellar: {labelCount: 0},
   /*
    * Modulo prenotazione predisposto ma NON montato (ristorante non aperto).
    * Per attivarlo, quando sarà il momento:
