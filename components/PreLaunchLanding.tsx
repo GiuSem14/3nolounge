@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {useTranslations} from 'next-intl';
 
 /*
@@ -7,8 +8,10 @@ import {useTranslations} from 'next-intl';
  * espresso dalla CTA (teal con testo chiaro, contrasto AA), mentre i testi
  * restano chiari (il teal come testo sul fondo scuro non passerebbe AA).
  *
- * L'unico sbocco è /qr: link CROSS-TREE (fuori dall'albero [locale]), quindi
- * anchor puro — NON il Link di next-intl, che aggiungerebbe il prefisso locale.
+ * L'unico sbocco è /qr: link CROSS-TREE (fuori dall'albero [locale]). Si usa il
+ * Link di "next/link" PURO — NON il wrapper localizzato di next-intl, che
+ * aggiungerebbe il prefisso locale trasformando /qr in /it/qr (inesistente).
+ * Il next/link puro non localizza l'href: /qr resta /qr.
  */
 export function PreLaunchLanding() {
   const t = useTranslations('PreLaunch');
@@ -27,7 +30,7 @@ export function PreLaunchLanding() {
 
         <p className="font-ui text-primary-foreground/70 text-base">{t('place')}</p>
 
-        <a
+        <Link
           href="/qr"
           className={
             'bg-primary text-primary-foreground hover:bg-primary/90 mt-2 inline-flex h-12 ' +
@@ -37,7 +40,7 @@ export function PreLaunchLanding() {
           }
         >
           {t('cta')}
-        </a>
+        </Link>
       </div>
     </main>
   );
