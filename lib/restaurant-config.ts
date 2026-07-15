@@ -12,15 +12,25 @@ import type {RestaurantConfig} from '@repo/ui';
  * NIENTE `foundedYear` (nuova apertura). Rispetto ad Al Fogher il profilo è
  * più marino e leggero.
  *
- * ⚠️ QUASI TUTTO È PLACEHOLDER (vedi i TODO): nome definitivo, foto/hero,
- * social, orari, indirizzo, mappa, numeri. NON attivare finché non arrivano
- * i dati reali del ristorante.
+ * ⚠️ STATO DATI (in aggiornamento man mano che Nicolò conferma):
+ *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, Instagram.
+ *  ✗ ANCORA PLACEHOLDER (vedi i TODO): orari, mappa/come-arrivare, menù,
+ *    cantina, email, foto/hero.
+ * Con `preLaunch: true` il sito resta in holding (solo /qr + landing "prossima
+ * apertura"): i dati non pronti NON sono esposti e la guard di build sospende il
+ * blocco anti-placeholder. All'apertura, completati i campi sopra: preLaunch:
+ * false + isDraft: false.
  */
 export const restaurantConfig: RestaurantConfig = {
-  // 3No non è ancora aperto: dati tutti placeholder. Vedi @repo/ui/guard.
+  // 3No non è ancora aperto: diversi dati sono ancora placeholder. Vedi @repo/ui/guard.
   isDraft: true,
+  // Pre-apertura: sito in holding (solo /qr + landing "prossima apertura").
+  // La guard sospende il blocco anti-placeholder; check-config continua a
+  // elencare i todo. All'apertura: preLaunch: false + isDraft: false.
+  preLaunch: true,
   identity: {
-    // TODO: nome definitivo del ristorante ('3No' è provvisorio).
+    // Nome visualizzato confermato: '3No' (mai '3No Lounge' — 'lounge' vive
+    // solo in dominio e handle Instagram, non nel brand a schermo).
     name: '3No',
     locality: 'Donnalucata'
     // Nessun foundedYear: nuova apertura.
@@ -34,15 +44,17 @@ export const restaurantConfig: RestaurantConfig = {
     {id: 'reserve', anchor: '#prenota', inNav: false}
   ],
   social: {
-    // TODO: profili social reali (Instagram/Facebook) appena disponibili.
+    // Handle Instagram reale ('lounge' vive qui e nel dominio, non nel brand a schermo).
+    instagram: 'https://instagram.com/3no.lounge'
+    // TODO: eventuale profilo Facebook, se disponibile.
   },
   hours: {
     // TODO: ORARI REALI — vuoto = nessun servizio dichiarato (ristorante non ancora aperto).
   },
   address: {
-    // TODO: INDIRIZZO REALE — via e CAP esatti da confermare a Donnalucata (RG).
-    street: 'TODO — via e civico',
-    postalCode: '97010',
+    // Indirizzo reale: dentro lo Zafran Boutique Hotel a Donnalucata (RG).
+    street: 'Via Luigi Pirandello 47 — Zafran Boutique Hotel',
+    postalCode: '97018',
     locality: 'Donnalucata',
     region: 'RG',
     country: 'IT'
@@ -77,17 +89,16 @@ export const restaurantConfig: RestaurantConfig = {
   reservation: {
     location: {
       id: 'donnalucata',
-      // TODO: nome definitivo del ristorante.
       name: '3No',
-      // TODO: numero WhatsApp reale (solo cifre con prefisso, senza '+').
-      // Da chiedere: sarà un account WhatsApp Business?
-      whatsappPhone: '390000000000',
+      // 3No NON usa WhatsApp Business: numero vuoto e canale disattivato (channels).
+      whatsappPhone: '',
       phone: {
-        // TODO: numero di telefono reale.
-        e164: '+390000000000',
-        display: '+39 000 000 0000'
+        // Numero di telefono reale.
+        e164: '+393773790834',
+        display: '377 379 0834'
       }
     },
-    channels: ['whatsapp', 'phone']
+    // Solo telefono: WhatsApp non offerto (vedi whatsappPhone vuoto sopra).
+    channels: ['phone']
   }
 };
