@@ -10,6 +10,13 @@
     "ctaReservations": "Stay updated",
     "ctaStory": "Find out more"
   },
+  "PreLaunch": {
+    "metaTitle": "3No · Opening soon",
+    "title": "Opening soon",
+    "hero": "The sea, on the table",
+    "place": "Donnalucata — Zafran Boutique Hotel",
+    "cta": "Contacts & reservations"
+  },
   "Reservation": {
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",
