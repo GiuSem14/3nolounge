@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+/* Scansione delle classi usate nelle pagine della /qr (relativa a questo file). */
+@source './';
+
+/*
+ * Stile STANDALONE della /qr — indipendente dai token del sito (globals.css) e
+ * dal sistema multi-tema di Al Fogher. Palette marina scura, mood "lounge
+ * notturno", accento teal. I nomi dei token sono namespaced `qr-*` per non
+ * collidere con quelli del sito.
+ */
+@theme {
+  --color-qr-bg: #0a1c22; /* fondo marino profondo */
+  --color-qr-surface: #12303a; /* bottoni secondari */
+  --color-qr-fg: #eaf4f4; /* testo chiaro (contrasto AA sul fondo) */
+  --color-qr-muted: #8fb0b3; /* testo attenuato */
+  --color-qr-teal: #2dd4bf; /* accento teal (CTA primaria) */
+  --color-qr-teal-fg: #04231f; /* testo scuro sul teal: contrasto AA */
+  --color-qr-border: #1e4652; /* bordo dei bottoni secondari */
+
+  --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
