@@ -37,11 +37,11 @@ export const restaurantConfig: RestaurantConfig = {
   },
   // Ordine di rendering/navigazione. Niente wines. reserve fuori dalla nav.
   sections: [
-    {id: 'menu', anchor: '#menu'},
-    {id: 'story', anchor: '#storia'},
-    {id: 'events', anchor: '#eventi'},
-    {id: 'contact', anchor: '#contatti'},
-    {id: 'reserve', anchor: '#prenota', inNav: false}
+    {id: 'menu', href: '#menu'},
+    {id: 'story', href: '#storia'},
+    {id: 'events', href: '#eventi'},
+    {id: 'contact', href: '#contatti'},
+    {id: 'reserve', href: '#prenota', inNav: false}
   ],
   social: {
     // Handle Instagram reale ('lounge' vive qui e nel dominio, non nel brand a schermo).
@@ -72,8 +72,11 @@ export const restaurantConfig: RestaurantConfig = {
     // TODO: FOTO FAMIGLIA REALE — nessuna immagine ancora in public/ (solo .gitkeep).
     familyImage: '/images/storia/family.webp'
   },
-  // TODO: VETRINA MENÙ — nessun piatto ancora (ristorante non aperto).
-  menu: {dishes: []},
+  // TODO: MENÙ — portate, piatti e foto vetrina reali da definire (ristorante
+  // non ancora aperto). Elenco vuoto = niente da mostrare. Quando ci sarà un
+  // menù vero, 3No può seguire Al Fogher: pagina dedicata con
+  // `sections: [{id: 'menu', href: '/menu'}]` invece dell'ancora '#menu'.
+  menu: {courses: []},
   // TODO: CANTINA — numero etichette reale da definire.
   cellar: {labelCount: 0},
   /*
