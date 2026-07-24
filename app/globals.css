@@ -7,21 +7,34 @@
 
 /*
  * 3No ha un'unica identità visiva (non usa il sistema multi-tema di
- * Al Fogher): i token sono definiti staticamente qui. Palette marina e
- * leggera, coerente con il tono "meno abbottonato" indicato in CLAUDE.md.
+ * Al Fogher): i token sono definiti staticamente qui. Mare ed estate —
+ * bianco e azzurro, coerente con il tono "meno abbottonato" di CLAUDE.md.
  * I nomi dei token coincidono con quelli usati dal pacchetto @repo/ui.
  */
 @theme {
-  --color-background: #f7f9fa;
+  --color-background: #f7f9fa; /* bianco sporco */
   --color-foreground: #16282f;
-  --color-primary: #1f6f7e;
-  --color-secondary: #e0c9a6;
-  --color-accent: #e2603f;
-  --color-muted: #6b7d83;
-  --color-primary-foreground: #f7f9fa; /* chiaro sul teal: contrasto AA */
+  --color-primary: #1b6e86; /* teal-azzurro profondo — 5,5:1 su background (AA) */
+  --color-primary-foreground: #f7f9fa;
+  --color-secondary: #e0c9a6; /* sabbia */
   --color-secondary-foreground: #16282f; /* scuro sulla sabbia chiara */
+  --color-accent: #e2603f; /* corallo */
+  --color-muted: #6b7d83;
   --color-border: #d9e2e5; /* grigio-azzurro tra background e muted */
   --color-surface-dark: #10222b; /* blu notte marino */
+
+  /*
+   * Azzurro chiaro: SOLO fondali e fasce (bg-sky), MAI testo su bianco —
+   * su --color-background sta a 1,2:1, illeggibile. Sopra `sky` invece
+   * passano sia foreground (11,8:1) sia primary (4,5:1).
+   *
+   * Token LOCALE dell'app, non del contratto di tema condiviso: nessun
+   * componente di @repo/ui lo usa, e aggiungerlo a ThemeColors obbligherebbe
+   * i tre temi di Al Fogher a inventarsi un azzurro che non gli serve.
+   * Se un giorno un componente condiviso ne avesse bisogno, allora va
+   * promosso in packages/ui/src/theme (ThemeColors + tokens.ts).
+   */
+  --color-sky: #cfe7ef;
 
   --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -33,3 +46,87 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-body);
 }
+
+/*
+ * ─── LUCE DELLE FASCE — trattamento "onda" ──────────────────────────────────
+ *
+ * Scelto fra due (l'altro, "sereno", alternava solo background e sky ed è stato
+ * rimosso). I fondali scendono dal chiaro al caldo lungo la pagina: apertura e
+ * capitolo 01 sull'azzurro, 02 sul bianco, 03 su una sabbia tenue, 04 e i
+ * contatti su una sabbia più calda. La pagina "tramonta" scorrendo.
+ *
+ * Non tocca i token del brand: i colori restano quelli sopra, cambia solo QUALE
+ * token riceve ciascuna fascia. Nessun colore nuovo — solo background, sky e
+ * secondary, quest'ultimo diluito nel background con color-mix (equivalente a
+ * una variante di opacità, ma senza trasparenza, così il fondale resta opaco).
+ *
+ * Le fasce si agganciano a `data-band` sui wrapper di HomeContent, non agli id
+ * delle sezioni: gli id sono ancore di navigazione e possono cambiare, la
+ * posizione nella progressione no. Ordine in pagina:
+ *   01 menù → 02 chef → 03 storia → [prenota] → 04 locale → contatti
+ *
+ * Le regole non hanno più il prefisso `[data-variant]`: essendo rimasto un solo
+ * trattamento, valgono sempre. L'attributo su <html> resta come registro della
+ * scelta (vedi app/[locale]/layout.tsx), ma non è più ciò che le attiva.
+ */
+[data-band='01'] {
+  background-color: var(--color-sky);
+}
+[data-band='02'] {
+  background-color: var(--color-background);
+}
+[data-band='03'] {
+  /* sabbia tenue: primo accenno di calore */
+  background-color: color-mix(in srgb, var(--color-secondary) 28%, var(--color-background));
+}
+[data-band='04'],
+[data-band='contatti'] {
+  /*
+   * Sabbia più calda: la chiusura della pagina. Il 45% NON è un valore
+   * arbitrario, è il tetto imposto dal contrasto: gli occhielli di sezione sono
+   * `primary` (#1b6e86) su questo fondale, e più sabbia si aggiunge più il
+   * fondale si scurisce verso il teal. Misurato: 45% → 4,57:1 (AA per testo
+   * piccolo è 4,5:1), 50% → 4,49:1, 55% → 4,40:1. Sopra il 48% l'occhiello
+   * non è più conforme.
+   * Se serve una chiusura più calda, va scurito PRIMA `--color-primary`, non
+   * alzata la percentuale qui.
+   */
+  background-color: color-mix(in srgb, var(--color-secondary) 45%, var(--color-background));
+}
+
+/*
+ * ─── MARCHIO NELL'HEADER ────────────────────────────────────────────────────
+ *
+ * Il trattamento scelto è il LOCKUP completo (lampada + wordmark); l'alternativa
+ * col solo wordmark è stata rimossa, con i suoi due SVG. Resta un solo asse:
+ *
+ *   QUALE colore — `data-solid` sul tag <header> (lo espone il componente
+ *   condiviso di @repo/ui). Header trasparente sopra l'hero scuro → marchio
+ *   chiaro; header solido dopo lo scroll → marchio scuro. Il cambio segue la
+ *   stessa transizione dello sfondo, quindi i due si muovono insieme.
+ *
+ * Vale solo dentro <header>: il footer riceve la propria immagine già scelta
+ * (sta sempre su surface-dark) senza queste classi, quindi nessuna regola lo
+ * tocca.
+ */
+header[data-solid='true'] .rt-logo-chiaro {
+  display: none;
+}
+header[data-solid='false'] .rt-logo-scuro {
+  display: none;
+}
+
+/*
+ * ─── APERTURA ───────────────────────────────────────────────────────────────
+ *
+ * Trattamento scelto: "attuale" — hero a 100vh con immagine ferma, cioè quello
+ * che il componente Hero fa da sé. Non serve nessuna regola qui.
+ *
+ * L'alternativa "onda" (hero a 130vh, parallasse guidato da JS e sezione 01 che
+ * risaliva sul bagnasciuga) è stata rimossa insieme al suo componente
+ * HeroParallax. Se un giorno la si volesse riprendere, il punto delicato era
+ * questo: con `object-fit: cover` l'eccedenza dell'immagine sta nel CONTENUTO
+ * dipinto, non nella scatola dell'<img>, quindi per traslarla senza scoprire il
+ * bordo serviva una scatola più alta dell'hero — e `next/image` con `fill`
+ * scrive top/height inline, che vince sul foglio di stile.
+ */
