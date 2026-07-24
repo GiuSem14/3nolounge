@@ -17,7 +17,141 @@
     "place": "Donnalucata — Zafran Boutique Hotel",
     "cta": "Contatti e prenotazioni"
   },
+  "Nav": {
+    "menu": "Menù",
+    "chef": "Lo chef",
+    "story": "La cucina",
+    "venue": "Il locale",
+    "reviews": "Recensioni",
+    "contact": "Contatti"
+  },
+  "Cta": {
+    "reserve": "Prenota"
+  },
+  "Header": {
+    "home": "3No — torna alla home",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "instagram": "Seguici su Instagram",
+    "switchLanguage": "Cambia lingua",
+    "mainNav": "Navigazione principale"
+  },
+  "Carousel": {
+    "region": "Galleria fotografica",
+    "previous": "Foto precedente",
+    "next": "Foto successiva",
+    "goToImage": "Vai alla foto {n}"
+  },
+  "Hero": {
+    "imageAlt": "Un piatto di gamberi rossi crudi tenuto sopra il pelo dell'acqua, controluce sul mare di Donnalucata.",
+    "locationLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "Cucina di mare a due passi dalla spiaggia, con la stessa ospitalità di famiglia.",
+    "ctaPrimary": "Prenota un tavolo",
+    "ctaSecondary": "La nostra cucina"
+  },
+  "Menu": {
+    "eyebrow": "In cucina",
+    "title": "Quello che portiamo in tavola",
+    "intro": "Il pescato del giorno, le verdure degli orti iblei, le paste fatte in casa. La carta cambia con quello che il mare e la stagione permettono.",
+    "gallery": {
+      "alici-limone": {
+        "alt": "Filetti di alice marinati disposti a raggiera su un piatto bianco, con spicchi di limone e olive."
+      },
+      "zuppa-legumi": {
+        "alt": "Zuppa di legumi in una ciotola di coccio, con crostini di pane e scaglie di formaggio."
+      },
+      "nigiri-gambero": {
+        "alt": "Bocconi di riso con gambero rosso crudo su un piatto rettangolare azzurro."
+      },
+      "primo-pomodoro": {
+        "alt": "Piatto di pesce con pomodorini a pezzi, visto dall'alto su una tovaglietta azzurra."
+      }
+    }
+  },
+  "Chef": {
+    "eyebrow": "Lo chef",
+    "title": "Nicolò Treno",
+    "body": [
+      "Cresciuto tra la sala e la cucina di Al Fogher, il ristorante di famiglia a Piazza Armerina, dove ha imparato il mestiere accanto al padre Angelo.",
+      "A Donnalucata porta la stessa idea di ospitalità, alleggerita: meno formalità, più mare, piatti che si spiegano da soli.",
+      "Lavora con i pescatori del posto e con gli orti dell'entroterra: quello che si cucina si decide la mattina, quando si vede cosa è arrivato."
+    ],
+    "images": {
+      "nicolo-pomodorini": {
+        "alt": "Nicolò Treno in polo bianca 3No taglia pomodorini al banco della cucina, tra ciotole di verdure e basilico."
+      }
+    }
+  },
+  "Story": {
+    "eyebrow": "La cucina",
+    "title": "Il mare come dispensa",
+    "statement": ["Togliere,", "non aggiungere"],
+    "lines": [
+      "Il pescato arriva dalle barche che rientrano all'alba, a poche centinaia di metri.",
+      "Cotture brevi e condimenti misurati: nel piatto resta il sapore del mare."
+    ],
+    "gallery": {
+      "piatto-salmone-cucina": {
+        "alt": "Il piatto di salmone marinato rifinito al banco della cucina, con una ciotolina di salsa verde accanto."
+      },
+      "pesce-lime-mortaio": {
+        "alt": "Mani che pestano nel mortaio di marmo sopra un pesce intero adagiato in una teglia con l'olio."
+      },
+      "formaggio-tagliere": {
+        "alt": "Un coltello affetta sottile una forma di formaggio fresco su un tagliere di legno."
+      },
+      "triglie-tagliere": {
+        "alt": "Due triglie appena pescate tenute in mano sopra il tagliere blu."
+      }
+    }
+  },
+  "Venue": {
+    "eyebrow": "Gli spazi",
+    "title": "Il locale",
+    "intro": "Sale chiare dentro lo Zafran Boutique Hotel e una terrazza che d'estate guarda il lungomare.",
+    "gallery": {
+      "terrazza-lungomare": {
+        "alt": "Il cancello aperto della terrazza sulla passeggiata di Donnalucata, con il mare e la scogliera sullo sfondo."
+      },
+      "tavolo-coppia-mare": {
+        "alt": "Due ospiti a pranzo a un tavolo della terrazza, con il mare alle spalle."
+      },
+      "brindisi-terrazza": {
+        "alt": "Brindisi con calici di vino bianco sopra un tavolo apparecchiato in terrazza."
+      }
+    }
+  },
+  "Reviews": {
+    "eyebrow": "Dicono di noi",
+    "title": "Le parole dei nostri ospiti",
+    "aggregate": "{rating, number} · {count, number} recensioni su Google",
+    "cta": "Leggi tutte su Google",
+    "cardRatingLabel": "Valutazione {rating} su 5",
+    "items": {}
+  },
+  "Contact": {
+    "eyebrow": "Contatti",
+    "title": "Dove trovarci",
+    "intro": "Siamo dentro lo Zafran Boutique Hotel, a Donnalucata. Per un tavolo, meglio chiamare.",
+    "addressTitle": "Dove siamo",
+    "directions": "Come arrivare",
+    "hoursTitle": "Orari",
+    "closed": "Chiuso",
+    "contactTitle": "Contatti",
+    "call": "Chiama {phone}",
+    "email": "Scrivici",
+    "mapTitle": "Mappa — come raggiungere 3No"
+  },
+  "Footer": {
+    "brandLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "Il mare, in tavola.",
+    "contactTitle": "Contatti",
+    "navTitle": "Naviga",
+    "socialTitle": "Seguici",
+    "copyright": "© {year} 3No. Tutti i diritti riservati."
+  },
   "Reservation": {
+    "eyebrow": "Prenotazioni",
     "title": "Prenota un tavolo",
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",
     "whatsappCta": "Prenota su WhatsApp",

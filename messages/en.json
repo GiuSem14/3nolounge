@@ -17,7 +17,141 @@
     "place": "Donnalucata — Zafran Boutique Hotel",
     "cta": "Contacts & reservations"
   },
+  "Nav": {
+    "menu": "Menu",
+    "chef": "The chef",
+    "story": "Our cooking",
+    "venue": "The place",
+    "reviews": "Reviews",
+    "contact": "Contacts"
+  },
+  "Cta": {
+    "reserve": "Book"
+  },
+  "Header": {
+    "home": "3No — back to home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "instagram": "Follow us on Instagram",
+    "switchLanguage": "Change language",
+    "mainNav": "Main navigation"
+  },
+  "Carousel": {
+    "region": "Photo gallery",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goToImage": "Go to photo {n}"
+  },
+  "Hero": {
+    "imageAlt": "A plate of raw red prawns held above the water's edge, backlit against the sea at Donnalucata.",
+    "locationLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "Seafood cooking a few steps from the beach, with the same family welcome.",
+    "ctaPrimary": "Book a table",
+    "ctaSecondary": "Our cooking"
+  },
+  "Menu": {
+    "eyebrow": "In the kitchen",
+    "title": "What we bring to the table",
+    "intro": "The day's catch, vegetables from the Iblei gardens, pasta made in house. The menu changes with what the sea and the season allow.",
+    "gallery": {
+      "alici-limone": {
+        "alt": "Marinated anchovy fillets fanned out on a white plate, with lemon wedges and olives."
+      },
+      "zuppa-legumi": {
+        "alt": "Pulse soup in an earthenware bowl, with croutons and shavings of cheese."
+      },
+      "nigiri-gambero": {
+        "alt": "Rice bites topped with raw red prawn on a rectangular light blue plate."
+      },
+      "primo-pomodoro": {
+        "alt": "A fish dish with chopped cherry tomatoes, seen from above on a light blue mat."
+      }
+    }
+  },
+  "Chef": {
+    "eyebrow": "The chef",
+    "title": "Nicolò Treno",
+    "body": [
+      "He grew up between the dining room and the kitchen of Al Fogher, the family restaurant in Piazza Armerina, learning the craft alongside his father Angelo.",
+      "In Donnalucata he brings the same idea of hospitality, made lighter: less formality, more sea, dishes that explain themselves.",
+      "He works with local fishermen and with inland vegetable gardens: what gets cooked is decided in the morning, once you see what has come in."
+    ],
+    "images": {
+      "nicolo-pomodorini": {
+        "alt": "Nicolò Treno in a white 3No polo shirt slicing cherry tomatoes at the kitchen bench, among bowls of vegetables and basil."
+      }
+    }
+  },
+  "Story": {
+    "eyebrow": "The kitchen",
+    "title": "The sea as a pantry",
+    "statement": ["Take away,", "don't add"],
+    "lines": [
+      "The catch comes off the boats that return at dawn, a few hundred metres away.",
+      "Short cooking times, measured seasoning: what stays on the plate is the sea."
+    ],
+    "gallery": {
+      "piatto-salmone-cucina": {
+        "alt": "The marinated salmon dish finished at the kitchen bench, with a small bowl of green sauce beside it."
+      },
+      "pesce-lime-mortaio": {
+        "alt": "Hands working a marble mortar above a whole fish resting in an oiled baking dish."
+      },
+      "formaggio-tagliere": {
+        "alt": "A knife slicing a fresh cheese into thin shavings on a wooden board."
+      },
+      "triglie-tagliere": {
+        "alt": "Two freshly caught red mullets held in hand above the blue board."
+      }
+    }
+  },
+  "Venue": {
+    "eyebrow": "The spaces",
+    "title": "The place",
+    "intro": "Bright rooms inside the Zafran Boutique Hotel and a terrace that looks onto the seafront in summer.",
+    "gallery": {
+      "terrazza-lungomare": {
+        "alt": "The open gate of the terrace onto the Donnalucata promenade, with the sea and the rocks beyond."
+      },
+      "tavolo-coppia-mare": {
+        "alt": "Two guests at lunch at a terrace table, with the sea behind them."
+      },
+      "brindisi-terrazza": {
+        "alt": "A toast with glasses of white wine over a laid table on the terrace."
+      }
+    }
+  },
+  "Reviews": {
+    "eyebrow": "What people say",
+    "title": "In our guests' words",
+    "aggregate": "{rating, number} · {count, number} reviews on Google",
+    "cta": "Read them all on Google",
+    "cardRatingLabel": "Rated {rating} out of 5",
+    "items": {}
+  },
+  "Contact": {
+    "eyebrow": "Contacts",
+    "title": "Where to find us",
+    "intro": "We are inside the Zafran Boutique Hotel, in Donnalucata. For a table, calling works best.",
+    "addressTitle": "Where we are",
+    "directions": "Get directions",
+    "hoursTitle": "Opening hours",
+    "closed": "Closed",
+    "contactTitle": "Contacts",
+    "call": "Call {phone}",
+    "email": "Write to us",
+    "mapTitle": "Map — how to reach 3No"
+  },
+  "Footer": {
+    "brandLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "The sea, on the table.",
+    "contactTitle": "Contacts",
+    "navTitle": "Explore",
+    "socialTitle": "Follow us",
+    "copyright": "© {year} 3No. All rights reserved."
+  },
   "Reservation": {
+    "eyebrow": "Reservations",
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",
     "whatsappCta": "Reserve on WhatsApp",
