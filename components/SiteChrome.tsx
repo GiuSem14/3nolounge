@@ -43,6 +43,22 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
     <>
       <Header />
       {children}
+      {/* Onda di transizione dai Contatti (sabbia) al footer (scuro), speculare
+          a quella in fondo all'hero. Il contenitore porta la stessa sabbia della
+          fascia Contatti (`data-band="contatti"`); l'onda dipinge con
+          `currentColor` lo scuro del footer (`text-surface-dark`) che risale. */}
+      <div data-band="contatti" aria-hidden="true" className="text-surface-dark">
+        <svg
+          viewBox="0 0 1440 80"
+          preserveAspectRatio="none"
+          className="block h-[clamp(32px,4.5vw,60px)] w-full"
+        >
+          <path
+            fill="currentColor"
+            d="M0,44 C240,80 480,80 720,54 C960,28 1200,28 1440,50 L1440,80 L0,80 Z"
+          />
+        </svg>
+      </div>
       <SiteFooter
         /*
          * Lockup completo, sempre nella versione CHIARA perché SiteFooter è su
