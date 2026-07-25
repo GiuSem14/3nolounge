@@ -36,6 +36,19 @@
    */
   --color-sky: #cfe7ef;
 
+  /*
+   * Teal-mare PROFONDO: fondale della sezione "Lo chef", che va su testo CHIARO
+   * (background/near-white). Non è `primary` (troppo chiaro per reggere il testo
+   * bianco a norma) né `sky`. Valore scelto verificando il contrasto WCAG:
+   *   - #f7f9fa (testo/titolo/corpo) su questo fondo → 7,2:1 (AA anche AAA);
+   *   - #e0c9a6 (occhiello sabbia) su questo fondo → 4,74:1 (AA testo piccolo).
+   * Il valore "tipo #0d8a9e" ipotizzato inizialmente NON regge (3,86:1 col
+   * bianco): sopra ~#0e6d7e il testo chiaro esce dall'AA. Se serve più vivido va
+   * schiarito il TESTO restando su bianco pieno, non alzato questo token.
+   * Token LOCALE dell'app (come `sky`): nessun componente di @repo/ui lo usa.
+   */
+  --color-sea: #0d5c6b;
+
   --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -50,31 +63,24 @@ body {
 /*
  * ─── LUCE DELLE FASCE — trattamento "onda" ──────────────────────────────────
  *
- * Scelto fra due (l'altro, "sereno", alternava solo background e sky ed è stato
- * rimosso). I fondali scendono dal chiaro al caldo lungo la pagina: apertura e
- * capitolo 01 sull'azzurro, 02 sul bianco, 03 su una sabbia tenue, 04 e i
- * contatti su una sabbia più calda. La pagina "tramonta" scorrendo.
+ * I fondali scendono dal chiaro al caldo lungo la pagina, con UN affondo scuro
+ * al centro (lo chef sul teal-mare). Ordine dopo la ristrutturazione della home:
+ *   hero (scuro) → Chi siamo (bianco) → Lo chef (teal-mare, `bg-sea`)
+ *   → Menù (bianco) → Recensioni (sabbia tenue, 03) → Contatti (sabbia calda)
+ *   → onda → footer (scuro).
+ * La pagina apre e chiude scura, con l'affondo marino a spezzare il bianco.
  *
  * Non tocca i token del brand: i colori restano quelli sopra, cambia solo QUALE
- * token riceve ciascuna fascia. Nessun colore nuovo — solo background, sky e
- * secondary, quest'ultimo diluito nel background con color-mix (equivalente a
- * una variante di opacità, ma senza trasparenza, così il fondale resta opaco).
+ * token riceve ciascuna fascia. Chi siamo e Menù stanno sul `background` del
+ * body (nessuna regola serve); lo chef usa l'utility `bg-sea` direttamente in
+ * HomeContent (fondale speciale, non una fascia della progressione); Recensioni
+ * e Contatti restano sulle due sabbie qui sotto (`data-band` sui wrapper).
  *
  * Le fasce si agganciano a `data-band` sui wrapper di HomeContent, non agli id
  * delle sezioni: gli id sono ancore di navigazione e possono cambiare, la
- * posizione nella progressione no. Ordine in pagina:
- *   01 menù → 02 chef → 03 storia → [prenota] → 04 locale → contatti
- *
- * Le regole non hanno più il prefisso `[data-variant]`: essendo rimasto un solo
- * trattamento, valgono sempre. L'attributo su <html> resta come registro della
- * scelta (vedi app/[locale]/layout.tsx), ma non è più ciò che le attiva.
+ * posizione nella progressione no. Le regole 01/02/04 sono cadute con le sezioni
+ * che le usavano (vetrina foto, storia, locale); restano 03 e contatti.
  */
-[data-band='01'] {
-  background-color: var(--color-sky);
-}
-[data-band='02'] {
-  background-color: var(--color-background);
-}
 [data-band='03'] {
   /* sabbia tenue: primo accenno di calore */
   background-color: color-mix(in srgb, var(--color-secondary) 28%, var(--color-background));
