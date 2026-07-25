@@ -49,6 +49,15 @@
     "ctaPrimary": "Book a table",
     "ctaSecondary": "Our cooking"
   },
+  "About": {
+    "eyebrow": "Seafood restaurant — Donnalucata",
+    "title": "The sea, on the table",
+    "body": [
+      "Seafood cooking a few steps from the beach: a small fixed menu — raw dishes, first and main courses — and the catch of the day, every day.",
+      "It's chosen in the morning, by what the boats bring in. Short cooking times, measured seasoning, the ingredient at the centre."
+    ],
+    "cta": "Book a table"
+  },
   "Menu": {
     "eyebrow": "In the kitchen",
     "title": "What we bring to the table",
@@ -65,6 +74,39 @@
       },
       "primo-pomodoro": {
         "alt": "A fish dish with chopped cherry tomatoes, seen from above on a light blue mat."
+      }
+    }
+  },
+  "MenuFood": {
+    "eyebrow": "The menu",
+    "title": "From the sea, every day",
+    "note": "The menu changes every day with the catch.",
+    "provisional": "Provisional draft, to be confirmed — the final menu will arrive with the opening.",
+    "pricePlaceholder": "—",
+    "courses": {
+      "crudi": {
+        "label": "Raw",
+        "dishes": {
+          "c1": "Red prawn, olive oil and citrus",
+          "c2": "Tartare of the day's fish",
+          "c3": "Amberjack carpaccio and lemon"
+        }
+      },
+      "primi": {
+        "label": "First courses",
+        "dishes": {
+          "p1": "Spaghetti with sea urchin",
+          "p2": "Risotto with the day's catch",
+          "p3": "Fresh pasta with clams and bottarga"
+        }
+      },
+      "secondi": {
+        "label": "Main courses",
+        "dishes": {
+          "s1": "Grilled fish of the day",
+          "s2": "Fried small fish (paranza)",
+          "s3": "Fish and shellfish soup"
+        }
       }
     }
   },
@@ -128,6 +170,25 @@
     "cta": "Read them all on Google",
     "cardRatingLabel": "Rated {rating} out of 5",
     "items": {}
+  },
+  "ReviewsPlaceholder": {
+    "eyebrow": "What people say",
+    "title": "In our guests' words",
+    "note": "Placeholder: real reviews will come from the Google listing after the opening.",
+    "items": [
+      {
+        "name": "Guest 1",
+        "text": "Placeholder review text. It will be replaced with a real review from the Google listing after the opening."
+      },
+      {
+        "name": "Guest 2",
+        "text": "Placeholder review text. It will be replaced with a real review from the Google listing after the opening."
+      },
+      {
+        "name": "Guest 3",
+        "text": "Placeholder review text. It will be replaced with a real review from the Google listing after the opening."
+      }
+    ]
   },
   "Contact": {
     "eyebrow": "Contacts",

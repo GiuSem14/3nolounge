@@ -49,6 +49,15 @@
     "ctaPrimary": "Prenota un tavolo",
     "ctaSecondary": "La nostra cucina"
   },
+  "About": {
+    "eyebrow": "Ristorante di pesce — Donnalucata",
+    "title": "Il mare, in tavola",
+    "body": [
+      "Cucina di pesce a due passi dalla spiaggia: una piccola carta fissa — crudi, primi e secondi — e ogni giorno i piatti del pescato.",
+      "Si sceglie la mattina, in base a cosa portano le barche. Poche cotture, condimenti misurati, la materia prima al centro."
+    ],
+    "cta": "Prenota un tavolo"
+  },
   "Menu": {
     "eyebrow": "In cucina",
     "title": "Quello che portiamo in tavola",
@@ -65,6 +74,39 @@
       },
       "primo-pomodoro": {
         "alt": "Piatto di pesce con pomodorini a pezzi, visto dall'alto su una tovaglietta azzurra."
+      }
+    }
+  },
+  "MenuFood": {
+    "eyebrow": "La carta",
+    "title": "Dal mare, ogni giorno",
+    "note": "Il menu cambia ogni giorno secondo il pescato.",
+    "provisional": "Bozza provvisoria da confermare — la carta definitiva arriverà con l'apertura.",
+    "pricePlaceholder": "—",
+    "courses": {
+      "crudi": {
+        "label": "Crudi",
+        "dishes": {
+          "c1": "Gambero rosso, olio e agrumi",
+          "c2": "Tartare di pesce del giorno",
+          "c3": "Carpaccio di ricciola e limone"
+        }
+      },
+      "primi": {
+        "label": "Primi",
+        "dishes": {
+          "p1": "Spaghetto ai ricci di mare",
+          "p2": "Risotto al pescato del giorno",
+          "p3": "Pasta fresca con vongole e bottarga"
+        }
+      },
+      "secondi": {
+        "label": "Secondi",
+        "dishes": {
+          "s1": "Pesce del giorno alla griglia",
+          "s2": "Frittura di paranza",
+          "s3": "Zuppa di pesce e crostacei"
+        }
       }
     }
   },
@@ -128,6 +170,25 @@
     "cta": "Leggi tutte su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {}
+  },
+  "ReviewsPlaceholder": {
+    "eyebrow": "Dicono di noi",
+    "title": "Le parole dei nostri ospiti",
+    "note": "Segnaposto: le recensioni reali arriveranno dalla scheda Google dopo l'apertura.",
+    "items": [
+      {
+        "name": "Cliente 1",
+        "text": "Testo segnaposto della recensione. Verrà sostituito con una recensione reale dalla scheda Google dopo l'apertura."
+      },
+      {
+        "name": "Cliente 2",
+        "text": "Testo segnaposto della recensione. Verrà sostituito con una recensione reale dalla scheda Google dopo l'apertura."
+      },
+      {
+        "name": "Cliente 3",
+        "text": "Testo segnaposto della recensione. Verrà sostituito con una recensione reale dalla scheda Google dopo l'apertura."
+      }
+    ]
   },
   "Contact": {
     "eyebrow": "Contatti",
