@@ -1,3 +1,4 @@
+import type {ComponentType} from 'react';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
 import {
@@ -5,8 +6,6 @@ import {
   ContactSection,
   formatWeekHours,
   Hero,
-  MenuList,
-  type MenuListCourse,
   SplitSection,
   type SplitSectionImage
 } from '@repo/ui';
@@ -14,6 +13,8 @@ import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
+import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
+import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
 import {PlaceholderReviews} from '@/components/PlaceholderReviews';
 import {anchorOf, domIdOf} from '@/lib/sections';
 
@@ -21,22 +22,23 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * Home completa di 3No. Renderizzata quando il sito sarà live (preLaunch:
  * false); in sviluppo è visibile su /[locale]/anteprima senza toccare il flag.
  *
- * STRUTTURA (dopo la ristrutturazione):
- *   Hero(+onda) → Chi siamo → Lo chef (teal-mare) → Menù (carta segnaposto)
- *   → Recensioni (segnaposto) → Contatti → [onda] Footer
- * Rimosse dalla home: la vetrina fotografica dei piatti, "La cucina" (mosaico),
- * la striscia Prenotazioni e "Il locale". Le foto restano nel repo per riuso.
+ * STRUTTURA:
+ *   Hero(+onda) → Chi siamo (bassa) → Lo chef (teal-mare) → Le nostre creazioni
+ *   → Menù (dietro pulsante) → Recensioni (segnaposto) → Contatti → [onda] Footer
  *
  * Pattern invariato: il config porta struttura e ancore (anchorOf/domIdOf),
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
  * INIETTATI come prop così questo resta un componente server.
  *
- * RITMO CROMATICO ("onda"): la pagina apre e chiude scura, con un affondo
- * marino al centro (lo chef su `bg-sea`). Chi siamo e Menù stanno sul bianco del
- * body; Recensioni e Contatti sulle sabbie (`data-band` 03 e 'contatti', vedi
- * globals.css). L'onda in fondo all'hero è dello stesso bianco di Chi siamo, così
- * la giunzione è continua.
+ * EFFETTI FOTO (prototipo): la griglia animata di "Le nostre creazioni" arriva
+ * via `creationsFxGrid` iniettato SOLO dall'anteprima; il sito pubblico monta la
+ * griglia statica (nessun GSAP nel bundle pubblico).
  */
+
+/** Props della griglia animata iniettata (client, solo anteprima). */
+export interface HomeContentProps {
+  creationsFxGrid?: ComponentType<{photos: readonly CreationPhoto[]}>;
+}
 
 /**
  * Foto del carosello: il config porta gli `src` per id, l'i18n gli alt.
@@ -60,17 +62,19 @@ function isRealDirectionsUrl(url: string): boolean {
   return !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
-export function HomeContent() {
+export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps = {}) {
   const locale = useLocale();
   const tHero = useTranslations('Hero');
   const tAbout = useTranslations('About');
+  const tMenu = useTranslations('Menu');
+  const tCreations = useTranslations('Creations');
   const tMenuFood = useTranslations('MenuFood');
   const tChef = useTranslations('Chef');
   const tReviewsPh = useTranslations('ReviewsPlaceholder');
   const tContact = useTranslations('Contact');
   const tCarousel = useTranslations('Carousel');
 
-  const {assets, identity, address, map, hours} = restaurantConfig;
+  const {assets, identity, address, map, hours, menu} = restaurantConfig;
 
   // Etichette accessibili del carosello (i18n), condivise dalle sezioni.
   // `goToImage` letto grezzo: contiene il token {n} che sostituisce il
@@ -89,15 +93,23 @@ export function HomeContent() {
     tChef.raw('images') as Record<string, {alt: string} | undefined>
   );
 
-  // Menù: carta SEGNAPOSTO costruita da i18n (niente prezzi inventati — tutti
-  // resi come '—'). La struttura vive nell'i18n (MenuFood.courses), non nel
-  // config: sono dati provvisori da confermare con Nicolò, non il menù reale.
+  // "Le nostre creazioni": le stesse foto piatti del config (menu.gallery), con
+  // gli alt dal namespace Menu (Menu.gallery.<id>.alt).
+  const menuAlts = tMenu.raw('gallery') as Record<string, {alt: string} | undefined>;
+  const creationPhotos: CreationPhoto[] = (menu.gallery ?? []).map((photo) => ({
+    src: photo.image,
+    alt: menuAlts[photo.id]?.alt ?? ''
+  }));
+
+  // Menù: carta SEGNAPOSTO costruita da i18n (prezzi tutti '—', mai inventati).
+  // La struttura vive nell'i18n (MenuFood.courses), non nel config: sono dati
+  // provvisori da confermare con Nicolò, non il menù reale.
   const foodCoursesRaw = tMenuFood.raw('courses') as Record<
     string,
     {label: string; dishes: Record<string, string>}
   >;
   const pricePlaceholder = tMenuFood('pricePlaceholder');
-  const foodCourses: MenuListCourse[] = Object.entries(foodCoursesRaw).map(([courseId, course]) => ({
+  const foodCourses: MenuRevealCourse[] = Object.entries(foodCoursesRaw).map(([courseId, course]) => ({
     id: courseId,
     label: course.label,
     dishes: Object.entries(course.dishes).map(([dishId, name]) => ({
@@ -107,7 +119,7 @@ export function HomeContent() {
     }))
   }));
 
-  // Recensioni SEGNAPOSTO (nomi generici + testi neutri, nessuna stella/Google).
+  // Recensioni SEGNAPOSTO (nomi/testi finti, 5 stelle azzurre, nessun Google).
   const reviewPlaceholders = tReviewsPh.raw('items') as Array<{name: string; text: string}>;
 
   // ——— Contatti: solo i dati reali, il resto resta spento ————————————————
@@ -189,19 +201,29 @@ export function HomeContent() {
         />
       </div>
 
-      {/* Menù: carta segnaposto in colonna centrale (MenuList). La nota del
-          pescato è l'intro in evidenza; il rimando "bozza provvisoria" chiude. */}
-      <MenuList
+      {/* Le nostre creazioni: galleria dei piatti su fondo chiaro. In anteprima
+          la griglia arriva animata (CreationsFxGrid iniettato); nel sito pubblico
+          resta statica. */}
+      <CreationsSection
+        id="creazioni"
+        eyebrow={tCreations('eyebrow')}
+        title={tCreations('title')}
+        intro={tCreations('intro')}
+        photos={creationPhotos}
+        fxGrid={CreationsFxGrid != null ? <CreationsFxGrid photos={creationPhotos} /> : undefined}
+      />
+
+      {/* Menù dietro pulsante: fascia con titolo + "Vedi il menu"; al click la
+          carta segnaposto si espande nella stessa pagina. */}
+      <MenuReveal
         id={domIdOf('menu')}
         eyebrow={tMenuFood('eyebrow')}
         title={tMenuFood('title')}
-        intro={tMenuFood('note')}
+        note={tMenuFood('note')}
+        provisional={tMenuFood('provisional')}
         courses={foodCourses}
-        cta={
-          <p className="font-body text-muted max-w-md text-center text-sm italic leading-relaxed">
-            {tMenuFood('provisional')}
-          </p>
-        }
+        openLabel={tMenuFood('openLabel')}
+        closeLabel={tMenuFood('closeLabel')}
       />
 
       {/* Recensioni segnaposto, su sabbia tenue. */}
@@ -211,6 +233,7 @@ export function HomeContent() {
           eyebrow={tReviewsPh('eyebrow')}
           title={tReviewsPh('title')}
           note={tReviewsPh('note')}
+          ratingLabel={tReviewsPh('ratingLabel')}
           items={reviewPlaceholders}
         />
       </div>

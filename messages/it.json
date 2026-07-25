@@ -77,11 +77,18 @@
       }
     }
   },
+  "Creations": {
+    "eyebrow": "La nostra cucina",
+    "title": "Le nostre creazioni",
+    "intro": "Qualche piatto dal nostro banco: crudi, primi e secondi che cambiano con il pescato del giorno."
+  },
   "MenuFood": {
     "eyebrow": "La carta",
     "title": "Dal mare, ogni giorno",
     "note": "Il menu cambia ogni giorno secondo il pescato.",
     "provisional": "Bozza provvisoria da confermare — la carta definitiva arriverà con l'apertura.",
+    "openLabel": "Vedi il menu",
+    "closeLabel": "Nascondi il menu",
     "pricePlaceholder": "—",
     "courses": {
       "crudi": {
@@ -174,19 +181,20 @@
   "ReviewsPlaceholder": {
     "eyebrow": "Dicono di noi",
     "title": "Le parole dei nostri ospiti",
-    "note": "Segnaposto: le recensioni reali arriveranno dalla scheda Google dopo l'apertura.",
+    "note": "Segnaposto: nomi, testi e voti sono finti, da sostituire con le recensioni reali dalla scheda Google dopo l'apertura.",
+    "ratingLabel": "Valutazione 5 su 5",
     "items": [
       {
-        "name": "Cliente 1",
-        "text": "Testo segnaposto della recensione. Verrà sostituito con una recensione reale dalla scheda Google dopo l'apertura."
+        "name": "Giulia M.",
+        "text": "Pesce freschissimo e servizio attento. Il crudo di gambero era eccezionale, torneremo di sicuro."
       },
       {
-        "name": "Cliente 2",
-        "text": "Testo segnaposto della recensione. Verrà sostituito con una recensione reale dalla scheda Google dopo l'apertura."
+        "name": "Marco T.",
+        "text": "Posto bellissimo a due passi dal mare e cucina che rispetta la materia prima. Ottima esperienza."
       },
       {
-        "name": "Cliente 3",
-        "text": "Testo segnaposto della recensione. Verrà sostituito con una recensione reale dalla scheda Google dopo l'apertura."
+        "name": "Elena R.",
+        "text": "Ci siamo trovati benissimo: piatti curati, porzioni giuste e un'accoglienza calorosa."
       }
     ]
   },

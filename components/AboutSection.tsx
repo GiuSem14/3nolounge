@@ -34,7 +34,16 @@ export function AboutSection({id, logo, eyebrow, title, paragraphs, cta}: AboutS
   const headingId = `${id}-title`;
 
   return (
-    <Section id={id} spacing="lg" aria-labelledby={headingId} className="scroll-mt-20">
+    <Section
+      id={id}
+      spacing="lg"
+      aria-labelledby={headingId}
+      /* Sezione volutamente più BASSA delle altre (~20-25% di padding verticale
+         in meno rispetto a `lg`): è una presentazione breve, non deve occupare
+         quanto le sezioni piene. Le classi py-* vincono su quelle di `lg` via
+         twMerge (cn in Section). */
+      className="scroll-mt-20 py-20 sm:py-28"
+    >
       <Container width="md" className="flex flex-col items-center text-center">
         {/* Marchio piccolo, centrato. */}
         <div className="mb-8">{logo}</div>
