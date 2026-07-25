@@ -1,11 +1,11 @@
 import type {ReactNode} from 'react';
 import {Container, Heading, Section} from '@repo/ui';
 
-/** Una recensione segnaposto: nome generico + testo neutro. */
+/** Una recensione segnaposto: nome finto + testo finto. */
 export interface PlaceholderReviewItem {
-  /** Nome generico (es. 'Cliente 1') — NON un nome credibile. */
+  /** Nome finto placeholder (es. 'Giulia M.'). */
   name: ReactNode;
-  /** Testo neutro segnaposto. */
+  /** Testo finto, credibile ma segnaposto. */
   text: ReactNode;
 }
 
@@ -16,21 +16,47 @@ export interface PlaceholderReviewsProps {
   title: ReactNode;
   /** Nota che dichiara la natura provvisoria (mostrata sotto il titolo). */
   note?: ReactNode;
+  /** Etichetta accessibile del voto a stelle (screen reader). */
+  ratingLabel?: string;
   items: readonly PlaceholderReviewItem[];
+}
+
+/** Cinque stelle piene, colore azzurro (primary). Grafica: aria-hidden. */
+function FiveStars({label}: {label?: string}) {
+  return (
+    <span
+      className="text-primary flex gap-0.5"
+      role="img"
+      aria-label={label}
+      aria-hidden={label == null ? true : undefined}
+    >
+      {Array.from({length: 5}, (_, i) => (
+        <svg key={i} viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor">
+          <path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.2l6.5-.9L12 2.4z" />
+        </svg>
+      ))}
+    </span>
+  );
 }
 
 /*
  * ⚠️ SEGNAPOSTO — sostituire con recensioni reali dalla scheda Google dopo
- * l'apertura. Volutamente NON usa `ReviewsSection` di @repo/ui: quel componente
- * mostra le stelle del voto e il dato aggregato Google, che qui sarebbero una
- * dichiarazione falsa (3No non ha ancora una scheda né voti reali). Quindi:
- *   - nomi GENERICI ('Cliente 1'…), mai nomi credibili inventati;
- *   - NESSUNA stella, NESSUN voto, NESSUN logo/marchio Google;
- *   - testi neutri segnaposto.
- * Quando arriveranno le recensioni vere, questa sezione va rimpiazzata da
- * `ReviewsSection` con i dati reali (rating, count, googleUrl, item con voto).
+ * l'apertura. Nomi, testi e le 5 stelle sono TUTTI FINTI: non esiste ancora una
+ * scheda Google né voti reali. Volutamente NON usa `ReviewsSection` di @repo/ui,
+ * che porta il dato aggregato Google. Regole:
+ *   - nomi e testi finti (credibili ma placeholder), da sostituire;
+ *   - 5 stelle piene azzurre, ma NESSUN logo/marchio Google, nessun "verificato";
+ *   - quando arriveranno le recensioni vere, rimpiazzare con `ReviewsSection`
+ *     (rating, count, googleUrl e voto REALE per autore).
  */
-export function PlaceholderReviews({id, eyebrow, title, note, items}: PlaceholderReviewsProps) {
+export function PlaceholderReviews({
+  id,
+  eyebrow,
+  title,
+  note,
+  ratingLabel,
+  items
+}: PlaceholderReviewsProps) {
   const headingId = `${id}-title`;
 
   return (
@@ -53,10 +79,11 @@ export function PlaceholderReviews({id, eyebrow, title, note, items}: Placeholde
           {items.map((item, index) => (
             <li key={index}>
               <figure className="border-border bg-background/60 m-0 flex h-full flex-col rounded-lg border p-6">
-                <blockquote className="font-body text-foreground/80 flex-1 text-base italic leading-relaxed">
+                <FiveStars label={ratingLabel} />
+                <blockquote className="font-body text-foreground/80 mt-4 flex-1 text-base italic leading-relaxed">
                   {item.text}
                 </blockquote>
-                <figcaption className="font-ui text-foreground/60 mt-5 text-sm font-medium">
+                <figcaption className="font-ui text-foreground/70 mt-5 text-sm font-medium not-italic">
                   {item.name}
                 </figcaption>
               </figure>
