@@ -15,16 +15,16 @@ import {restaurantConfig} from './restaurant-config';
  * contenuto è testo (i18n), non dati che possono mancare.
  */
 
-/** Sezioni la cui presenza dipende dai dati in config. */
-const SECTION_HAS_CONTENT: Partial<Record<RestaurantSectionId, () => boolean>> = {
-  // Vetrina fotografica dei piatti: senza foto non c'è vetrina.
-  menu: () => (restaurantConfig.menu.gallery?.length ?? 0) > 0,
-  // Mosaico degli spazi: MosaicSection ha già la sua guardia interna, ma la
-  // voce di nav va tolta comunque (altrimenti punta al vuoto).
-  venue: () => (restaurantConfig.venue?.gallery.length ?? 0) > 0,
-  // Recensioni: nessuna scheda Google ancora, nessuna card da mostrare.
-  reviews: () => (restaurantConfig.reviews?.items.length ?? 0) > 0
-};
+/**
+ * Sezioni la cui presenza dipende dai dati in config.
+ *
+ * Dopo la ristrutturazione della home è VUOTO: le sezioni rimaste (menù, chef,
+ * recensioni, contatti) sono sempre presenti. Il menù è una carta segnaposto da
+ * i18n e le recensioni sono card segnaposto: non dipendono più da dati che
+ * possono mancare, quindi niente gate. Quando arriveranno dati reali gated
+ * (es. la scheda Google), il gate corrispondente torna qui.
+ */
+const SECTION_HAS_CONTENT: Partial<Record<RestaurantSectionId, () => boolean>> = {};
 
 /** True se la sezione ha contenuto e va renderizzata (e messa in nav). */
 export function isSectionLive(id: RestaurantSectionId): boolean {

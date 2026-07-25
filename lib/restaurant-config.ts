@@ -54,14 +54,17 @@ export const restaurantConfig: RestaurantConfig = {
    * dell'hero passano tutti da anchorOf/domIdOf.
    */
   sections: [
+    // Menù (carta segnaposto), poi lo chef, recensioni segnaposto, contatti.
+    // Rimosse dalla home nella ristrutturazione: 'story' (mosaico "La cucina") e
+    // 'venue' ("Il locale") — i loro dati/foto restano più sotto per riuso.
     {id: 'menu', href: '#menu'},
     // 'chef' è identico nelle due lingue: nessuna traduzione da fare.
     {id: 'chef', href: '#chef'},
-    {id: 'story', href: '#storia'},
-    {id: 'venue', href: '#locale'},
     {id: 'reviews', href: '#recensioni'},
     {id: 'contact', href: '#contatti'},
-    {id: 'reserve', href: '#prenota', inNav: false}
+    // La striscia Prenotazioni è stata rimossa: l'ancora "Prenota" (header, hero,
+    // Chi siamo) porta ai Contatti, dove c'è il bottone che chiama davvero.
+    {id: 'reserve', href: '#contatti', inNav: false}
   ],
   social: {
     // Handle Instagram reale ('lounge' vive qui e nel dominio, non nel brand a schermo).
