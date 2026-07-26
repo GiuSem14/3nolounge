@@ -19,13 +19,21 @@ export interface PlaceholderReviewsProps {
   /** Etichetta accessibile del voto a stelle (screen reader). */
   ratingLabel?: string;
   items: readonly PlaceholderReviewItem[];
+  /**
+   * Classi colore, per adattarsi al fondale (default: fondo chiaro). Sul fondo
+   * turchese l'app passa colori SCURI per occhiello e nota (primary/muted non
+   * reggerebbero l'AA) e stelle GIALLE.
+   */
+  eyebrowClassName?: string;
+  noteClassName?: string;
+  starClassName?: string;
 }
 
-/** Cinque stelle piene, colore azzurro (primary). Grafica: aria-hidden. */
-function FiveStars({label}: {label?: string}) {
+/** Cinque stelle piene. Colore via `colorClassName`. Grafica: aria-hidden. */
+function FiveStars({label, colorClassName}: {label?: string; colorClassName: string}) {
   return (
     <span
-      className="text-primary flex gap-0.5"
+      className={`flex gap-0.5 ${colorClassName}`}
       role="img"
       aria-label={label}
       aria-hidden={label == null ? true : undefined}
@@ -55,7 +63,10 @@ export function PlaceholderReviews({
   title,
   note,
   ratingLabel,
-  items
+  items,
+  eyebrowClassName = 'text-primary',
+  noteClassName = 'text-muted',
+  starClassName = 'text-primary'
 }: PlaceholderReviewsProps) {
   const headingId = `${id}-title`;
 
@@ -63,7 +74,9 @@ export function PlaceholderReviews({
     <Section id={id} spacing="lg" aria-labelledby={headingId} className="scroll-mt-20">
       <Container width="xl">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <p className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm">
+          <p
+            className={`font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm ${eyebrowClassName}`}
+          >
             {eyebrow}
           </p>
           <Heading id={headingId} level={2} className="text-foreground mt-5 font-medium">
@@ -71,7 +84,7 @@ export function PlaceholderReviews({
           </Heading>
           <span className="bg-secondary mt-6 block h-px w-16" aria-hidden="true" />
           {note != null ? (
-            <p className="font-body text-muted mt-6 text-sm italic leading-relaxed">{note}</p>
+            <p className={`font-body mt-6 text-sm italic leading-relaxed ${noteClassName}`}>{note}</p>
           ) : null}
         </div>
 
@@ -79,7 +92,7 @@ export function PlaceholderReviews({
           {items.map((item, index) => (
             <li key={index}>
               <figure className="border-border bg-background/60 m-0 flex h-full flex-col rounded-lg border p-6">
-                <FiveStars label={ratingLabel} />
+                <FiveStars label={ratingLabel} colorClassName={starClassName} />
                 <blockquote className="font-body text-foreground/80 mt-4 flex-1 text-base italic leading-relaxed">
                   {item.text}
                 </blockquote>

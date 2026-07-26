@@ -226,8 +226,10 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         closeLabel={tMenuFood('closeLabel')}
       />
 
-      {/* Recensioni segnaposto, su sabbia tenue. */}
-      <div data-band="03">
+      {/* Recensioni segnaposto. PROVA: fondo azzurro-turchese (reversibile —
+          basta togliere `bg-turquoise` per tornare alla sabbia `data-band="03"`).
+          Testo scuro (AA verificato sul turchese) e stelle gialle. */}
+      <div className="bg-turquoise">
         <PlaceholderReviews
           id={domIdOf('reviews')}
           eyebrow={tReviewsPh('eyebrow')}
@@ -235,6 +237,11 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
           note={tReviewsPh('note')}
           ratingLabel={tReviewsPh('ratingLabel')}
           items={reviewPlaceholders}
+          /* Sul turchese: occhiello e nota SCURI (AA; primary/muted non reggono),
+             stelle GIALLE oro. */
+          eyebrowClassName="text-foreground"
+          noteClassName="text-foreground/80"
+          starClassName="text-[#F4B400]"
         />
       </div>
 

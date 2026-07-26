@@ -49,6 +49,16 @@
    */
   --color-sea: #0d5c6b;
 
+  /*
+   * Azzurro-turchese: fondale (PROVA, reversibile) della sezione recensioni. Va
+   * su testo SCURO (foreground): #16282f su questo turchese → ~7:1 (AA/AAA).
+   * ATTENZIONE: `muted` e `primary` NON reggono qui (2–3:1), quindi occhiello e
+   * nota della sezione usano `foreground`, non i colori chiari abituali. Le card
+   * restano bianche (bg-background/60), con le loro stelle gialle dentro.
+   * Token LOCALE dell'app (come `sky`/`sea`).
+   */
+  --color-turquoise: #57c4d1;
+
   --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
