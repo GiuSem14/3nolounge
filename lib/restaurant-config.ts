@@ -127,11 +127,14 @@ export const restaurantConfig: RestaurantConfig = {
     // della storia per non lasciare un percorso inesistente nel config.
     familyImage: '/images/story/3no-story-piatto-salmone-cucina.webp',
     /*
-     * Carosello "Lo chef" (Nicolò Treno). Una sola foto: il carosello si monta
-     * lo stesso e mostra lo scatto fisso, senza frecce inutili da scorrere.
-     * Quando ne arriveranno altre basta aggiungerle qui.
+     * Carosello "Lo chef" (Nicolò Treno). Due scatti, in ordine di visione:
+     * prima Nicolò al banco coi pomodorini (_C6A8141), poi mentre impiatta il
+     * salmone (_C6A7649). Con due immagini ImageCarousel mostra i controlli.
      */
-    chefImages: [{id: 'nicolo-pomodorini', src: '/images/chef/3no-chef-nicolo-pomodorini.webp'}]
+    chefImages: [
+      {id: 'nicolo-pomodorini', src: '/images/chef/3no-chef-nicolo-pomodorini.webp'},
+      {id: 'nicolo-impiatta-salmone', src: '/images/chef/3no-chef-nicolo-impiatta-salmone.webp'}
+    ]
     /*
      * NIENTE `storyImages`: la sezione "La cucina" è un mosaico, e le sue foto
      * vivono in `story.gallery` qui sotto (dove ognuna dichiara la propria
