@@ -5,7 +5,6 @@ import {
   type CarouselImageRef,
   ContactSection,
   formatWeekHours,
-  Hero,
   SplitSection,
   type SplitSectionImage
 } from '@repo/ui';
@@ -14,7 +13,7 @@ import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
-import {HeroBackgroundVideo} from '@/components/HeroBackgroundVideo';
+import {HeroSplit} from '@/components/HeroSplit';
 import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
 import {PlaceholderReviews} from '@/components/PlaceholderReviews';
 import {anchorOf, domIdOf} from '@/lib/sections';
@@ -148,38 +147,32 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
 
   return (
     <main>
-      {/* Hero. Wrapper scuro come rete sotto la foto. `overlay="strong"`: la foto
-          è un piatto sul mare, luminosissima. `wave`: onda bianca in fondo, dello
-          stesso colore di Chi siamo, per saldare l'hero alla sezione sotto.
-          Slot media pronto a diventare `<video>` (basta passare `videoSrc`). */}
-      <div className="bg-surface-dark">
-        <Hero
-          imageSrc={assets.heroImage}
-          imageAlt={tHero('imageAlt')}
-          title={identity.name}
-          titleImage={{src: '/logo/3no-wordmark-chiaro.svg', width: 550, height: 209}}
-          overlay="strong"
-          wave={{colorClassName: 'text-background'}}
-          locationLine={tHero('locationLine')}
-          tagline={tHero('tagline')}
-          primaryCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}
-          secondaryCta={{href: anchorOf('menu'), label: tHero('ctaSecondary')}}
-          /* Video di sfondo (verticale, muto, loop). L'immagine resta poster e
-             fallback (reduced-motion / no-JS / errore). L'overlay "strong" e
-             l'onda restano identici sopra il video. */
-          video={
-            <HeroBackgroundVideo
-              poster={assets.heroImage}
-              alt={tHero('imageAlt')}
-              sources={[
-                {src: '/video/hero.webm', type: 'video/webm'},
-                {src: '/video/hero.mp4', type: 'video/mp4'}
-              ]}
-              className="object-[50%_40%]"
-            />
-          }
-        />
-      </div>
+      {/* Hero SPLIT: fascia teal (primary) coi testi a sinistra, blur-hero
+          (video verticale intero + fondo sfocato) a destra. Su mobile: video
+          sopra, testi sulla fascia teal sotto. */}
+      <HeroSplit
+        logo={
+          <Image
+            src="/logo/3no-logo-chiaro.svg"
+            alt={identity.name}
+            width={569}
+            height={902}
+            priority
+            className="block h-24 w-auto lg:h-28"
+          />
+        }
+        claim={tHero('claim')}
+        locationLine={tHero('locationLine')}
+        reserveCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}
+        menuCta={{href: anchorOf('menu'), label: tHero('ctaSecondary')}}
+        poster={assets.heroImage}
+        alt={tHero('imageAlt')}
+        sources={[
+          {src: '/video/hero.webm', type: 'video/webm'},
+          {src: '/video/hero.mp4', type: 'video/mp4'}
+        ]}
+        wave={{colorClassName: 'text-background'}}
+      />
 
       {/* Chi siamo: presentazione centrata sul bianco, subito sotto l'onda. */}
       <AboutSection
