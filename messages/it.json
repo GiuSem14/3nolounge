@@ -227,7 +227,23 @@
     "phoneCta": "Chiama {phone}",
     "floatingLabel": "Prenota un tavolo su WhatsApp",
     "whatsappMessage": "Ciao 3No! Vorrei prenotare un tavolo.\n\nNome:\nPersone:\nData:\nOrario:\nNote:",
-    "hoursNote": "Ti rispondiamo negli orari di apertura."
+    "hoursNote": "Ti rispondiamo negli orari di apertura.",
+    "form": {
+      "title": "Prenota un tavolo",
+      "intro": "Compila i dati: ti apriamo WhatsApp col messaggio già pronto da inviare.",
+      "name": "Nome",
+      "guests": "Persone",
+      "date": "Data",
+      "time": "Ora",
+      "phone": "Telefono",
+      "notes": "Note (facoltativo)",
+      "notesPlaceholder": "Allergie, seggiolone, occasione…",
+      "submit": "Invia su WhatsApp",
+      "call": "Chiama",
+      "close": "Chiudi",
+      "greeting": "Ciao 3No! Vorrei prenotare un tavolo.",
+      "required": "Compila nome, persone, data, ora e telefono."
+    }
   },
   "NotFound": {
     "title": "Pagina non trovata",

@@ -227,7 +227,23 @@
     "phoneCta": "Call {phone}",
     "floatingLabel": "Reserve a table on WhatsApp",
     "whatsappMessage": "Hello 3No! I would like to reserve a table.\n\nName:\nGuests:\nDate:\nTime:\nNotes:",
-    "hoursNote": "We reply during opening hours."
+    "hoursNote": "We reply during opening hours.",
+    "form": {
+      "title": "Reserve a table",
+      "intro": "Fill in the details: we'll open WhatsApp with the message ready to send.",
+      "name": "Name",
+      "guests": "Guests",
+      "date": "Date",
+      "time": "Time",
+      "phone": "Phone",
+      "notes": "Notes (optional)",
+      "notesPlaceholder": "Allergies, high chair, occasion…",
+      "submit": "Send on WhatsApp",
+      "call": "Call",
+      "close": "Close",
+      "greeting": "Hello 3No! I would like to reserve a table.",
+      "required": "Please fill in name, guests, date, time and phone."
+    }
   },
   "NotFound": {
     "title": "Page not found",

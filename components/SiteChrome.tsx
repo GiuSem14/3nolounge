@@ -6,6 +6,15 @@ import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {isSectionLive} from '@/lib/sections';
 import {Header} from '@/components/header/Header';
+import {ReservationModal} from '@/components/reservation/ReservationModal';
+
+/*
+ * ### SEGNAPOSTO: numero WhatsApp di TEST, sostituire col numero reale di 3No ###
+ * Il modulo prenotazione di config (reservationConfig) NON usa WhatsApp
+ * (whatsappPhone vuoto): il form qui apre wa.me su questo numero di prova finché
+ * Nicolò non fornisce il numero WhatsApp definitivo.
+ */
+const WHATSAPP_TEST_NUMBER = '393802644694';
 
 /**
  * Cornice del sito completo: header fisso + contenuto + footer. Componente
@@ -93,6 +102,13 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
         socialTitle={tFooter('socialTitle')}
         social={footerSocial}
         copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
+      />
+      {/* Form prenotazione (client): si apre da ogni "Prenota" (intercetta i link
+          `a[href="#prenota"]`). Numero WhatsApp di TEST; "Chiama" sul numero reale. */}
+      <ReservationModal
+        whatsappNumber={WHATSAPP_TEST_NUMBER}
+        callHref={`tel:${reservationConfig.location.phone.e164}`}
+        callDisplay={reservationConfig.location.phone.display}
       />
     </>
   );

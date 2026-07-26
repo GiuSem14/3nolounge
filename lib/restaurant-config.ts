@@ -62,9 +62,11 @@ export const restaurantConfig: RestaurantConfig = {
     {id: 'chef', href: '#chef'},
     {id: 'reviews', href: '#recensioni'},
     {id: 'contact', href: '#contatti'},
-    // La striscia Prenotazioni è stata rimossa: l'ancora "Prenota" (header, hero,
-    // Chi siamo) porta ai Contatti, dove c'è il bottone che chiama davvero.
-    {id: 'reserve', href: '#contatti', inNav: false}
+    // La striscia Prenotazioni è stata rimossa. L'ancora "Prenota" (header, hero,
+    // Chi siamo) è un SENTINELLA '#prenota': non punta a una sezione in pagina,
+    // ma il ReservationModalProvider (SiteChrome) intercetta i click sui link
+    // `a[href="#prenota"]` e apre il form WhatsApp. Senza JS il click non fa nulla.
+    {id: 'reserve', href: '#prenota', inNav: false}
   ],
   social: {
     // Handle Instagram reale ('lounge' vive qui e nel dominio, non nel brand a schermo).
