@@ -5,8 +5,10 @@ import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {useGSAP} from '@gsap/react';
 import {
+  aspectFor,
   CREATIONS_CELL_CLASS,
   CREATIONS_GRID_CLASS,
+  CREATIONS_ITEM_CLASS,
   type CreationPhoto
 } from '@/components/creations-shared';
 import {FX_DEFAULT} from './fx';
@@ -141,9 +143,9 @@ export function CreationsFxGrid({photos}: {photos: readonly CreationPhoto[]}) {
   return (
     <ul ref={root} className={`mt-12 list-none p-0 sm:mt-16 ${CREATIONS_GRID_CLASS}`}>
       {photos.map((photo, index) => (
-        <li key={index}>
+        <li key={index} className={CREATIONS_ITEM_CLASS}>
           <figure className="m-0">
-            <div className={CREATIONS_CELL_CLASS} data-fx-cell>
+            <div className={`${CREATIONS_CELL_CLASS} ${aspectFor(index)}`} data-fx-cell>
               {/* <img> semplice (non next/image): GSAP trasforma direttamente
                   l'elemento, e le foto sono già webp ottimizzate. Prototipo. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}

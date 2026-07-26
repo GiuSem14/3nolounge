@@ -2,8 +2,10 @@ import type {ReactNode} from 'react';
 import Image from 'next/image';
 import {Container, Heading, Section} from '@repo/ui';
 import {
+  aspectFor,
   CREATIONS_CELL_CLASS,
   CREATIONS_GRID_CLASS,
+  CREATIONS_ITEM_CLASS,
   type CreationPhoto
 } from '@/components/creations-shared';
 
@@ -64,14 +66,14 @@ export function CreationsSection({
         ) : (
           <ul className={`mt-12 list-none p-0 sm:mt-16 ${CREATIONS_GRID_CLASS}`}>
             {photos.map((photo, index) => (
-              <li key={index}>
+              <li key={index} className={CREATIONS_ITEM_CLASS}>
                 <figure className="m-0">
-                  <div className={CREATIONS_CELL_CLASS}>
+                  <div className={`${CREATIONS_CELL_CLASS} ${aspectFor(index)}`}>
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       fill
-                      sizes="(min-width: 1024px) 22vw, 50vw"
+                      sizes="(min-width: 640px) 33vw, 50vw"
                       className="object-cover"
                     />
                   </div>

@@ -74,6 +74,18 @@
       },
       "primo-pomodoro": {
         "alt": "Piatto di pesce con pomodorini a pezzi, visto dall'alto su una tovaglietta azzurra."
+      },
+      "salmone-marinato": {
+        "alt": "Scaloppe di salmone marinato disposte a ventaglio, con gocce di salsa verde e agrumi."
+      },
+      "gamberi-rossi-acqua": {
+        "alt": "Un piatto di gamberi rossi tenuto sopra il pelo dell'acqua, controluce sul mare."
+      },
+      "pesce-pomodorini-padella": {
+        "alt": "Tranci di pesce con pomodorini e basilico in una padella, visti dall'alto."
+      },
+      "nigiri-gambero-tramonto": {
+        "alt": "Bocconi di riso con gambero rosso su un piatto, controluce nella luce calda del tramonto."
       }
     }
   },

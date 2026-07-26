@@ -154,11 +154,17 @@ export const restaurantConfig: RestaurantConfig = {
    */
   menu: {
     courses: [],
+    // Vetrina "Le nostre creazioni": otto piatti, disposti a MOSAICO (prova). Gli
+    // alt vivono nell'i18n → Menu.gallery.<id>.alt.
     gallery: [
       {id: 'alici-limone', image: '/images/menu/3no-menu-alici-limone.webp'},
       {id: 'zuppa-legumi', image: '/images/menu/3no-menu-zuppa-legumi.webp'},
       {id: 'nigiri-gambero', image: '/images/menu/3no-menu-nigiri-gambero.webp'},
-      {id: 'primo-pomodoro', image: '/images/menu/3no-menu-primo-pomodoro.webp'}
+      {id: 'primo-pomodoro', image: '/images/menu/3no-menu-primo-pomodoro.webp'},
+      {id: 'salmone-marinato', image: '/images/menu/3no-menu-salmone-marinato.webp'},
+      {id: 'gamberi-rossi-acqua', image: '/images/menu/3no-menu-gamberi-rossi-acqua.webp'},
+      {id: 'pesce-pomodorini-padella', image: '/images/menu/3no-menu-pesce-pomodorini-padella.webp'},
+      {id: 'nigiri-gambero-tramonto', image: '/images/menu/3no-menu-nigiri-gambero-tramonto.webp'}
     ]
   },
   // TODO: CANTINA — numero etichette reale da definire.

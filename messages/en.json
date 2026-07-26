@@ -74,6 +74,18 @@
       },
       "primo-pomodoro": {
         "alt": "A fish dish with chopped cherry tomatoes, seen from above on a light blue mat."
+      },
+      "salmone-marinato": {
+        "alt": "Slices of marinated salmon fanned out, with drops of green sauce and citrus."
+      },
+      "gamberi-rossi-acqua": {
+        "alt": "A plate of red prawns held above the water's edge, backlit against the sea."
+      },
+      "pesce-pomodorini-padella": {
+        "alt": "Pieces of fish with cherry tomatoes and basil in a pan, seen from above."
+      },
+      "nigiri-gambero-tramonto": {
+        "alt": "Rice bites topped with red prawn on a plate, backlit in the warm sunset light."
       }
     }
   },
