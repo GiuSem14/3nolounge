@@ -14,6 +14,7 @@ import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
+import {HeroBackgroundVideo} from '@/components/HeroBackgroundVideo';
 import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
 import {PlaceholderReviews} from '@/components/PlaceholderReviews';
 import {anchorOf, domIdOf} from '@/lib/sections';
@@ -163,6 +164,20 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
           tagline={tHero('tagline')}
           primaryCta={{href: anchorOf('reserve'), label: tHero('ctaPrimary')}}
           secondaryCta={{href: anchorOf('menu'), label: tHero('ctaSecondary')}}
+          /* Video di sfondo (verticale, muto, loop). L'immagine resta poster e
+             fallback (reduced-motion / no-JS / errore). L'overlay "strong" e
+             l'onda restano identici sopra il video. */
+          video={
+            <HeroBackgroundVideo
+              poster={assets.heroImage}
+              alt={tHero('imageAlt')}
+              sources={[
+                {src: '/video/hero.webm', type: 'video/webm'},
+                {src: '/video/hero.mp4', type: 'video/mp4'}
+              ]}
+              className="object-[50%_40%]"
+            />
+          }
         />
       </div>
 
