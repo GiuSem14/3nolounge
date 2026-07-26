@@ -114,6 +114,14 @@
           "s2": "Fried small fish (paranza)",
           "s3": "Fish and shellfish soup"
         }
+      },
+      "dolci": {
+        "label": "Desserts",
+        "dishes": {
+          "d1": "Deconstructed cannolo with citrus",
+          "d2": "Almond semifreddo",
+          "d3": "Seasonal granita"
+        }
       }
     }
   },

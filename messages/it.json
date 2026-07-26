@@ -114,6 +114,14 @@
           "s2": "Frittura di paranza",
           "s3": "Zuppa di pesce e crostacei"
         }
+      },
+      "dolci": {
+        "label": "Dolci",
+        "dishes": {
+          "d1": "Cannolo scomposto agli agrumi",
+          "d2": "Semifreddo alla mandorla",
+          "d3": "Granita di stagione"
+        }
       }
     }
   },
