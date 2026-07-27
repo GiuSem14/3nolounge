@@ -20,13 +20,17 @@ export interface PlaceholderReviewsProps {
   ratingLabel?: string;
   items: readonly PlaceholderReviewItem[];
   /**
-   * Classi colore, per adattarsi al fondale (default: fondo chiaro). Sul fondo
-   * turchese l'app passa colori SCURI per occhiello e nota (primary/muted non
-   * reggerebbero l'AA) e stelle GIALLE.
+   * Classi colore, per adattarsi al fondale (default: fondo chiaro). Su fondo
+   * SCURO (primary teal) l'app passa colori CHIARI per occhiello/titolo/nota
+   * (l'AA non regge coi dark) e card CHIARE opache (`bg-background`), così il
+   * testo scuro dentro la card resta leggibile. Stelle GIALLE in entrambi i casi.
    */
   eyebrowClassName?: string;
+  titleClassName?: string;
   noteClassName?: string;
   starClassName?: string;
+  /** Classi della card (bordo + sfondo). Default: card chiara translucida. */
+  cardClassName?: string;
 }
 
 /** Cinque stelle piene. Colore via `colorClassName`. Grafica: aria-hidden. */
@@ -65,8 +69,10 @@ export function PlaceholderReviews({
   ratingLabel,
   items,
   eyebrowClassName = 'text-primary',
+  titleClassName = 'text-foreground',
   noteClassName = 'text-muted',
-  starClassName = 'text-primary'
+  starClassName = 'text-primary',
+  cardClassName = 'border-border bg-background/60'
 }: PlaceholderReviewsProps) {
   const headingId = `${id}-title`;
 
@@ -79,7 +85,7 @@ export function PlaceholderReviews({
           >
             {eyebrow}
           </p>
-          <Heading id={headingId} level={2} className="text-foreground mt-5 font-medium">
+          <Heading id={headingId} level={2} className={`mt-5 font-medium ${titleClassName}`}>
             {title}
           </Heading>
           <span className="bg-secondary mt-6 block h-px w-16" aria-hidden="true" />
@@ -91,7 +97,7 @@ export function PlaceholderReviews({
         <ul className="mt-12 grid list-none grid-cols-1 gap-6 p-0 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
             <li key={index}>
-              <figure className="border-border bg-background/60 m-0 flex h-full flex-col rounded-lg border p-6">
+              <figure className={`m-0 flex h-full flex-col rounded-lg border p-6 ${cardClassName}`}>
                 <FiveStars label={ratingLabel} colorClassName={starClassName} />
                 <blockquote className="font-body text-foreground/80 mt-4 flex-1 text-base italic leading-relaxed">
                   {item.text}

@@ -127,13 +127,15 @@ export const restaurantConfig: RestaurantConfig = {
     // della storia per non lasciare un percorso inesistente nel config.
     familyImage: '/images/story/3no-story-piatto-salmone-cucina.webp',
     /*
-     * Carosello "Lo chef" (Nicolò Treno). Due scatti, in ordine di visione:
+     * Carosello "Lo chef" (Nicolò Treno). Tre scatti, in ordine di visione:
      * prima Nicolò al banco coi pomodorini (_C6A8141), poi mentre impiatta il
-     * salmone (_C6A7649). Con due immagini ImageCarousel mostra i controlli.
+     * salmone (_C6A7649), infine le mani che puliscono il pesce col lime e il
+     * prezzemolo sul tagliere blu (_C6A8016). ImageCarousel mostra i controlli.
      */
     chefImages: [
       {id: 'nicolo-pomodorini', src: '/images/chef/3no-chef-nicolo-pomodorini.webp'},
-      {id: 'nicolo-impiatta-salmone', src: '/images/chef/3no-chef-nicolo-impiatta-salmone.webp'}
+      {id: 'nicolo-impiatta-salmone', src: '/images/chef/3no-chef-nicolo-impiatta-salmone.webp'},
+      {id: 'mani-lime-prezzemolo', src: '/images/chef/3no-chef-mani-lime-prezzemolo.webp'}
     ]
     /*
      * NIENTE `storyImages`: la sezione "La cucina" è un mosaico, e le sue foto
@@ -157,7 +159,7 @@ export const restaurantConfig: RestaurantConfig = {
    */
   menu: {
     courses: [],
-    // Vetrina "Le nostre creazioni": otto piatti, disposti a MOSAICO (prova). Gli
+    // Vetrina "Le nostre creazioni": nove piatti, disposti a MOSAICO (prova). Gli
     // alt vivono nell'i18n → Menu.gallery.<id>.alt.
     gallery: [
       {id: 'alici-limone', image: '/images/menu/3no-menu-alici-limone.webp'},
@@ -167,7 +169,8 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'salmone-marinato', image: '/images/menu/3no-menu-salmone-marinato.webp'},
       {id: 'gamberi-rossi-acqua', image: '/images/menu/3no-menu-gamberi-rossi-acqua.webp'},
       {id: 'pesce-pomodorini-padella', image: '/images/menu/3no-menu-pesce-pomodorini-padella.webp'},
-      {id: 'nigiri-gambero-tramonto', image: '/images/menu/3no-menu-nigiri-gambero-tramonto.webp'}
+      {id: 'nigiri-gambero-tramonto', image: '/images/menu/3no-menu-nigiri-gambero-tramonto.webp'},
+      {id: 'primo-pomodoro-forchetta', image: '/images/menu/3no-menu-primo-pomodoro-forchetta.webp'}
     ]
   },
   // TODO: CANTINA — numero etichette reale da definire.

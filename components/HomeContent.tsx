@@ -234,10 +234,12 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         closeLabel={tMenuFood('closeLabel')}
       />
 
-      {/* Recensioni segnaposto. PROVA: fondo azzurro-turchese (reversibile —
-          basta togliere `bg-turquoise` per tornare alla sabbia `data-band="03"`).
-          Testo scuro (AA verificato sul turchese) e stelle gialle. */}
-      <div className="bg-turquoise">
+      {/* Recensioni segnaposto. Fondo PRIMARY (#1b6e86, lo stesso del bottone
+          Prenota nell'header). Sul teal scuro tutto il testo diretto (occhiello,
+          titolo, nota) va CHIARO per l'AA, le card diventano CHIARE opache
+          (`bg-background`) col testo scuro dentro, le stelle restano gialle oro.
+          Reversibile: basta rimettere `bg-turquoise` e gli override precedenti. */}
+      <div className="bg-primary">
         <PlaceholderReviews
           id={domIdOf('reviews')}
           eyebrow={tReviewsPh('eyebrow')}
@@ -245,11 +247,14 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
           note={tReviewsPh('note')}
           ratingLabel={tReviewsPh('ratingLabel')}
           items={reviewPlaceholders}
-          /* Sul turchese: occhiello e nota SCURI (AA; primary/muted non reggono),
-             stelle GIALLE oro. */
-          eyebrowClassName="text-foreground"
-          noteClassName="text-foreground/80"
+          /* Sul primary: occhiello/titolo/nota CHIARI (primary-foreground = #f7f9fa:
+             5,49:1 sul teal, la nota a /90 ≈ 4,8:1, entrambe AA), card chiare opache
+             (testo scuro leggibile dentro), stelle GIALLE oro. */
+          eyebrowClassName="text-primary-foreground"
+          titleClassName="text-primary-foreground"
+          noteClassName="text-primary-foreground/90"
           starClassName="text-[#F4B400]"
+          cardClassName="border-transparent bg-background"
         />
       </div>
 

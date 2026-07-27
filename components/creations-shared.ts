@@ -38,7 +38,8 @@ const CREATIONS_ASPECTS = [
   'aspect-[2/3]',
   'aspect-[4/5]',
   'aspect-[3/4]',
-  'aspect-[2/3]'
+  'aspect-[2/3]',
+  'aspect-[3/4]'
 ] as const;
 
 /** Classe d'aspetto della cella i-esima (cicla se le foto superano il pattern). */
