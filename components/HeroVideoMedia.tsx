@@ -18,73 +18,46 @@ export interface HeroVideoMediaProps {
 }
 
 /*
- * "Blur-hero": due livelli dello STESSO video verticale (9:16), che RIEMPIONO il
- * contenitore genitore (che deve essere `relative`). Usato sia a destra su
- * desktop (metà larghezza) sia in cima su mobile.
+ * Video verticale (9:16) che riempie/entra nel contenitore genitore (`relative`).
  *
- *  FONDO (solo desktop): video in `object-cover`, SFOCATO (blur ~32px) e scurito
- *   (brightness 0.6) → riempie la metà destra di colore/movimento, niente bande.
- *  PRIMO PIANO: video `object-cover` su mobile (contenitore 9:16, riempie pieno)
- *   e `object-contain` su desktop (video INTERO centrato sul fondo sfocato).
+ *  MOBILE: `object-cover` (contenitore 9:16 → riempie pieno, niente bande).
+ *  DESKTOP: `object-contain` + un lieve `scale` UNIFORME (compromesso). Il
+ *   contain entrerebbe intero ma stretto (margini teal larghi); lo scale allarga
+ *   il video riducendo i margini, al prezzo di un taglio LIEVE (~15%) sopra/sotto
+ *   (clip dell'`overflow-hidden` del contenitore). Scala uniforme ⇒ NIENTE
+ *   deformazione; `object-center` tiene il taglio simmetrico.
  *
- * Peso: stesso src → un solo download (cache). Il fondo decodifica un secondo
- * stream SOLO su desktop (gate `min-width:1024px`); su mobile il contenitore è
- * già 9:16, quindi basta un video in cover, niente fondo.
- *
- * Tutti loop intero (~26s), muto, playsinline, autoplay. Su
- * prefers-reduced-motion / no-JS / errore: poster statico.
+ * Loop intero (~26s), muto, playsinline, autoplay. Su prefers-reduced-motion /
+ * no-JS / errore: poster statico (stesso fit+scale, così il fallback combacia).
  */
 const VIDEO_ATTRS = {autoPlay: true, muted: true, loop: true, playsInline: true} as const;
+const FIT = 'object-cover object-center lg:object-contain lg:scale-[1.18]';
 
 export function HeroVideoMedia({poster, alt, sources}: HeroVideoMediaProps) {
+  // Server e primo render: poster (LCP veloce, coerente con reduced-motion).
   const [motionOk, setMotionOk] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setMotionOk(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const mq = window.matchMedia('(min-width: 1024px)');
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
   }, []);
 
   const showVideo = motionOk && !failed;
 
-  return (
-    <>
-      {/* FONDO sfocato — solo desktop + video attivo. `scale-110` copre il bordo
-          che il blur schiarisce. Decorativo (aria-hidden). */}
-      {showVideo && isDesktop ? (
-        <video
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full scale-110 object-cover blur-[32px] brightness-[0.6]"
-          {...VIDEO_ATTRS}
-        >
-          {sources.map((s) => (
-            <source key={s.src} src={s.src} type={s.type} />
-          ))}
-        </video>
-      ) : null}
-
-      {/* PRIMO PIANO — cover su mobile (9:16 pieno), contain su desktop (intero). */}
-      {showVideo ? (
-        <video
-          className="absolute inset-0 h-full w-full object-cover lg:object-contain"
-          poster={poster}
-          aria-label={alt || undefined}
-          onError={() => setFailed(true)}
-          {...VIDEO_ATTRS}
-        >
-          {sources.map((s) => (
-            <source key={s.src} src={s.src} type={s.type} />
-          ))}
-        </video>
-      ) : (
-        // Poster statico: SSR, no-JS, prefers-reduced-motion, o errore video.
-        <Image src={poster} alt={alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover lg:object-contain" />
-      )}
-    </>
+  return showVideo ? (
+    <video
+      className={`absolute inset-0 h-full w-full ${FIT}`}
+      poster={poster}
+      aria-label={alt || undefined}
+      onError={() => setFailed(true)}
+      {...VIDEO_ATTRS}
+    >
+      {sources.map((s) => (
+        <source key={s.src} src={s.src} type={s.type} />
+      ))}
+    </video>
+  ) : (
+    // Poster statico: SSR, no-JS, prefers-reduced-motion, o errore video.
+    <Image src={poster} alt={alt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className={FIT} />
   );
 }

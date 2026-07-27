@@ -18,7 +18,7 @@ export interface HeroSplitProps {
   reserveCta: HeroSplitCta;
   /** CTA secondario: ancora '#menu'. */
   menuCta: HeroSplitCta;
-  /** Poster/fallback e sorgenti del video (blur-hero). */
+  /** Poster/fallback e sorgenti del video. */
   poster: string;
   alt: string;
   sources: readonly HeroVideoSource[];
@@ -27,20 +27,18 @@ export interface HeroSplitProps {
 }
 
 /*
- * Hero SPLIT: testo a sinistra su fascia teal (primary), blur-hero a destra.
+ * Hero SPLIT — diviso ESATTAMENTE a metà.
  *
- *  DESKTOP (≥lg): due colonne a 100vh.
- *   - sinistra ~50%: fascia `primary` (#1b6e86, come il bottone Prenota) con i
- *     testi CHIARI (primary-foreground) centrati; contrasto AA verificato.
- *   - destra ~50%: il blur-hero (video contain centrato + fondo sfocato dello
- *     stesso video), confinato nella metà.
- *  MOBILE (<lg): colonna singola — il video (9:16, cover pieno, niente fondo
- *   sfocato perché il contenitore è già 9:16) SOPRA, poi la fascia teal coi testi
- *   SOTTO. Testo su fondo pieno = massima leggibilità.
+ *  DESKTOP (≥lg): due colonne affiancate (flex-row), 50% / 50%, a 100vh.
+ *   - SINISTRA: fascia `primary` (teal) coi testi CHIARI (AA), centrati.
+ *   - DESTRA: il VIDEO 9:16 in `object-contain` + un lieve scale uniforme
+ *     (compromesso): allarga il video nella metà — margini teal ai lati più
+ *     stretti — con un taglio LIEVE sopra/sotto e SENZA deformazione (vedi
+ *     HeroVideoMedia). L'hero resta a 100vh.
+ *  MOBILE (<lg): colonna singola (flex-col) — video 9:16 SOPRA (cover), testi SOTTO.
  *
- * L'ordine flex inverte tra mobile e desktop: media order-1 in cima su mobile,
- * order-2 a destra su desktop; teal order-2 sotto su mobile, order-1 a sinistra
- * su desktop. L'onda in fondo attraversa tutta la larghezza.
+ * L'ordine flex si inverte tra mobile e desktop (video order-1/testi order-2 su
+ * mobile → testi order-1/video order-2 su desktop). Onda in fondo, z-20.
  */
 export function HeroSplit({
   logo,
@@ -54,11 +52,12 @@ export function HeroSplit({
   wave
 }: HeroSplitProps) {
   return (
-    <section className="bg-surface-dark relative w-full overflow-hidden lg:h-screen lg:min-h-[600px]">
-      <div className="flex h-full flex-col lg:flex-row">
-        {/* FASCIA TEAL coi testi — sotto su mobile, a sinistra su desktop. */}
-        <div className="bg-primary text-primary-foreground order-2 flex w-full flex-col items-center justify-center gap-6 px-6 py-16 text-center lg:order-1 lg:h-full lg:w-1/2 lg:px-12 lg:py-0">
-          {/* Wordmark chiaro. */}
+    <section className="bg-primary relative w-full overflow-hidden lg:h-screen lg:min-h-[600px]">
+      <div className="flex flex-col lg:h-full lg:flex-row">
+        {/* TESTI — sotto su mobile (teal pieno), a sinistra su desktop (metà
+            ESATTA 50%). Centrati verticalmente; su desktop la colonna riempie
+            l'altezza dell'hero (100vh). */}
+        <div className="bg-primary text-primary-foreground order-2 flex w-full flex-col items-center justify-center gap-6 px-6 py-16 text-center lg:order-1 lg:w-1/2 lg:items-start lg:px-14 lg:py-0 lg:text-left">
           <div className="motion-safe:rt-hero-lockup">{logo}</div>
 
           <h1 className="motion-safe:rt-hero-tagline font-display text-[clamp(30px,4.5vw,52px)] font-medium leading-tight">
@@ -71,7 +70,7 @@ export function HeroSplit({
             </p>
           ) : null}
 
-          <div className="motion-safe:rt-hero-ctas mt-2 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center">
+          <div className="motion-safe:rt-hero-ctas mt-2 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center lg:justify-start">
             {/* Primario: bianco su teal (contrasto forte), apre il form. */}
             <a
               href={reserveCta.href}
@@ -89,18 +88,22 @@ export function HeroSplit({
           </div>
         </div>
 
-        {/* BLUR-HERO — in cima su mobile (contenitore 9:16), a destra su desktop
-            (metà, altezza piena). `relative` perché i video dentro sono absolute. */}
-        <div className="bg-surface-dark relative order-1 aspect-[9/16] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:h-full lg:w-1/2">
+        {/* VIDEO — in cima su mobile (blocco 9:16, cover), a destra su desktop
+            (metà esatta 50%). Su desktop la colonna riempie l'altezza dell'hero
+            (100vh, `lg:h-full`) e il video (contain + lieve scale) la occupa
+            quasi tutta: margini teal (`bg-primary`) stretti ai lati, taglio lieve
+            sopra/sotto. `overflow-hidden` ritaglia l'eccedenza dello scale. */}
+        <div className="bg-primary relative order-1 aspect-[9/16] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:h-full lg:w-1/2">
           <HeroVideoMedia poster={poster} alt={alt} sources={sources} />
         </div>
       </div>
 
-      {/* Onda di transizione verso Chi siamo, a tutta larghezza. */}
+      {/* Onda di transizione verso Chi siamo, a tutta larghezza, SOPRA tutto
+          (z-20) così resta visibile anche sopra la fascia testi. */}
       {wave != null ? (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-[1] ${wave.colorClassName}`}
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 ${wave.colorClassName}`}
         >
           <svg
             viewBox="0 0 1440 80"
