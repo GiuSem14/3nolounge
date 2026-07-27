@@ -54,12 +54,23 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
     setError(false);
   }, []);
 
-  // Intercetta i click su qualsiasi `a[href="#prenota"]` (header, hero, Chi siamo).
+  // Handler CONDIVISO: un solo form, aperto da TUTTI i punti di prenotazione
+  // (header desktop/mobile, hero, AboutSection). Il criterio è FUNZIONALE —
+  // l'ancora sentinella `reserve` = '#prenota' del config, o un esplicito
+  // `data-reserve` — NON il testo del bottone. Delegando sul document, i
+  // componenti condivisi (Header, Hero, AboutSection) restano invariati:
+  // rendono `<a href="#prenota">` e vengono catturati qui, senza dover passare
+  // un onClick attraverso @repo/ui.
+  //
+  // `href$="#prenota"` copre anche un href risolto col locale ('/it#prenota');
+  // `[data-reserve]` è l'aggancio per trigger non-àncora (es. un <button>).
+  // Restano ESCLUSI, come voluto: il "Chiama" dentro il form e il "Prenota" di
+  // /qr, entrambi `tel:` (niente #prenota né data-reserve).
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const link = target?.closest<HTMLAnchorElement>('a[href="#prenota"]');
-      if (link == null) return;
+      const trigger = target?.closest<HTMLElement>('a[href$="#prenota"], [data-reserve]');
+      if (trigger == null) return;
       e.preventDefault();
       setOpen(true);
     };

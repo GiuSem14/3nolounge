@@ -103,8 +103,9 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
         social={footerSocial}
         copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
       />
-      {/* Form prenotazione (client): si apre da ogni "Prenota" (intercetta i link
-          `a[href="#prenota"]`). Numero WhatsApp di TEST; "Chiama" sul numero reale. */}
+      {/* Form prenotazione (client), montato UNA sola volta: si apre da ogni
+          punto di prenotazione (header, hero, Chi siamo) via l'ancora sentinella
+          `#prenota` o `data-reserve`. Numero WhatsApp di TEST; "Chiama" reale. */}
       <ReservationModal
         whatsappNumber={WHATSAPP_TEST_NUMBER}
         callHref={`tel:${reservationConfig.location.phone.e164}`}
