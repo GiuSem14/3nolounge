@@ -6,7 +6,7 @@
   "HomePage": {
     "eyebrow": "3No · prossima apertura",
     "title": "Il mare, in tavola",
-    "subtitle": "La cucina di Nicolò Treno: gli stessi valori di famiglia, in chiave più leggera e marina.",
+    "subtitle": "La cucina di Niccolò Treno: gli stessi valori di famiglia, in chiave più leggera e marina.",
     "ctaReservations": "Resta aggiornato",
     "ctaStory": "Scopri di più"
   },
@@ -17,14 +17,262 @@
     "place": "Donnalucata — Zafran Boutique Hotel",
     "cta": "Contatti e prenotazioni"
   },
+  "Nav": {
+    "menu": "Menù",
+    "chef": "Lo chef",
+    "story": "La cucina",
+    "venue": "Il locale",
+    "reviews": "Recensioni",
+    "contact": "Contatti"
+  },
+  "Cta": {
+    "reserve": "Prenota"
+  },
+  "Header": {
+    "home": "3No — torna alla home",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "instagram": "Seguici su Instagram",
+    "switchLanguage": "Cambia lingua",
+    "mainNav": "Navigazione principale"
+  },
+  "Carousel": {
+    "region": "Galleria fotografica",
+    "previous": "Foto precedente",
+    "next": "Foto successiva",
+    "goToImage": "Vai alla foto {n}"
+  },
+  "Hero": {
+    "imageAlt": "Un piatto di gamberi rossi crudi tenuto sopra il pelo dell'acqua, controluce sul mare di Donnalucata.",
+    "claim": "Il mare, in tavola",
+    "locationLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "Cucina di mare a due passi dalla spiaggia, con la stessa ospitalità di famiglia.",
+    "ctaPrimary": "Prenota un tavolo",
+    "ctaSecondary": "La nostra cucina"
+  },
+  "About": {
+    "eyebrow": "Ristorante di pesce — Donnalucata",
+    "title": "Il mare, in tavola",
+    "body": [
+      "Cucina di pesce a due passi dalla spiaggia: una piccola carta fissa — crudi, primi e secondi — e ogni giorno i piatti del pescato.",
+      "Si sceglie la mattina, in base a cosa portano le barche. Poche cotture, condimenti misurati, la materia prima al centro."
+    ],
+    "cta": "Prenota un tavolo"
+  },
+  "Menu": {
+    "eyebrow": "In cucina",
+    "title": "Quello che portiamo in tavola",
+    "intro": "Il pescato del giorno, le verdure degli orti iblei, le paste fatte in casa. La carta cambia con quello che il mare e la stagione permettono.",
+    "gallery": {
+      "alici-limone": {
+        "alt": "Filetti di alice marinati disposti a raggiera su un piatto bianco, con spicchi di limone e olive."
+      },
+      "zuppa-legumi": {
+        "alt": "Zuppa di legumi in una ciotola di coccio, con crostini di pane e scaglie di formaggio."
+      },
+      "nigiri-gambero": {
+        "alt": "Bocconi di riso con gambero rosso crudo su un piatto rettangolare azzurro."
+      },
+      "primo-pomodoro": {
+        "alt": "Piatto di pesce con pomodorini a pezzi, visto dall'alto su una tovaglietta azzurra."
+      },
+      "salmone-marinato": {
+        "alt": "Scaloppe di salmone marinato disposte a ventaglio, con gocce di salsa verde e agrumi."
+      },
+      "gamberi-rossi-acqua": {
+        "alt": "Un piatto di gamberi rossi tenuto sopra il pelo dell'acqua, controluce sul mare."
+      },
+      "pesce-pomodorini-padella": {
+        "alt": "Tranci di pesce con pomodorini e basilico in una padella, visti dall'alto."
+      },
+      "nigiri-gambero-tramonto": {
+        "alt": "Bocconi di riso con gambero rosso su un piatto, controluce nella luce calda del tramonto."
+      },
+      "primo-pomodoro-forchetta": {
+        "alt": "Filetto di pesce con pomodorini e capperi in salsa, tagliato con forchetta e coltello su un piatto bianco a tavola sul mare."
+      }
+    }
+  },
+  "Creations": {
+    "eyebrow": "La nostra cucina",
+    "title": "Le nostre creazioni",
+    "intro": "Qualche piatto dal nostro banco: crudi, primi e secondi che cambiano con il pescato del giorno."
+  },
+  "MenuFood": {
+    "eyebrow": "La carta",
+    "title": "Dal mare, ogni giorno",
+    "note": "Il menu cambia ogni giorno secondo il pescato.",
+    "provisional": "Bozza provvisoria da confermare — la carta definitiva arriverà con l'apertura.",
+    "openLabel": "Vedi il menu",
+    "closeLabel": "Nascondi il menu",
+    "pricePlaceholder": "—",
+    "courses": {
+      "crudi": {
+        "label": "Crudi",
+        "dishes": {
+          "c1": "Gambero rosso, olio e agrumi",
+          "c2": "Tartare di pesce del giorno",
+          "c3": "Carpaccio di ricciola e limone"
+        }
+      },
+      "primi": {
+        "label": "Primi",
+        "dishes": {
+          "p1": "Spaghetto ai ricci di mare",
+          "p2": "Risotto al pescato del giorno",
+          "p3": "Pasta fresca con vongole e bottarga"
+        }
+      },
+      "secondi": {
+        "label": "Secondi",
+        "dishes": {
+          "s1": "Pesce del giorno alla griglia",
+          "s2": "Frittura di paranza",
+          "s3": "Zuppa di pesce e crostacei"
+        }
+      },
+      "dolci": {
+        "label": "Dolci",
+        "dishes": {
+          "d1": "Cannolo scomposto agli agrumi",
+          "d2": "Semifreddo alla mandorla",
+          "d3": "Granita di stagione"
+        }
+      }
+    }
+  },
+  "Chef": {
+    "eyebrow": "Lo chef",
+    "title": "Niccolò Treno",
+    "body": [
+      "Cresciuto tra la sala e la cucina di Al Fogher, il ristorante di famiglia a Piazza Armerina, dove ha imparato il mestiere accanto al padre Angelo.",
+      "A Donnalucata porta la stessa idea di ospitalità, alleggerita: meno formalità, più mare, piatti che si spiegano da soli.",
+      "Lavora con i pescatori del posto e con gli orti dell'entroterra: quello che si cucina si decide la mattina, quando si vede cosa è arrivato."
+    ],
+    "images": {
+      "niccolo-pomodorini": {
+        "alt": "Niccolò Treno in polo bianca 3No taglia pomodorini al banco della cucina, tra ciotole di verdure e basilico."
+      },
+      "niccolo-impiatta-salmone": {
+        "alt": "Niccolò Treno impiatta una scaloppa di salmone marinato al banco d'acciaio, con una pennellata di salsa."
+      },
+      "mani-lime-prezzemolo": {
+        "alt": "Mani con guanti neri puliscono un pesce intero su un tagliere blu, con prezzemolo tritato e mezzo lime in primo piano."
+      }
+    }
+  },
+  "Story": {
+    "eyebrow": "La cucina",
+    "title": "Il mare come dispensa",
+    "statement": ["Togliere,", "non aggiungere"],
+    "lines": [
+      "Il pescato arriva dalle barche che rientrano all'alba, a poche centinaia di metri.",
+      "Cotture brevi e condimenti misurati: nel piatto resta il sapore del mare."
+    ],
+    "gallery": {
+      "piatto-salmone-cucina": {
+        "alt": "Il piatto di salmone marinato rifinito al banco della cucina, con una ciotolina di salsa verde accanto."
+      },
+      "pesce-lime-mortaio": {
+        "alt": "Mani che pestano nel mortaio di marmo sopra un pesce intero adagiato in una teglia con l'olio."
+      },
+      "formaggio-tagliere": {
+        "alt": "Un coltello affetta sottile una forma di formaggio fresco su un tagliere di legno."
+      },
+      "triglie-tagliere": {
+        "alt": "Due triglie appena pescate tenute in mano sopra il tagliere blu."
+      }
+    }
+  },
+  "Venue": {
+    "eyebrow": "Gli spazi",
+    "title": "Il locale",
+    "intro": "Sale chiare dentro lo Zafran Boutique Hotel e una terrazza che d'estate guarda il lungomare.",
+    "gallery": {
+      "terrazza-lungomare": {
+        "alt": "Il cancello aperto della terrazza sulla passeggiata di Donnalucata, con il mare e la scogliera sullo sfondo."
+      },
+      "tavolo-coppia-mare": {
+        "alt": "Due ospiti a pranzo a un tavolo della terrazza, con il mare alle spalle."
+      },
+      "brindisi-terrazza": {
+        "alt": "Brindisi con calici di vino bianco sopra un tavolo apparecchiato in terrazza."
+      }
+    }
+  },
+  "Reviews": {
+    "eyebrow": "Dicono di noi",
+    "title": "Le parole dei nostri ospiti",
+    "cta": "Leggi tutte su Google",
+    "cardRatingLabel": "Valutazione {rating} su 5",
+    "items": {}
+  },
+  "ReviewsPlaceholder": {
+    "eyebrow": "Dicono di noi",
+    "title": "Le parole dei nostri ospiti",
+    "note": "Segnaposto: nomi, testi e voti sono finti, da sostituire con le recensioni reali dalla scheda Google dopo l'apertura.",
+    "ratingLabel": "Valutazione 5 su 5",
+    "items": [
+      {
+        "name": "Giulia M.",
+        "text": "Pesce freschissimo e servizio attento. Il crudo di gambero era eccezionale, torneremo di sicuro."
+      },
+      {
+        "name": "Marco T.",
+        "text": "Posto bellissimo a due passi dal mare e cucina che rispetta la materia prima. Ottima esperienza."
+      },
+      {
+        "name": "Elena R.",
+        "text": "Ci siamo trovati benissimo: piatti curati, porzioni giuste e un'accoglienza calorosa."
+      }
+    ]
+  },
+  "Contact": {
+    "eyebrow": "Contatti",
+    "title": "Dove trovarci",
+    "intro": "Siamo dentro lo Zafran Boutique Hotel, a Donnalucata. Per un tavolo, meglio chiamare.",
+    "addressTitle": "Dove siamo",
+    "directions": "Come arrivare",
+    "hoursTitle": "Orari",
+    "closed": "Chiuso",
+    "contactTitle": "Contatti",
+    "call": "Chiama {phone}",
+    "email": "Scrivici",
+    "mapTitle": "Mappa — come raggiungere 3No"
+  },
+  "Footer": {
+    "brandLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "Il mare, in tavola.",
+    "contactTitle": "Contatti",
+    "navTitle": "Naviga",
+    "socialTitle": "Seguici",
+    "copyright": "© {year} 3No. Tutti i diritti riservati."
+  },
   "Reservation": {
+    "eyebrow": "Prenotazioni",
     "title": "Prenota un tavolo",
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",
     "whatsappCta": "Prenota su WhatsApp",
     "phoneCta": "Chiama {phone}",
     "floatingLabel": "Prenota un tavolo su WhatsApp",
     "whatsappMessage": "Ciao 3No! Vorrei prenotare un tavolo.\n\nNome:\nPersone:\nData:\nOrario:\nNote:",
-    "hoursNote": "Ti rispondiamo negli orari di apertura."
+    "hoursNote": "Ti rispondiamo negli orari di apertura.",
+    "form": {
+      "title": "Prenota un tavolo",
+      "intro": "Compila i dati: ti apriamo WhatsApp col messaggio già pronto da inviare.",
+      "name": "Nome",
+      "guests": "Persone",
+      "date": "Data",
+      "time": "Ora",
+      "phone": "Telefono",
+      "notes": "Note (facoltativo)",
+      "notesPlaceholder": "Allergie, seggiolone, occasione…",
+      "submit": "Invia su WhatsApp",
+      "call": "Chiama",
+      "close": "Chiudi",
+      "greeting": "Ciao 3No! Vorrei prenotare un tavolo.",
+      "required": "Compila nome, persone, data, ora e telefono."
+    }
   },
   "NotFound": {
     "title": "Pagina non trovata",

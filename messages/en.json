@@ -6,7 +6,7 @@
   "HomePage": {
     "eyebrow": "3No · opening soon",
     "title": "The sea, on the table",
-    "subtitle": "Nicolò Treno's cuisine: the same family values, in a lighter, sea-facing key.",
+    "subtitle": "Niccolò Treno's cuisine: the same family values, in a lighter, sea-facing key.",
     "ctaReservations": "Stay updated",
     "ctaStory": "Find out more"
   },
@@ -17,14 +17,262 @@
     "place": "Donnalucata — Zafran Boutique Hotel",
     "cta": "Contacts & reservations"
   },
+  "Nav": {
+    "menu": "Menu",
+    "chef": "The chef",
+    "story": "Our cooking",
+    "venue": "The place",
+    "reviews": "Reviews",
+    "contact": "Contacts"
+  },
+  "Cta": {
+    "reserve": "Book"
+  },
+  "Header": {
+    "home": "3No — back to home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "instagram": "Follow us on Instagram",
+    "switchLanguage": "Change language",
+    "mainNav": "Main navigation"
+  },
+  "Carousel": {
+    "region": "Photo gallery",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goToImage": "Go to photo {n}"
+  },
+  "Hero": {
+    "imageAlt": "A plate of raw red prawns held above the water's edge, backlit against the sea at Donnalucata.",
+    "claim": "The sea, on the table",
+    "locationLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "Seafood cooking a few steps from the beach, with the same family welcome.",
+    "ctaPrimary": "Book a table",
+    "ctaSecondary": "Our cooking"
+  },
+  "About": {
+    "eyebrow": "Seafood restaurant — Donnalucata",
+    "title": "The sea, on the table",
+    "body": [
+      "Seafood cooking a few steps from the beach: a small fixed menu — raw dishes, first and main courses — and the catch of the day, every day.",
+      "It's chosen in the morning, by what the boats bring in. Short cooking times, measured seasoning, the ingredient at the centre."
+    ],
+    "cta": "Book a table"
+  },
+  "Menu": {
+    "eyebrow": "In the kitchen",
+    "title": "What we bring to the table",
+    "intro": "The day's catch, vegetables from the Iblei gardens, pasta made in house. The menu changes with what the sea and the season allow.",
+    "gallery": {
+      "alici-limone": {
+        "alt": "Marinated anchovy fillets fanned out on a white plate, with lemon wedges and olives."
+      },
+      "zuppa-legumi": {
+        "alt": "Pulse soup in an earthenware bowl, with croutons and shavings of cheese."
+      },
+      "nigiri-gambero": {
+        "alt": "Rice bites topped with raw red prawn on a rectangular light blue plate."
+      },
+      "primo-pomodoro": {
+        "alt": "A fish dish with chopped cherry tomatoes, seen from above on a light blue mat."
+      },
+      "salmone-marinato": {
+        "alt": "Slices of marinated salmon fanned out, with drops of green sauce and citrus."
+      },
+      "gamberi-rossi-acqua": {
+        "alt": "A plate of red prawns held above the water's edge, backlit against the sea."
+      },
+      "pesce-pomodorini-padella": {
+        "alt": "Pieces of fish with cherry tomatoes and basil in a pan, seen from above."
+      },
+      "nigiri-gambero-tramonto": {
+        "alt": "Rice bites topped with red prawn on a plate, backlit in the warm sunset light."
+      },
+      "primo-pomodoro-forchetta": {
+        "alt": "A fish fillet with cherry tomatoes and capers in sauce, cut with fork and knife on a white plate at a seaside table."
+      }
+    }
+  },
+  "Creations": {
+    "eyebrow": "Our cooking",
+    "title": "Our creations",
+    "intro": "A few dishes from our counter: raw, first and main courses that change with the day's catch."
+  },
+  "MenuFood": {
+    "eyebrow": "The menu",
+    "title": "From the sea, every day",
+    "note": "The menu changes every day with the catch.",
+    "provisional": "Provisional draft, to be confirmed — the final menu will arrive with the opening.",
+    "openLabel": "See the menu",
+    "closeLabel": "Hide the menu",
+    "pricePlaceholder": "—",
+    "courses": {
+      "crudi": {
+        "label": "Raw",
+        "dishes": {
+          "c1": "Red prawn, olive oil and citrus",
+          "c2": "Tartare of the day's fish",
+          "c3": "Amberjack carpaccio and lemon"
+        }
+      },
+      "primi": {
+        "label": "First courses",
+        "dishes": {
+          "p1": "Spaghetti with sea urchin",
+          "p2": "Risotto with the day's catch",
+          "p3": "Fresh pasta with clams and bottarga"
+        }
+      },
+      "secondi": {
+        "label": "Main courses",
+        "dishes": {
+          "s1": "Grilled fish of the day",
+          "s2": "Fried small fish (paranza)",
+          "s3": "Fish and shellfish soup"
+        }
+      },
+      "dolci": {
+        "label": "Desserts",
+        "dishes": {
+          "d1": "Deconstructed cannolo with citrus",
+          "d2": "Almond semifreddo",
+          "d3": "Seasonal granita"
+        }
+      }
+    }
+  },
+  "Chef": {
+    "eyebrow": "The chef",
+    "title": "Niccolò Treno",
+    "body": [
+      "He grew up between the dining room and the kitchen of Al Fogher, the family restaurant in Piazza Armerina, learning the craft alongside his father Angelo.",
+      "In Donnalucata he brings the same idea of hospitality, made lighter: less formality, more sea, dishes that explain themselves.",
+      "He works with local fishermen and with inland vegetable gardens: what gets cooked is decided in the morning, once you see what has come in."
+    ],
+    "images": {
+      "niccolo-pomodorini": {
+        "alt": "Niccolò Treno in a white 3No polo shirt slicing cherry tomatoes at the kitchen bench, among bowls of vegetables and basil."
+      },
+      "niccolo-impiatta-salmone": {
+        "alt": "Niccolò Treno plating a slice of marinated salmon at the steel bench, with a brushstroke of sauce."
+      },
+      "mani-lime-prezzemolo": {
+        "alt": "Gloved hands cleaning a whole fish on a blue cutting board, with chopped parsley and half a lime in the foreground."
+      }
+    }
+  },
+  "Story": {
+    "eyebrow": "The kitchen",
+    "title": "The sea as a pantry",
+    "statement": ["Take away,", "don't add"],
+    "lines": [
+      "The catch comes off the boats that return at dawn, a few hundred metres away.",
+      "Short cooking times, measured seasoning: what stays on the plate is the sea."
+    ],
+    "gallery": {
+      "piatto-salmone-cucina": {
+        "alt": "The marinated salmon dish finished at the kitchen bench, with a small bowl of green sauce beside it."
+      },
+      "pesce-lime-mortaio": {
+        "alt": "Hands working a marble mortar above a whole fish resting in an oiled baking dish."
+      },
+      "formaggio-tagliere": {
+        "alt": "A knife slicing a fresh cheese into thin shavings on a wooden board."
+      },
+      "triglie-tagliere": {
+        "alt": "Two freshly caught red mullets held in hand above the blue board."
+      }
+    }
+  },
+  "Venue": {
+    "eyebrow": "The spaces",
+    "title": "The place",
+    "intro": "Bright rooms inside the Zafran Boutique Hotel and a terrace that looks onto the seafront in summer.",
+    "gallery": {
+      "terrazza-lungomare": {
+        "alt": "The open gate of the terrace onto the Donnalucata promenade, with the sea and the rocks beyond."
+      },
+      "tavolo-coppia-mare": {
+        "alt": "Two guests at lunch at a terrace table, with the sea behind them."
+      },
+      "brindisi-terrazza": {
+        "alt": "A toast with glasses of white wine over a laid table on the terrace."
+      }
+    }
+  },
+  "Reviews": {
+    "eyebrow": "What people say",
+    "title": "In our guests' words",
+    "cta": "Read them all on Google",
+    "cardRatingLabel": "Rated {rating} out of 5",
+    "items": {}
+  },
+  "ReviewsPlaceholder": {
+    "eyebrow": "What people say",
+    "title": "In our guests' words",
+    "note": "Placeholder: names, texts and ratings are fake, to be replaced with real reviews from the Google listing after the opening.",
+    "ratingLabel": "Rated 5 out of 5",
+    "items": [
+      {
+        "name": "Giulia M.",
+        "text": "Wonderfully fresh fish and attentive service. The raw prawn was outstanding — we'll definitely be back."
+      },
+      {
+        "name": "Marco T.",
+        "text": "Beautiful spot right by the sea and cooking that respects the ingredients. A great experience."
+      },
+      {
+        "name": "Elena R.",
+        "text": "We had a lovely time: carefully prepared dishes, right-sized portions and a warm welcome."
+      }
+    ]
+  },
+  "Contact": {
+    "eyebrow": "Contacts",
+    "title": "Where to find us",
+    "intro": "We are inside the Zafran Boutique Hotel, in Donnalucata. For a table, calling works best.",
+    "addressTitle": "Where we are",
+    "directions": "Get directions",
+    "hoursTitle": "Opening hours",
+    "closed": "Closed",
+    "contactTitle": "Contacts",
+    "call": "Call {phone}",
+    "email": "Write to us",
+    "mapTitle": "Map — how to reach 3No"
+  },
+  "Footer": {
+    "brandLine": "Donnalucata — Zafran Boutique Hotel",
+    "tagline": "The sea, on the table.",
+    "contactTitle": "Contacts",
+    "navTitle": "Explore",
+    "socialTitle": "Follow us",
+    "copyright": "© {year} 3No. All rights reserved."
+  },
   "Reservation": {
+    "eyebrow": "Reservations",
     "title": "Reserve a table",
     "description": "Message us on WhatsApp or give us a call: we answer in person.",
     "whatsappCta": "Reserve on WhatsApp",
     "phoneCta": "Call {phone}",
     "floatingLabel": "Reserve a table on WhatsApp",
     "whatsappMessage": "Hello 3No! I would like to reserve a table.\n\nName:\nGuests:\nDate:\nTime:\nNotes:",
-    "hoursNote": "We reply during opening hours."
+    "hoursNote": "We reply during opening hours.",
+    "form": {
+      "title": "Reserve a table",
+      "intro": "Fill in the details: we'll open WhatsApp with the message ready to send.",
+      "name": "Name",
+      "guests": "Guests",
+      "date": "Date",
+      "time": "Time",
+      "phone": "Phone",
+      "notes": "Notes (optional)",
+      "notesPlaceholder": "Allergies, high chair, occasion…",
+      "submit": "Send on WhatsApp",
+      "call": "Call",
+      "close": "Close",
+      "greeting": "Hello 3No! I would like to reserve a table.",
+      "required": "Please fill in name, guests, date, time and phone."
+    }
   },
   "NotFound": {
     "title": "Page not found",
