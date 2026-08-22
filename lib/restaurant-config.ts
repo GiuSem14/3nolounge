@@ -12,7 +12,7 @@ import type {RestaurantConfig} from '@repo/ui';
  * NIENTE `foundedYear` (nuova apertura). Rispetto ad Al Fogher il profilo è
  * più marino e leggero.
  *
- * ⚠️ STATO DATI (in aggiornamento man mano che Nicolò conferma):
+ * ⚠️ STATO DATI (in aggiornamento man mano che Niccolò conferma):
  *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, Instagram.
  *  ✗ ANCORA PLACEHOLDER (vedi i TODO): orari, mappa/come-arrivare, menù,
  *    cantina, email, foto/hero.
@@ -127,14 +127,14 @@ export const restaurantConfig: RestaurantConfig = {
     // della storia per non lasciare un percorso inesistente nel config.
     familyImage: '/images/story/3no-story-piatto-salmone-cucina.webp',
     /*
-     * Carosello "Lo chef" (Nicolò Treno). Tre scatti, in ordine di visione:
-     * prima Nicolò al banco coi pomodorini (_C6A8141), poi mentre impiatta il
+     * Carosello "Lo chef" (Niccolò Treno). Tre scatti, in ordine di visione:
+     * prima Niccolò al banco coi pomodorini (_C6A8141), poi mentre impiatta il
      * salmone (_C6A7649), infine le mani che puliscono il pesce col lime e il
      * prezzemolo sul tagliere blu (_C6A8016). ImageCarousel mostra i controlli.
      */
     chefImages: [
-      {id: 'nicolo-pomodorini', src: '/images/chef/3no-chef-nicolo-pomodorini.webp'},
-      {id: 'nicolo-impiatta-salmone', src: '/images/chef/3no-chef-nicolo-impiatta-salmone.webp'},
+      {id: 'niccolo-pomodorini', src: '/images/chef/3no-chef-niccolo-pomodorini.webp'},
+      {id: 'niccolo-impiatta-salmone', src: '/images/chef/3no-chef-niccolo-impiatta-salmone.webp'},
       {id: 'mani-lime-prezzemolo', src: '/images/chef/3no-chef-mani-lime-prezzemolo.webp'}
     ]
     /*
@@ -270,17 +270,20 @@ export const restaurantConfig: RestaurantConfig = {
   },
   /*
    * Recensioni. Struttura predisposta e VUOTA: il ristorante non ha ancora una
-   * scheda Google, quindi non esistono né dato aggregato né recensioni.
+   * scheda Google, quindi non esistono recensioni da mostrare.
    * `items: []` ⇒ sezione e voce di nav non rese (vedi lib/sections.ts).
    *
-   * Quando ci sarà la scheda: rating e count vanno COPIATI da Google (sono
-   * numeri che invecchiano, da riverificare prima del go-live), googleUrl è
-   * l'URL della scheda, e ogni `items[].rating` è il voto REALE lasciato da
-   * quell'autore — mai dedotto dal tono del testo, perché finisce nelle stelle
-   * della card e sarebbe una dichiarazione falsa attribuita a una persona vera.
-   * I testi stanno in messages/*.json → Reviews.items.<id>.text.
+   * Quando ci sarà la scheda: `googleUrl` è il link alle recensioni (bersaglio
+   * della CTA) e ogni `items[].rating` è il voto REALE lasciato da quell'autore
+   * — mai dedotto dal tono del testo, perché finisce nelle stelle della card e
+   * sarebbe una dichiarazione falsa attribuita a una persona vera. I testi
+   * stanno in messages/*.json → Reviews.items.<id>.text.
+   *
+   * NIENTE voto medio né conteggio: il contratto non li prevede più. Erano un
+   * dato congelato che invecchiava da solo a ogni nuova recensione — Al Fogher
+   * li ha tolti dalla pagina per questo, e il tipo condiviso li ha seguiti.
    */
-  reviews: {rating: 0, count: 0, googleUrl: '', items: []},
+  reviews: {googleUrl: '', items: []},
   /*
    * Modulo prenotazione predisposto ma NON montato (ristorante non aperto).
    * Per attivarlo, quando sarà il momento:

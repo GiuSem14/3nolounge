@@ -12,7 +12,7 @@ import {ReservationModal} from '@/components/reservation/ReservationModal';
  * ### SEGNAPOSTO: numero WhatsApp di TEST, sostituire col numero reale di 3No ###
  * Il modulo prenotazione di config (reservationConfig) NON usa WhatsApp
  * (whatsappPhone vuoto): il form qui apre wa.me su questo numero di prova finché
- * Nicolò non fornisce il numero WhatsApp definitivo.
+ * Niccolò non fornisce il numero WhatsApp definitivo.
  */
 const WHATSAPP_TEST_NUMBER = '393802644694';
 

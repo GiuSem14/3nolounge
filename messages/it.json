@@ -6,7 +6,7 @@
   "HomePage": {
     "eyebrow": "3No · prossima apertura",
     "title": "Il mare, in tavola",
-    "subtitle": "La cucina di Nicolò Treno: gli stessi valori di famiglia, in chiave più leggera e marina.",
+    "subtitle": "La cucina di Niccolò Treno: gli stessi valori di famiglia, in chiave più leggera e marina.",
     "ctaReservations": "Resta aggiornato",
     "ctaStory": "Scopri di più"
   },
@@ -143,18 +143,18 @@
   },
   "Chef": {
     "eyebrow": "Lo chef",
-    "title": "Nicolò Treno",
+    "title": "Niccolò Treno",
     "body": [
       "Cresciuto tra la sala e la cucina di Al Fogher, il ristorante di famiglia a Piazza Armerina, dove ha imparato il mestiere accanto al padre Angelo.",
       "A Donnalucata porta la stessa idea di ospitalità, alleggerita: meno formalità, più mare, piatti che si spiegano da soli.",
       "Lavora con i pescatori del posto e con gli orti dell'entroterra: quello che si cucina si decide la mattina, quando si vede cosa è arrivato."
     ],
     "images": {
-      "nicolo-pomodorini": {
-        "alt": "Nicolò Treno in polo bianca 3No taglia pomodorini al banco della cucina, tra ciotole di verdure e basilico."
+      "niccolo-pomodorini": {
+        "alt": "Niccolò Treno in polo bianca 3No taglia pomodorini al banco della cucina, tra ciotole di verdure e basilico."
       },
-      "nicolo-impiatta-salmone": {
-        "alt": "Nicolò Treno impiatta una scaloppa di salmone marinato al banco d'acciaio, con una pennellata di salsa."
+      "niccolo-impiatta-salmone": {
+        "alt": "Niccolò Treno impiatta una scaloppa di salmone marinato al banco d'acciaio, con una pennellata di salsa."
       },
       "mani-lime-prezzemolo": {
         "alt": "Mani con guanti neri puliscono un pesce intero su un tagliere blu, con prezzemolo tritato e mezzo lime in primo piano."
@@ -203,7 +203,6 @@
   "Reviews": {
     "eyebrow": "Dicono di noi",
     "title": "Le parole dei nostri ospiti",
-    "aggregate": "{rating, number} · {count, number} recensioni su Google",
     "cta": "Leggi tutte su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {}

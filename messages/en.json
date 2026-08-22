@@ -6,7 +6,7 @@
   "HomePage": {
     "eyebrow": "3No · opening soon",
     "title": "The sea, on the table",
-    "subtitle": "Nicolò Treno's cuisine: the same family values, in a lighter, sea-facing key.",
+    "subtitle": "Niccolò Treno's cuisine: the same family values, in a lighter, sea-facing key.",
     "ctaReservations": "Stay updated",
     "ctaStory": "Find out more"
   },
@@ -143,18 +143,18 @@
   },
   "Chef": {
     "eyebrow": "The chef",
-    "title": "Nicolò Treno",
+    "title": "Niccolò Treno",
     "body": [
       "He grew up between the dining room and the kitchen of Al Fogher, the family restaurant in Piazza Armerina, learning the craft alongside his father Angelo.",
       "In Donnalucata he brings the same idea of hospitality, made lighter: less formality, more sea, dishes that explain themselves.",
       "He works with local fishermen and with inland vegetable gardens: what gets cooked is decided in the morning, once you see what has come in."
     ],
     "images": {
-      "nicolo-pomodorini": {
-        "alt": "Nicolò Treno in a white 3No polo shirt slicing cherry tomatoes at the kitchen bench, among bowls of vegetables and basil."
+      "niccolo-pomodorini": {
+        "alt": "Niccolò Treno in a white 3No polo shirt slicing cherry tomatoes at the kitchen bench, among bowls of vegetables and basil."
       },
-      "nicolo-impiatta-salmone": {
-        "alt": "Nicolò Treno plating a slice of marinated salmon at the steel bench, with a brushstroke of sauce."
+      "niccolo-impiatta-salmone": {
+        "alt": "Niccolò Treno plating a slice of marinated salmon at the steel bench, with a brushstroke of sauce."
       },
       "mani-lime-prezzemolo": {
         "alt": "Gloved hands cleaning a whole fish on a blue cutting board, with chopped parsley and half a lime in the foreground."
@@ -203,7 +203,6 @@
   "Reviews": {
     "eyebrow": "What people say",
     "title": "In our guests' words",
-    "aggregate": "{rating, number} · {count, number} reviews on Google",
     "cta": "Read them all on Google",
     "cardRatingLabel": "Rated {rating} out of 5",
     "items": {}

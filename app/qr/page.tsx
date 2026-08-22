@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 /*
  * Logo del brand. Nessun asset logo è ancora disponibile (loghi vettoriali
- * richiesti a Nicolò — vedi CLAUDE.md): fallback al wordmark testuale "3No".
+ * richiesti a Niccolò — vedi CLAUDE.md): fallback al wordmark testuale "3No".
  * Quando arriverà il logo, valorizzare logoSrc con il path in /public e verrà
  * mostrato al posto del testo.
  */

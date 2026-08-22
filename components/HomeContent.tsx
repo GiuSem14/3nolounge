@@ -103,7 +103,7 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
 
   // Menù: carta SEGNAPOSTO costruita da i18n (prezzi tutti '—', mai inventati).
   // La struttura vive nell'i18n (MenuFood.courses), non nel config: sono dati
-  // provvisori da confermare con Nicolò, non il menù reale.
+  // provvisori da confermare con Niccolò, non il menù reale.
   const foodCoursesRaw = tMenuFood.raw('courses') as Record<
     string,
     {label: string; dishes: Record<string, string>}
@@ -192,7 +192,7 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         cta={{href: anchorOf('reserve'), label: tAbout('cta')}}
       />
 
-      {/* Lo chef: Nicolò Treno, sul teal-mare (`bg-sea`) con testo chiaro
+      {/* Lo chef: Niccolò Treno, sul teal-mare (`bg-sea`) con testo chiaro
           (tone="dark"). L'affondo scuro al centro della pagina. */}
       <div className="bg-sea">
         <SplitSection
