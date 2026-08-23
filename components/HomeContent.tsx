@@ -8,6 +8,7 @@ import {
   SplitSection,
   type SplitSectionImage
 } from '@repo/ui';
+import {buildDirectionsUrl} from '@repo/ui';
 import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
@@ -56,10 +57,11 @@ function toCarouselImages(
 /**
  * Link "come arrivare" generico (ricerca ?q= su Google Maps) = ancora
  * placeholder: stessa euristica della guard di build. Finché è generico il
- * bottone non si mostra.
+ * bottone non si mostra. Accetta anche `undefined`, perché il link ora può
+ * essere derivato (vedi buildDirectionsUrl) e mancare del tutto.
  */
-function isRealDirectionsUrl(url: string): boolean {
-  return !/google\.[a-z.]+\/\?q=/i.test(url);
+function isRealDirectionsUrl(url: string | undefined): url is string {
+  return url != null && url !== '' && !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
 export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps = {}) {
@@ -135,8 +137,12 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
           value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
         }))
       : [];
-  const contactDirections = isRealDirectionsUrl(map.directionsUrl)
-    ? {href: map.directionsUrl, label: tContact('directions')}
+  // Derivato: 3No non ha ancora `geo`, quindi ricade sul link esplicito del
+  // config. Quando le coordinate arriveranno, il link si aggiornerà da sé —
+  // senza la doppia copia che ha già fatto danni su Al Fogher.
+  const directionsUrl = buildDirectionsUrl(restaurantConfig);
+  const contactDirections = isRealDirectionsUrl(directionsUrl)
+    ? {href: directionsUrl, label: tContact('directions')}
     : undefined;
   const contactEmail = restaurantConfig.email
     ? {href: `mailto:${restaurantConfig.email}`, label: tContact('email')}
