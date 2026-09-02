@@ -13,13 +13,20 @@ import type {RestaurantConfig} from '@repo/ui';
  * più marino e leggero.
  *
  * ⚠️ STATO DATI (in aggiornamento man mano che Niccolò conferma):
- *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, Instagram.
- *  ✗ ANCORA PLACEHOLDER (vedi i TODO): orari, mappa/come-arrivare, menù,
- *    cantina, email, foto/hero.
- * Con `preLaunch: true` il sito resta in holding (solo /qr + landing "prossima
- * apertura"): i dati non pronti NON sono esposti e la guard di build sospende il
- * blocco anti-placeholder. All'apertura, completati i campi sopra: preLaunch:
- * false + isDraft: false.
+ *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, Instagram, ORARI,
+ *    mappa/come-arrivare (directionsUrl + embedUrl reali), FOTO dello shooting
+ *    di luglio 2026, RECENSIONI reali dalla scheda Google, DATI LEGALI.
+ *  ✗ ANCORA MANCANTI (vedi i TODO):
+ *    - la carta vera: `menu.courses` è vuoto e la home mostra una bozza
+ *      inventata che vive nell'i18n (namespace MenuFood) — vedi MenuReveal;
+ *    - `email` di contatto (campo assente: footer e Contatti la saltano);
+ *    - `reviews.googleUrl` (senza, niente CTA "Leggi tutte su Google");
+ *    - il numero WhatsApp reale (`reservation.location.whatsappPhone` è vuoto:
+ *      il canale WhatsApp NON viene reso, resta solo il telefono).
+ * Con `preLaunch: true` il sito resta in holding (solo /qr + landing): i dati
+ * non pronti NON sono esposti e la guard di build sospende il blocco
+ * anti-placeholder. All'apertura, completati i campi sopra: preLaunch: false +
+ * isDraft: false.
  */
 export const restaurantConfig: RestaurantConfig = {
   // 3No non è ancora aperto: diversi dati sono ancora placeholder. Vedi @repo/ui/guard.
@@ -73,8 +80,26 @@ export const restaurantConfig: RestaurantConfig = {
     instagram: 'https://instagram.com/3no.lounge'
     // TODO: eventuale profilo Facebook, se disponibile.
   },
+  /*
+   * Orari REALI: aperto tutti i giorni, turno unico serale 17:30–01:00.
+   * NIENTE servizio pranzo — 3No fa solo sera, quindi nessuna fascia 'lunch'.
+   *
+   * ⚠️ Il turno SCAVALCA LA MEZZANOTTE (`closes` 01:00 < `opens` 17:30). Nel
+   * repo oggi non è un problema — l'ho verificato: `opens`/`closes` non vengono
+   * MAI confrontati né sommati da nessuna parte. `formatWeekHours` li concatena
+   * ('17:30–01:00') e `toOpeningHoursSpecification` li copia verbatim nel
+   * JSON-LD, che è la convenzione accettata per gli orari oltre la mezzanotte.
+   * Se un giorno si aggiunge una logica "aperto ora" o un ordinamento per
+   * orario, VA GESTITO il caso closes < opens come "giorno successivo".
+   */
   hours: {
-    // TODO: ORARI REALI — vuoto = nessun servizio dichiarato (ristorante non ancora aperto).
+    monday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
+    tuesday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
+    wednesday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
+    thursday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
+    friday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
+    saturday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
+    sunday: [{service: 'dinner', opens: '17:30', closes: '01:00'}]
   },
   address: {
     // Indirizzo reale: dentro lo Zafran Boutique Hotel a Donnalucata (RG).
@@ -173,7 +198,16 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'primo-pomodoro-forchetta', image: '/images/menu/3no-menu-primo-pomodoro-forchetta.webp'}
     ]
   },
-  // TODO: CANTINA — numero etichette reale da definire.
+  /*
+   * 3No NON ha cantina (vedi l'intestazione: niente sezione `wines`, a
+   * differenza di Al Fogher). `labelCount: 0` NON è un placeholder da riempire:
+   * è il valore corretto, e lo statement block della cantina non viene reso.
+   * Il campo esiste solo perché `CellarStat` è richiesto da `RestaurantConfig`.
+   *
+   * NB: qui c'era un TODO che chiedeva "il numero di etichette reale" —
+   * contraddiceva l'intestazione di questo file e faceva sembrare mancante un
+   * dato che non esiste. Rimosso.
+   */
   cellar: {labelCount: 0},
   /*
    * Sezione "La cucina" (#storia) — MOSAICO affiancato a una colonna breve
@@ -269,30 +303,81 @@ export const restaurantConfig: RestaurantConfig = {
     ]
   },
   /*
-   * Recensioni. Struttura predisposta e VUOTA: il ristorante non ha ancora una
-   * scheda Google, quindi non esistono recensioni da mostrare.
-   * `items: []` ⇒ sezione e voce di nav non rese (vedi lib/sections.ts).
+   * Recensioni REALI dalla scheda Google. Qui chiave + autore (nome proprio) +
+   * voto REALE; i testi stanno in messages/*.json → Reviews.items.<id>.text.
    *
-   * Quando ci sarà la scheda: `googleUrl` è il link alle recensioni (bersaglio
-   * della CTA) e ogni `items[].rating` è il voto REALE lasciato da quell'autore
-   * — mai dedotto dal tono del testo, perché finisce nelle stelle della card e
-   * sarebbe una dichiarazione falsa attribuita a una persona vera. I testi
-   * stanno in messages/*.json → Reviews.items.<id>.text.
+   * `rating: 5` è il voto REALE lasciato da ognuno dei tre autori — copiato
+   * dalla scheda, mai dedotto dal tono del testo: finisce nelle stelle della
+   * card, quindi un voto inventato sarebbe una dichiarazione falsa attribuita a
+   * una persona vera.
+   *
+   * I TESTI NON SI TRADUCONO: sono dichiarazioni di persone reali, e in en.json
+   * stanno in italiano identici a it.json. Tradurli significherebbe mettere in
+   * bocca a qualcuno parole che non ha scritto.
+   *
+   * ⚠️ `googleUrl` ANCORA VUOTO — manca l'URL delle recensioni della scheda
+   * Google di 3No. Finché è vuoto ReviewsBlock non rende la CTA "Leggi tutte su
+   * Google" (il gate è `startsWith('https://')`); le card si vedono comunque.
+   * Al Fogher usa la forma per place_id, che porta DIRETTAMENTE alle recensioni
+   * e non alla scheda intera:
+   *   https://search.google.com/local/reviews?placeid=<PLACE_ID>
+   * Il place_id di 3No non è nel config (`map` ha solo directionsUrl+embedUrl).
    *
    * NIENTE voto medio né conteggio: il contratto non li prevede più. Erano un
    * dato congelato che invecchiava da solo a ogni nuova recensione — Al Fogher
    * li ha tolti dalla pagina per questo, e il tipo condiviso li ha seguiti.
    */
-  reviews: {googleUrl: '', items: []},
+  reviews: {
+    googleUrl: '',
+    items: [
+      {id: 'robert-appleton-sas', author: 'Robert Appleton-Sas', rating: 5},
+      {id: 'el-jo', author: 'el jo', rating: 5},
+      {id: 'alessandro-sofia', author: 'Alessandro Sofia', rating: 5}
+    ]
+  },
   /*
-   * Modulo prenotazione predisposto ma NON montato (ristorante non aperto).
-   * Per attivarlo, quando sarà il momento:
-   * 1. In app/[locale]/page.tsx: importare {ReservationSection} da '@repo/ui' e
-   *    {reservationConfig} da '@/lib/reservation-config', renderlo in fondo al
-   *    <main> (testi pronti nel namespace "Reservation" di messages/*.json).
-   * 2. In app/[locale]/layout.tsx: importare {WhatsAppFloatingButton} da
-   *    '@repo/ui' e renderlo dopo {children} con location, message e label dal
-   *    namespace "Reservation" (vedi al-fogher per l'esempio già cablato).
+   * Dati legali dell'impresa, mostrati in piccolo nel footer (obbligo di legge:
+   * ragione sociale e P.IVA quando l'attività è a schermo).
+   *
+   * ⚠️ La SEDE LEGALE è a Piazza Armerina ed è DIVERSA dall'indirizzo del
+   * ristorante (Donnalucata, `address` qui sopra): sono due dati distinti e non
+   * vanno allineati "per coerenza". `address` alimenta il JSON-LD e il blocco
+   * "Dove siamo"; questo alimenta solo la riga anagrafica del footer.
+   */
+  legal: {
+    businessName: 'TRENO NICCOLÒ MARIA LORENZO',
+    vatNumber: '01342030861',
+    registeredAddress: 'Via Federico De Roberto 36, 94015 Piazza Armerina (EN)'
+  },
+  /*
+   * Modulo prenotazione — GIÀ MONTATO. (Questo commento diceva il contrario:
+   * "predisposto ma NON montato", con due righe di istruzioni per attivarlo.
+   * Era falso e induceva a credere che non ci fosse nulla in pagina.)
+   *
+   * COM'È FATTO OGGI: `SiteChrome` monta `components/reservation/ReservationModal`
+   * — un fork LOCALE di ~246 righe, NON il `ReservationFormModal` condiviso di
+   * @repo/ui che usa Al Fogher. Il fork si apre da ogni "Prenota" via l'ancora
+   * sentinella '#prenota' (o `data-reserve`) intercettata da un listener
+   * delegato. Campi: nome, persone, data, ORA LIBERA, telefono, note.
+   *
+   * Perché il fork e non il condiviso: `ReservationFormModal` ha un selettore di
+   * turno Pranzo/Cena cablato (`Shift = 'lunch' | 'dinner'`, i due bottoni sono
+   * hardcoded e non si possono escludere da config). 3No fa SOLO SERA, quindi
+   * "Pranzo" sarebbe una scelta falsa: il campo ora libero è corretto qui.
+   *
+   * ⛔ NON PORTARE QUESTO FORM IN PRODUZIONE COSÌ COM'È.
+   * Il fork NON ha checkbox di consenso né link all'informativa privacy, ma
+   * raccoglie nome, telefono e note che invitano esplicitamente a scrivere le
+   * allergie (dato sulla salute, art. 9 GDPR). Al Fogher ha risolto esattamente
+   * questo: il suo `consentAfter` cita "comprese le eventuali informazioni su
+   * allergie o intolleranze che scrivo nelle note".
+   * Prima del go-live servono, in quest'ordine:
+   *   1. le pagine legali (/privacy, /cookie-policy) — oggi 3No non ne ha;
+   *   2. checkbox di consenso + `privacyHref` nel form, sul modello di
+   *      packages/ui/src/reservation/ReservationFormModal.tsx.
+   *
+   * Il canale WhatsApp dipende da `location.whatsappPhone` qui sotto: vuoto ⇒
+   * SiteChrome non passa alcun numero e la via WhatsApp non viene resa affatto.
    */
   reservation: {
     location: {

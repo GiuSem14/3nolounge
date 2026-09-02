@@ -16,7 +16,7 @@ import {AboutSection} from '@/components/AboutSection';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
 import {HeroSplit} from '@/components/HeroSplit';
 import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
-import {PlaceholderReviews} from '@/components/PlaceholderReviews';
+import {ReviewsBlock} from '@/components/ReviewsBlock';
 import {anchorOf, domIdOf} from '@/lib/sections';
 
 /*
@@ -25,7 +25,8 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  *
  * STRUTTURA:
  *   Hero(+onda) → Chi siamo (bassa) → Lo chef (teal-mare) → Le nostre creazioni
- *   → Menù (dietro pulsante) → Recensioni (segnaposto) → Contatti → [onda] Footer
+ *   → Menù (dietro pulsante) → Recensioni (reali, da Google) → Contatti →
+ *   [onda] Footer
  *
  * Pattern invariato: il config porta struttura e ancore (anchorOf/domIdOf),
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
@@ -72,7 +73,6 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
   const tCreations = useTranslations('Creations');
   const tMenuFood = useTranslations('MenuFood');
   const tChef = useTranslations('Chef');
-  const tReviewsPh = useTranslations('ReviewsPlaceholder');
   const tContact = useTranslations('Contact');
   const tCarousel = useTranslations('Carousel');
 
@@ -120,9 +120,6 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
       price: pricePlaceholder
     }))
   }));
-
-  // Recensioni SEGNAPOSTO (nomi/testi finti, 5 stelle azzurre, nessun Google).
-  const reviewPlaceholders = tReviewsPh.raw('items') as Array<{name: string; text: string}>;
 
   // ——— Contatti: solo i dati reali, il resto resta spento ————————————————
 
@@ -240,29 +237,16 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         closeLabel={tMenuFood('closeLabel')}
       />
 
-      {/* Recensioni segnaposto. Fondo PRIMARY (#1b6e86, lo stesso del bottone
-          Prenota nell'header). Sul teal scuro tutto il testo diretto (occhiello,
-          titolo, nota) va CHIARO per l'AA, le card diventano CHIARE opache
-          (`bg-background`) col testo scuro dentro, le stelle restano gialle oro.
-          Reversibile: basta rimettere `bg-turquoise` e gli override precedenti. */}
-      <div className="bg-primary">
-        <PlaceholderReviews
-          id={domIdOf('reviews')}
-          eyebrow={tReviewsPh('eyebrow')}
-          title={tReviewsPh('title')}
-          note={tReviewsPh('note')}
-          ratingLabel={tReviewsPh('ratingLabel')}
-          items={reviewPlaceholders}
-          /* Sul primary: occhiello/titolo/nota CHIARI (primary-foreground = #f7f9fa:
-             5,49:1 sul teal, la nota a /90 ≈ 4,8:1, entrambe AA), card chiare opache
-             (testo scuro leggibile dentro), stelle GIALLE oro. */
-          eyebrowClassName="text-primary-foreground"
-          titleClassName="text-primary-foreground"
-          noteClassName="text-primary-foreground/90"
-          starClassName="text-[#F4B400]"
-          cardClassName="border-transparent bg-background"
-        />
-      </div>
+      {/* Recensioni REALI dalla scheda Google (join config + i18n in
+          ReviewsBlock, come Al Fogher). Sostituiscono le tre segnaposto
+          inventate, rimosse insieme a PlaceholderReviews.tsx.
+
+          ⚠️ La fascia NON è più teal: `ReviewsSection` dipinge da sé il proprio
+          fondo chiaro (`bg-background`), quindi il vecchio wrapper `bg-primary`
+          e gli override di colore non avrebbero avuto effetto e sono stati
+          tolti invece di lasciarli lì a mentire. Per riavere il teal va reso
+          parametrico il fondo in ReviewsSection (tocca anche Al Fogher). */}
+      <ReviewsBlock id={domIdOf('reviews')} />
 
       {/* Contatti: indirizzo e telefono reali. Chiude la pagina sulla sabbia più
           calda; sotto, l'onda porta al footer scuro (vedi SiteChrome). */}

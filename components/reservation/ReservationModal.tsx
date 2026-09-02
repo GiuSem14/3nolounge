@@ -31,9 +31,14 @@ function prettyDate(value: string): string {
 export interface ReservationModalProps {
   /**
    * Numero WhatsApp (con prefisso, cifre o formattato) a cui inviare la
-   * prenotazione. ⚠️ Oggi è un numero di TEST placeholder (vedi SiteChrome).
+   * prenotazione, da `reservation.location.whatsappPhone` del config.
+   *
+   * ASSENTE = il ristorante non offre WhatsApp: la modale non rende né il form
+   * né il bottone "Invia su WhatsApp", e resta il solo "Chiama" (tel:). È il
+   * caso di 3No oggi. Un form senza destinazione sarebbe peggio di nessun form:
+   * inviterebbe a compilare campi che non arrivano da nessuna parte.
    */
-  whatsappNumber: string;
+  whatsappNumber?: string;
   /** Href del pulsante "Chiama" (es. 'tel:+393773790834'). */
   callHref: string;
   /** Numero da mostrare sul pulsante "Chiama". */
@@ -94,8 +99,14 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
     };
   }, [open, close]);
 
+  // Canale WhatsApp attivo solo con un numero reale in config (vedi props).
+  const hasWhatsApp = whatsappNumber != null && whatsappNumber.trim() !== '';
+
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Guardia: senza numero il form non è nemmeno reso, ma se un domani lo
+    // fosse non deve poter aprire un wa.me su una stringa vuota.
+    if (!hasWhatsApp) return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const name = String(data.get('name') ?? '').trim();
@@ -123,7 +134,7 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
     // Nel messaggio la nota va senza il "(facoltativo)" dell'etichetta di form.
     if (notes) lines.push(`${f('notes').replace(/\s*\([^)]*\)\s*$/, '')}: ${notes}`);
 
-    const url = `https://wa.me/${digits(whatsappNumber)}?text=${encodeURIComponent(lines.join('\n'))}`;
+    const url = `https://wa.me/${digits(whatsappNumber ?? '')}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     close();
   };
@@ -131,6 +142,13 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
   if (!open) return null;
 
   const titleId = 'reservation-modal-title';
+  const callButtonClass =
+    'border-border text-foreground font-ui hover:bg-foreground/5 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+  const callIcon = (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.5-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.2 2.3z" />
+    </svg>
+  );
   const fieldClass =
     'border-border bg-background text-foreground focus:border-primary focus:ring-primary/30 mt-1.5 w-full rounded-lg border px-3 py-2.5 text-base outline-none focus:ring-2';
   const labelClass = 'font-ui text-foreground/80 text-sm font-medium';
@@ -159,7 +177,9 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
             <h2 id={titleId} className="text-foreground font-display text-2xl font-medium">
               {f('title')}
             </h2>
-            <p className="font-body text-muted mt-1 text-sm leading-relaxed">{f('intro')}</p>
+            <p className="font-body text-muted mt-1 text-sm leading-relaxed">
+              {hasWhatsApp ? f('intro') : f('callOnlyIntro')}
+            </p>
           </div>
           <button
             type="button"
@@ -173,6 +193,17 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
           </button>
         </div>
 
+        {/* Senza numero WhatsApp niente form: solo il "Chiama". Un form che non
+            ha dove inviare i dati inviterebbe a compilare campi che non
+            arrivano da nessuna parte. */}
+        {!hasWhatsApp ? (
+          <div className="mt-6">
+            <a href={callHref} className={`${callButtonClass} w-full`}>
+              {callIcon}
+              {f('call')} {callDisplay}
+            </a>
+          </div>
+        ) : (
         <form onSubmit={onSubmit} noValidate className="mt-6">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -229,17 +260,13 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
               </svg>
               {f('submit')}
             </button>
-            <a
-              href={callHref}
-              className="border-border text-foreground font-ui hover:bg-foreground/5 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.5-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.2 2.3z" />
-              </svg>
+            <a href={callHref} className={callButtonClass}>
+              {callIcon}
               {f('call')} {callDisplay}
             </a>
           </div>
         </form>
+        )}
       </div>
     </div>
   );

@@ -8,14 +8,6 @@ import {isSectionLive} from '@/lib/sections';
 import {Header} from '@/components/header/Header';
 import {ReservationModal} from '@/components/reservation/ReservationModal';
 
-/*
- * ### SEGNAPOSTO: numero WhatsApp di TEST, sostituire col numero reale di 3No ###
- * Il modulo prenotazione di config (reservationConfig) NON usa WhatsApp
- * (whatsappPhone vuoto): il form qui apre wa.me su questo numero di prova finché
- * Niccolò non fornisce il numero WhatsApp definitivo.
- */
-const WHATSAPP_TEST_NUMBER = '393802644694';
-
 /**
  * Cornice del sito completo: header fisso + contenuto + footer. Componente
  * SERVER (il footer legge i18n e config; l'Header è client e si monta da sé).
@@ -30,7 +22,32 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
   const tNav = await getTranslations({locale, namespace: 'Nav'});
 
-  const {identity, address, social, email} = restaurantConfig;
+  const {identity, address, social, email, legal} = restaurantConfig;
+
+  /*
+   * Numero WhatsApp: UNICA fonte è il config. Prima qui c'era una costante
+   * `WHATSAPP_TEST_NUMBER` con un cellulare di PROVA cablato nel componente:
+   * scavalcava il config (dove `whatsappPhone` è vuoto e `channels` è solo
+   * ['phone']) e nessuna guard poteva intercettarlo, perché
+   * `collectConfigIssues` ispeziona l'oggetto config, non i componenti.
+   *
+   * Oggi il campo è vuoto ⇒ `whatsappNumber` resta undefined ⇒ ReservationModal
+   * NON rende affatto la via WhatsApp e lascia solo il "Chiama" (tel:).
+   * È voluto: meglio nessun canale che un canale che scrive a un estraneo.
+   */
+  const whatsappNumber = reservationConfig.location.whatsappPhone.trim() || undefined;
+
+  /*
+   * Riga anagrafica legale del footer (ragione sociale · P.IVA · sede legale),
+   * stessa forma di al-fogher/components/SiteShell.tsx.
+   *
+   * ⚠️ Si passa SOLO `legalInfo`, NON la prop `legal` di SiteFooter: quella è la
+   * barra di LINK a /privacy e /cookie-policy, che in 3No non esistono ancora.
+   * Passarla produrrebbe due link a pagine 404. Va aggiunta insieme alle pagine.
+   */
+  const legalInfo = legal
+    ? `${legal.businessName} · P.IVA ${legal.vatNumber} · ${legal.registeredAddress}`
+    : undefined;
 
   // Stesso filtro della nav dell'header: niente voci verso sezioni che in
   // pagina non esistono ancora (vedi lib/sections.ts).
@@ -101,13 +118,17 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
         nav={footerNav}
         socialTitle={tFooter('socialTitle')}
         social={footerSocial}
+        legalInfo={legalInfo}
         copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
       />
       {/* Form prenotazione (client), montato UNA sola volta: si apre da ogni
           punto di prenotazione (header, hero, Chi siamo) via l'ancora sentinella
-          `#prenota` o `data-reserve`. Numero WhatsApp di TEST; "Chiama" reale. */}
+          `#prenota` o `data-reserve`.
+
+          `whatsappNumber` viene dal config ed è undefined finché Niccolò non dà
+          il numero: in quel caso la modale mostra SOLO il "Chiama". */}
       <ReservationModal
-        whatsappNumber={WHATSAPP_TEST_NUMBER}
+        whatsappNumber={whatsappNumber}
         callHref={`tel:${reservationConfig.location.phone.e164}`}
         callDisplay={reservationConfig.location.phone.display}
       />

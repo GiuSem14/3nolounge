@@ -22,10 +22,9 @@ export function PreLaunchLanding() {
         {/* Wordmark del brand (nessun asset logo ancora disponibile — vedi CLAUDE.md). */}
         <span className="font-display text-6xl font-semibold tracking-tight">3No</span>
 
-        <p className="font-ui text-primary-foreground/70 text-sm font-medium uppercase tracking-[0.3em]">
-          {t('title')}
-        </p>
-
+        {/* Nessun occhiello "Prossima apertura": rimosso su richiesta. La
+            chiave `PreLaunch.title` è stata tolta dai messages, non lasciata
+            orfana. `metaTitle` resta e vale solo per il <title> del browser. */}
         <h1 className="font-display text-4xl font-medium sm:text-5xl">{t('hero')}</h1>
 
         <p className="font-ui text-primary-foreground/70 text-base">{t('place')}</p>

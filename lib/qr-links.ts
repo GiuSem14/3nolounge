@@ -30,7 +30,21 @@ export const qrLinks: readonly QrLink[] = [
     href: 'https://instagram.com/3no.lounge',
     external: true
   },
-  {id: 'directions', label: 'Come arrivare', href: null, external: true},
+  /*
+   * "Come arrivare": stesso link reale già in restaurant-config (`map.directionsUrl`).
+   * Va RICOPIATO a mano — questo file è mono-lingua e volutamente indipendente
+   * dal config (vedi intestazione), quindi non si aggiorna da solo: se un
+   * giorno cambia il link nel config, va cambiato anche qui.
+   */
+  {
+    id: 'directions',
+    label: 'Come arrivare',
+    href: 'https://maps.app.goo.gl/A9RQob6hk484S1oWA',
+    external: true
+  },
+  // TODO: URL delle recensioni della scheda Google di 3No — manca (lo stesso che
+  // serve a `reviews.googleUrl` in restaurant-config). Finché è null la voce non
+  // viene resa.
   {id: 'review', label: 'Lascia una recensione su Google', href: null, external: true},
   {id: 'vcard', label: 'Salva contatto', href: '/qr/vcard'},
   {id: 'website', label: 'Sito', href: null}

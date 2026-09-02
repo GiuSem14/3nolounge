@@ -12,7 +12,6 @@
   },
   "PreLaunch": {
     "metaTitle": "3No · Opening soon",
-    "title": "Opening soon",
     "hero": "The sea, on the table",
     "place": "Donnalucata — Zafran Boutique Hotel",
     "cta": "Contacts & reservations"
@@ -205,27 +204,17 @@
     "title": "In our guests' words",
     "cta": "Read them all on Google",
     "cardRatingLabel": "Rated {rating} out of 5",
-    "items": {}
-  },
-  "ReviewsPlaceholder": {
-    "eyebrow": "What people say",
-    "title": "In our guests' words",
-    "note": "Placeholder: names, texts and ratings are fake, to be replaced with real reviews from the Google listing after the opening.",
-    "ratingLabel": "Rated 5 out of 5",
-    "items": [
-      {
-        "name": "Giulia M.",
-        "text": "Wonderfully fresh fish and attentive service. The raw prawn was outstanding — we'll definitely be back."
+    "items": {
+      "robert-appleton-sas": {
+        "text": "Un ristorante meraviglioso sul lungomare, con un menù che cambia in base ai prodotti di stagione. Abbiamo trascorso una serata fantastica, gustando ottimo cibo e ricevendo un servizio impeccabile. Il tiramisù, servito con grande maestria, era composto da mascarponi, pan di Spagna e liquore al caffè. Delizioso!"
       },
-      {
-        "name": "Marco T.",
-        "text": "Beautiful spot right by the sea and cooking that respects the ingredients. A great experience."
+      "el-jo": {
+        "text": "Un posto davvero incantevole, un servizio gentilissimo e cordiale, cibo ottimo e una bottiglia di vino squisita. Il tiramisù era eccezionale. Abbiamo trascorso una serata perfetta. Grazie!"
       },
-      {
-        "name": "Elena R.",
-        "text": "We had a lovely time: carefully prepared dishes, right-sized portions and a warm welcome."
+      "alessandro-sofia": {
+        "text": "Ottimi piatti, tradizionali e rivisitati. Competenza, attenzione ai dettagli e gentilezza del personale hanno reso la cena una esperienza piacevole e sorprendente. Ritorneremo sicuramente."
       }
-    ]
+    }
   },
   "Contact": {
     "eyebrow": "Contacts",
@@ -260,6 +249,7 @@
     "form": {
       "title": "Reserve a table",
       "intro": "Fill in the details: we'll open WhatsApp with the message ready to send.",
+      "callOnlyIntro": "To book a table, give us a call: we'll answer in person.",
       "name": "Name",
       "guests": "Guests",
       "date": "Date",

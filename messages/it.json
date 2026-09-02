@@ -12,7 +12,6 @@
   },
   "PreLaunch": {
     "metaTitle": "3No · Prossima apertura",
-    "title": "Prossima apertura",
     "hero": "Il mare, in tavola",
     "place": "Donnalucata — Zafran Boutique Hotel",
     "cta": "Contatti e prenotazioni"
@@ -205,27 +204,17 @@
     "title": "Le parole dei nostri ospiti",
     "cta": "Leggi tutte su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
-    "items": {}
-  },
-  "ReviewsPlaceholder": {
-    "eyebrow": "Dicono di noi",
-    "title": "Le parole dei nostri ospiti",
-    "note": "Segnaposto: nomi, testi e voti sono finti, da sostituire con le recensioni reali dalla scheda Google dopo l'apertura.",
-    "ratingLabel": "Valutazione 5 su 5",
-    "items": [
-      {
-        "name": "Giulia M.",
-        "text": "Pesce freschissimo e servizio attento. Il crudo di gambero era eccezionale, torneremo di sicuro."
+    "items": {
+      "robert-appleton-sas": {
+        "text": "Un ristorante meraviglioso sul lungomare, con un menù che cambia in base ai prodotti di stagione. Abbiamo trascorso una serata fantastica, gustando ottimo cibo e ricevendo un servizio impeccabile. Il tiramisù, servito con grande maestria, era composto da mascarponi, pan di Spagna e liquore al caffè. Delizioso!"
       },
-      {
-        "name": "Marco T.",
-        "text": "Posto bellissimo a due passi dal mare e cucina che rispetta la materia prima. Ottima esperienza."
+      "el-jo": {
+        "text": "Un posto davvero incantevole, un servizio gentilissimo e cordiale, cibo ottimo e una bottiglia di vino squisita. Il tiramisù era eccezionale. Abbiamo trascorso una serata perfetta. Grazie!"
       },
-      {
-        "name": "Elena R.",
-        "text": "Ci siamo trovati benissimo: piatti curati, porzioni giuste e un'accoglienza calorosa."
+      "alessandro-sofia": {
+        "text": "Ottimi piatti, tradizionali e rivisitati. Competenza, attenzione ai dettagli e gentilezza del personale hanno reso la cena una esperienza piacevole e sorprendente. Ritorneremo sicuramente."
       }
-    ]
+    }
   },
   "Contact": {
     "eyebrow": "Contatti",
@@ -260,6 +249,7 @@
     "form": {
       "title": "Prenota un tavolo",
       "intro": "Compila i dati: ti apriamo WhatsApp col messaggio già pronto da inviare.",
+      "callOnlyIntro": "Per prenotare un tavolo chiamaci: ti rispondiamo noi, di persona.",
       "name": "Nome",
       "guests": "Persone",
       "date": "Data",
