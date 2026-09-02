@@ -14,13 +14,13 @@ import type {RestaurantConfig} from '@repo/ui';
  *
  * ⚠️ STATO DATI (in aggiornamento man mano che Niccolò conferma):
  *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, Instagram, ORARI,
- *    mappa/come-arrivare (directionsUrl + embedUrl reali), FOTO dello shooting
- *    di luglio 2026, RECENSIONI reali dalla scheda Google, DATI LEGALI.
+ *    POSIZIONE (`geo` + `map.placeId` + embed), FOTO dello shooting di luglio
+ *    2026, RECENSIONI reali dalla scheda Google (testi + `reviews.googleUrl`),
+ *    DATI LEGALI, fascia di prezzo.
  *  ✗ ANCORA MANCANTI (vedi i TODO):
  *    - la carta vera: `menu.courses` è vuoto e la home mostra una bozza
  *      inventata che vive nell'i18n (namespace MenuFood) — vedi MenuReveal;
  *    - `email` di contatto (campo assente: footer e Contatti la saltano);
- *    - `reviews.googleUrl` (senza, niente CTA "Leggi tutte su Google");
  *    - il numero WhatsApp reale (`reservation.location.whatsappPhone` è vuoto:
  *      il canale WhatsApp NON viene reso, resta solo il telefono).
  * Con `preLaunch: true` il sito resta in holding (solo /qr + landing): i dati
@@ -42,6 +42,10 @@ export const restaurantConfig: RestaurantConfig = {
     locality: 'Donnalucata'
     // Nessun foundedYear: nuova apertura.
   },
+  // Fascia di prezzo per schema.org (`priceRange`): è il valore che Google
+  // espone già sulla scheda di 3No. Dichiararlo qui allinea il JSON-LD a ciò
+  // che il motore mostra, invece di lasciarlo dedurre.
+  priceRange: '€40–50',
   /*
    * Ordine di rendering E di navigazione: HomeContent legge le ancore da qui
    * (anchorOf), non le scrive a mano. Niente `wines` (nessuna cantina) e niente
@@ -109,18 +113,32 @@ export const restaurantConfig: RestaurantConfig = {
     region: 'RG',
     country: 'IT'
   },
-  // TODO: coordinate reali (geo opzionale: omesso finché ignote).
+  /*
+   * Coordinate REALI di 3No. FONTE UNICA della posizione: da qui derivano sia
+   * `geo` nel JSON-LD sia il link "come arrivare" (`buildDirectionsUrl`).
+   * Stessa forma di Al Fogher dopo il fix 6239020 — vedi il commento di `map`.
+   */
+  geo: {latitude: 36.762989, longitude: 14.634855},
   map: {
     /*
-     * Link "come arrivare" REALE (share di Google Maps sulla scheda 3No), non
-     * più la ricerca generica '?q=Donnalucata'. La differenza non è estetica:
-     * la sentinella 2c della guard intercetta proprio le ricerche testuali di
-     * Google Maps (quelle con `?q=`) come placeholder, e con un link reale
-     * smette di segnalarle. È anche il
-     * gate di `isRealDirectionsUrl` in HomeContent — finché era generico il
-     * bottone "Come arrivare" non veniva reso.
+     * Place ID della scheda Google di 3No. QUI STA IL FIX: senza di esso il
+     * link "come arrivare" apriva la PESCHERIA CONTI & FIGLI invece del
+     * ristorante. In quel punto del lungomare Google ha tre schede a pochi
+     * metri l'una dall'altra — 3No, Zafran Boutique Hotel e la pescheria — e
+     * le sole coordinate non bastano a scegliere: Maps aggancia la scheda più
+     * vicina al pin, che non era la nostra. Solo il placeId disambigua.
+     *
+     * Il link precedente era uno share `maps.app.goo.gl/A9RQob6hk484S1oWA`
+     * scritto a mano nel config e RICOPIATO in lib/qr-links.ts: due copie di
+     * un dato già sbagliato in partenza. Ora non c'è più `directionsUrl`
+     * esplicito — `buildDirectionsUrl(config)` costruisce il link da `geo` +
+     * `placeId`, e chi lo vuole (HomeContent, /qr) chiama quella funzione.
+     *
+     * ⚠️ VERIFICATO IL 30/08/2026. Google raccomanda di RIVERIFICARE i Place ID
+     * almeno una volta ogni 12 mesi: possono cambiare se la scheda viene
+     * unita, spostata o ricreata. Prossimo controllo: entro il 30/08/2027.
      */
-    directionsUrl: 'https://maps.app.goo.gl/A9RQob6hk484S1oWA',
+    placeId: 'ChIJcWEH4MK_ERMRf_rHCYWR2GY',
     // Embed reale della mappa: pin corretto su "3No" a Donnalucata. Reso solo
     // se inizia per https:// (controllo in HomeContent), così un placeholder
     // non produce mai un iframe rotto.
@@ -315,20 +333,23 @@ export const restaurantConfig: RestaurantConfig = {
    * stanno in italiano identici a it.json. Tradurli significherebbe mettere in
    * bocca a qualcuno parole che non ha scritto.
    *
-   * ⚠️ `googleUrl` ANCORA VUOTO — manca l'URL delle recensioni della scheda
-   * Google di 3No. Finché è vuoto ReviewsBlock non rende la CTA "Leggi tutte su
-   * Google" (il gate è `startsWith('https://')`); le card si vedono comunque.
-   * Al Fogher usa la forma per place_id, che porta DIRETTAMENTE alle recensioni
-   * e non alla scheda intera:
-   *   https://search.google.com/local/reviews?placeid=<PLACE_ID>
-   * Il place_id di 3No non è nel config (`map` ha solo directionsUrl+embedUrl).
+   * `googleUrl` è l'URL di LETTURA delle recensioni, nella forma per place_id
+   * che porta DIRETTAMENTE alle recensioni e non alla scheda intera — stessa
+   * forma di Al Fogher. Contiene lo stesso `map.placeId` qui sopra: se un
+   * giorno il Place ID cambia (vedi la nota di riverifica), vanno aggiornati
+   * ENTRAMBI. Con l'URL valorizzato ReviewsBlock rende la CTA "Leggi tutte su
+   * Google" (il gate è `startsWith('https://')`).
+   *
+   * NB: questo è l'URL per LEGGERE. Quello per SCRIVERE una recensione è un
+   * altro (`https://g.page/r/.../review`) e vive in lib/qr-links.ts, dove è
+   * l'unico posto che lo usa: sono due risorse diverse, non due copie.
    *
    * NIENTE voto medio né conteggio: il contratto non li prevede più. Erano un
    * dato congelato che invecchiava da solo a ogni nuova recensione — Al Fogher
    * li ha tolti dalla pagina per questo, e il tipo condiviso li ha seguiti.
    */
   reviews: {
-    googleUrl: '',
+    googleUrl: 'https://search.google.com/local/reviews?placeid=ChIJcWEH4MK_ERMRf_rHCYWR2GY',
     items: [
       {id: 'robert-appleton-sas', author: 'Robert Appleton-Sas', rating: 5},
       {id: 'el-jo', author: 'el jo', rating: 5},
