@@ -1,7 +1,10 @@
 {
   "Metadata": {
-    "title": "3No",
-    "description": "Ristorante di pesce sul mare di Donnalucata, cucina siciliana marina"
+    "siteName": "3No",
+    "home": {
+      "title": "3No — Ristorante di pesce a Donnalucata",
+      "description": "Ristorante di pesce sul mare di Donnalucata, cucina siciliana marina"
+    }
   },
   "HomePage": {
     "eyebrow": "3No · prossima apertura",

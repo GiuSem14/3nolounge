@@ -1,7 +1,10 @@
 {
   "Metadata": {
-    "title": "3No",
-    "description": "Seafood restaurant on the sea of Donnalucata, Sicilian coastal cuisine"
+    "siteName": "3No",
+    "home": {
+      "title": "3No — Seafood restaurant in Donnalucata",
+      "description": "Seafood restaurant on the sea of Donnalucata, Sicilian coastal cuisine"
+    }
   },
   "HomePage": {
     "eyebrow": "3No · opening soon",

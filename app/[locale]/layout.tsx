@@ -4,6 +4,7 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {restaurantConfig} from '@/lib/restaurant-config';
+import {buildRouteMetadata} from '@/lib/seo';
 import {SiteChrome} from '@/components/SiteChrome';
 import '../globals.css';
 
@@ -11,20 +12,56 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({locale}));
 }
 
+/*
+ * Nessun locale fuori da quelli generati sopra.
+ *
+ * È QUESTA la riga che chiude i 500 di massa: con `dynamicParams` a false un
+ * segmento diverso da 'it' o 'en' non arriva nemmeno al layout — Next risponde
+ * 404 al livello del routing e serve la pagina prerenderizzata
+ * `app/not-found.tsx`. Senza, /favicon.ico, /robots.txt e /wp-login.php
+ * entrano qui con locale = "favicon.ico" e la pagina esplode su
+ * `new Intl.DateTimeFormat("favicon.ico")` → HTTP 500 a ogni bot di passaggio.
+ *
+ * ⚠️ È la PRECONDIZIONE di app/not-found.tsx: senza, un `notFound()` parte da
+ * quello che è il root layout e Next non può più renderizzare la 404 dentro di
+ * esso — risponde col proprio guscio d'errore, senza `lang` e senza <h1>. Vedi
+ * il commento esteso in app/not-found.tsx.
+ *
+ * Il controllo `hasLocale` qui sotto resta come seconda rete: questo flag vale
+ * a runtime, quello vale anche se un domani si aggiunge una route dinamica
+ * senza `generateStaticParams`.
+ */
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params
 }: {
   params: Promise<{locale: string}>;
 }): Promise<Metadata> {
   const {locale} = await params;
+  // Locale non valido: niente metadata, niente `getTranslations`. Il layout qui
+  // sotto risponde 404 — e questa funzione gira PRIMA di lui.
+  if (!hasLocale(routing.locales, locale)) return {};
+
   const t = await getTranslations({locale, namespace: 'Metadata'});
+  const base = await buildRouteMetadata({
+    locale,
+    path: '',
+    key: 'home',
+    // Il titolo della home contiene già il brand: il template `%s · 3No` lo
+    // raddoppierebbe.
+    titleIsAbsolute: true
+  });
 
   return {
+    ...base,
+    // Il template vale per le pagine figlie che passano un titolo semplice.
+    // Oggi non ce ne sono (la home è l'unica route di [locale]); resta pronto
+    // per /menu e per le pagine legali.
     title: {
-      default: t('title'),
-      template: `%s · ${t('title')}`
-    },
-    description: t('description')
+      absolute: t('home.title'),
+      template: `%s · ${t('siteName')}`
+    }
   };
 }
 
