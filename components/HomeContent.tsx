@@ -13,11 +13,14 @@ import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
+import {CocktailGrid, type CocktailGridPhoto} from '@/components/CocktailGrid';
+import {CocktailSection} from '@/components/CocktailSection';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
 import {HeroSplit} from '@/components/HeroSplit';
 import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
 import {ReviewsBlock} from '@/components/ReviewsBlock';
+import {SalaSection} from '@/components/SalaSection';
 import {anchorOf, domIdOf} from '@/lib/sections';
 
 /*
@@ -26,7 +29,8 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  *
  * STRUTTURA:
  *   Hero(+onda) → Chi siamo (bassa) → Lo chef (teal-mare) → Le nostre creazioni
- *   → Menù (dietro pulsante) → Recensioni (reali, da Google) → Contatti →
+ *   → Menù (dietro pulsante) → La sala (mosaico giorno/sera) → Cocktail
+ *   (ritratti + drink) → Recensioni (reali, da Google) → Contatti →
  *   [onda] Footer
  *
  * Pattern invariato: il config porta struttura e ancore (anchorOf/domIdOf),
@@ -76,6 +80,8 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
   const tChef = useTranslations('Chef');
   const tContact = useTranslations('Contact');
   const tCarousel = useTranslations('Carousel');
+  const tSala = useTranslations('Sala');
+  const tCocktail = useTranslations('Cocktail');
 
   const {assets, identity, address, map, hours, menu} = restaurantConfig;
 
@@ -145,6 +151,39 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
   const contactEmail = restaurantConfig.email
     ? {href: `mailto:${restaurantConfig.email}`, label: tContact('email')}
     : undefined;
+  /*
+   * "La sala": il config porta src + `moment`, l'i18n gli alt. Il RAGGRUPPAMENTO
+   * si fa qui e non nella sezione, che riceve due liste già pronte: così
+   * SalaSection resta presentazionale e non deve sapere cosa sia un `moment`.
+   */
+  const salaAlts = tSala.raw('gallery') as Record<string, {alt: string} | undefined>;
+  const salaPhotos = (restaurantConfig.sala?.gallery ?? []).map((photo) => ({
+    src: photo.image,
+    alt: salaAlts[photo.id]?.alt ?? '',
+    moment: photo.moment
+  }));
+  const salaDay = salaPhotos.filter((photo) => photo.moment === 'day');
+  const salaEvening = salaPhotos.filter((photo) => photo.moment === 'evening');
+
+  /*
+   * "Cocktail": due liste distinte, ritratti (carosello) e drink (griglia).
+   * `cocktailDrinks` ha il tipo della GRIGLIA (CocktailGridPhoto) e non della
+   * sezione: è la griglia il consumatore, e sostituendola basta che il rimpiazzo
+   * accetti la stessa forma.
+   */
+  const cocktailPortraitAlts = tCocktail.raw('portraits') as Record<
+    string,
+    {alt: string} | undefined
+  >;
+  const cocktailDrinkAlts = tCocktail.raw('drinks') as Record<string, {alt: string} | undefined>;
+  const cocktailPortraits = (restaurantConfig.cocktail?.portraits ?? []).map((photo) => ({
+    src: photo.src,
+    alt: cocktailPortraitAlts[photo.id]?.alt ?? ''
+  }));
+  const cocktailDrinks: CocktailGridPhoto[] = (restaurantConfig.cocktail?.drinks ?? []).map(
+    (photo) => ({src: photo.image, alt: cocktailDrinkAlts[photo.id]?.alt ?? ''})
+  );
+
   // Mappa resa solo con un embed reale (https): finché il campo è assente non
   // si renderizza nulla.
   //
@@ -243,6 +282,43 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         openLabel={tMenuFood('openLabel')}
         closeLabel={tMenuFood('closeLabel')}
       />
+
+      {/* La sala: mosaico a quattro colonne, giorno a sinistra e sera a destra,
+          colonne interne alzate a fare da cerniera fra le due luci. */}
+      {salaDay.length > 0 && salaEvening.length > 0 ? (
+        <SalaSection
+          id={domIdOf('sala')}
+          eyebrow={tSala('eyebrow')}
+          title={tSala('title')}
+          intro={tSala('intro')}
+          day={salaDay}
+          evening={salaEvening}
+          dayLabel={tSala('dayGroup')}
+          eveningLabel={tSala('eveningGroup')}
+        />
+      ) : null}
+
+      {/* Cocktail: ritratti del barman a sinistra (carosello), drink a destra.
+          ⚠️ La GRIGLIA è passata come slot, non importata dalla sezione: è il
+          punto d'innesto previsto per sostituirla (vedi CocktailGrid.tsx). Per
+          cambiarla si tocca solo la riga `grid={...}` qui sotto. */}
+      {cocktailPortraits.length > 0 && cocktailDrinks.length > 0 ? (
+        <CocktailSection
+          id={domIdOf('cocktail')}
+          eyebrow={tCocktail('eyebrow')}
+          title={tCocktail('title')}
+          intro={tCocktail('intro')}
+          carousel={
+            <ImageCarousel
+              images={cocktailPortraits}
+              sizes="(min-width: 1024px) 35vw, 92vw"
+              labels={{...carouselLabels, region: tCocktail('carouselRegion')}}
+              className="absolute inset-0"
+            />
+          }
+          grid={<CocktailGrid photos={cocktailDrinks} />}
+        />
+      ) : null}
 
       {/* Recensioni REALI dalla scheda Google (join config + i18n in
           ReviewsBlock, come Al Fogher). Sostituiscono le tre segnaposto

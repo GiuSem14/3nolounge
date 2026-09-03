@@ -27,7 +27,9 @@
     "story": "La cucina",
     "venue": "Il locale",
     "reviews": "Recensioni",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "sala": "La sala",
+    "cocktail": "Cocktail"
   },
   "Cta": {
     "reserve": "Prenota"
@@ -94,6 +96,18 @@
       },
       "primo-pomodoro-forchetta": {
         "alt": "Filetto di pesce con pomodorini e capperi in salsa, tagliato con forchetta e coltello su un piatto bianco a tavola sul mare."
+      },
+      "crudo-salmone-caviale": {
+        "alt": "Crudo di salmone con caviale e fiori, servito sul ghiaccio"
+      },
+      "crudo-agrumi": {
+        "alt": "Crudo di pesce con agrumi, visto dall’alto"
+      },
+      "spaghetti-pomodoro": {
+        "alt": "Spaghetti al pomodoro serviti in una fondina bianca"
+      },
+      "tiramisu": {
+        "alt": "Tiramisu spolverato di cacao su un piatto beige"
       }
     }
   },
@@ -101,6 +115,100 @@
     "eyebrow": "La nostra cucina",
     "title": "Le nostre creazioni",
     "intro": "Qualche piatto dal nostro banco: crudi, primi e secondi che cambiano con il pescato del giorno."
+  },
+  "Sala": {
+    "eyebrow": "Gli spazi",
+    "title": "La sala",
+    "intro": "Sul lungomare di Donnalucata: la stessa terrazza cambia due volte al giorno, con la luce del pomeriggio e con quella delle lampade.",
+    "dayGroup": "La sala di giorno",
+    "eveningGroup": "La sala di sera",
+    "gallery": {
+      "esterno-vista-mare": {
+        "alt": "Tavolo apparecchiato sulla terrazza, con il mare alle spalle"
+      },
+      "esterno-cameriere": {
+        "alt": "Un cameriere apparecchia un tavolo affacciato sul lungomare"
+      },
+      "esterno-tavoli": {
+        "alt": "Tavoli apparecchiati con sedie turchesi, pronti per il servizio"
+      },
+      "esterno-divani": {
+        "alt": "Divani bianchi con cuscini turchesi davanti alla scogliera"
+      },
+      "esterno": {
+        "alt": "La terrazza vista dal lungomare, con i tavoli e il mare"
+      },
+      "sera-tavoli-turchese": {
+        "alt": "I tavoli della terrazza illuminati dopo il tramonto"
+      },
+      "interno-menu": {
+        "alt": "Una cliente legge il menù seduta al tavolo, nella luce calda della sera"
+      },
+      "esterno-notte-1": {
+        "alt": "La terrazza di sera, fra le luci del lungomare"
+      },
+      "esterno-notte-ingresso": {
+        "alt": "L’ingresso del locale illuminato di notte"
+      },
+      "esterno-notte": {
+        "alt": "La facciata dello Zafran illuminata dopo il tramonto"
+      }
+    }
+  },
+  "Cocktail": {
+    "eyebrow": "Al banco",
+    "title": "Cocktail",
+    "intro": "Il bancone lavora fino a tardi: classici fatti come si deve, qualche variazione con gli agrumi di qui.",
+    "carouselRegion": "Il barman al lavoro",
+    "portraits": {
+      "barman-ritratto": {
+        "alt": "Il barman al bancone, fra le bottiglie"
+      },
+      "barman-shaker": {
+        "alt": "Il barman agita lo shaker dietro al banco"
+      },
+      "barman-versa-mojito": {
+        "alt": "Il barman versa la soda in un mojito"
+      },
+      "barman-guarnisce-mojito": {
+        "alt": "Il barman guarnisce un mojito con la menta"
+      },
+      "barman-guarnisce-tumbler": {
+        "alt": "Il barman completa un drink con una foglia di menta"
+      },
+      "barman-bancone": {
+        "alt": "Il barman prepara un drink al bancone illuminato"
+      }
+    },
+    "drinks": {
+      "guarnizione-menta": {
+        "alt": "Menta appoggiata con la pinza su un cocktail ghiacciato"
+      },
+      "coppa-menta-ghiaccio": {
+        "alt": "Coppa con ghiaccio, agrumi e menta"
+      },
+      "spritz-e-analcolico": {
+        "alt": "Uno spritz e un analcolico affiancati sul bancone"
+      },
+      "cola-versata": {
+        "alt": "Cola versata su ghiaccio in un tumbler alto"
+      },
+      "cola-versata-chiaro": {
+        "alt": "Il momento della versata, controluce sul bancone"
+      },
+      "due-calici-in-mano": {
+        "alt": "Due calici serviti a mano oltre il bancone"
+      },
+      "martini-crema-versata": {
+        "alt": "Crema versata in una coppa martini"
+      },
+      "espresso-martini-scuro": {
+        "alt": "Espresso martini su fondo scuro"
+      },
+      "espresso-martini-chiaro": {
+        "alt": "Espresso martini su fondo chiaro"
+      }
+    }
   },
   "MenuFood": {
     "eyebrow": "La carta",
@@ -168,7 +276,10 @@
   "Story": {
     "eyebrow": "La cucina",
     "title": "Il mare come dispensa",
-    "statement": ["Togliere,", "non aggiungere"],
+    "statement": [
+      "Togliere,",
+      "non aggiungere"
+    ],
     "lines": [
       "Il pescato arriva dalle barche che rientrano all'alba, a poche centinaia di metri.",
       "Cotture brevi e condimenti misurati: nel piatto resta il sapore del mare."

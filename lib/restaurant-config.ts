@@ -65,12 +65,28 @@ export const restaurantConfig: RestaurantConfig = {
    * dell'hero passano tutti da anchorOf/domIdOf.
    */
   sections: [
-    // Menù (carta segnaposto), poi lo chef, recensioni segnaposto, contatti.
-    // Rimosse dalla home nella ristrutturazione: 'story' (mosaico "La cucina") e
-    // 'venue' ("Il locale") — i loro dati/foto restano più sotto per riuso.
-    {id: 'menu', href: '#menu'},
+    /*
+     * ORDINE DELLA HOME, ed è questo l'elenco che lo decide: HomeContent rende
+     * le sezioni in quest'ordine e la nav le elenca uguale.
+     *
+     * Chi siamo → Lo chef → Le nostre creazioni → Menù → La sala → Cocktail →
+     * Recensioni → Contatti.
+     *
+     * "Chi siamo" e "Le nostre creazioni" NON compaiono qui: la prima è una
+     * fascia narrativa senza voce di nav, la seconda è la vetrina fotografica
+     * ancorata a '#creazioni' e resa da HomeContent fra chef e menù. Questo
+     * elenco porta le sezioni NAVIGABILI; l'ordine di rendering completo sta
+     * nel commento in cima a HomeContent.
+     *
+     * Rimosse dalla home nella ristrutturazione: 'story' (mosaico "La cucina") e
+     * 'venue' ("Il locale") — i loro dati/foto restano più sotto per riuso, e
+     * 'sala' oggi racconta gli spazi meglio di 'venue'.
+     */
     // 'chef' è identico nelle due lingue: nessuna traduzione da fare.
     {id: 'chef', href: '#chef'},
+    {id: 'menu', href: '#menu'},
+    {id: 'sala', href: '#sala'},
+    {id: 'cocktail', href: '#cocktail'},
     {id: 'reviews', href: '#recensioni'},
     {id: 'contact', href: '#contatti'},
     // La striscia Prenotazioni è stata rimossa. L'ancora "Prenota" (header, hero,
@@ -175,10 +191,31 @@ export const restaurantConfig: RestaurantConfig = {
      * salmone (_C6A7649), infine le mani che puliscono il pesce col lime e il
      * prezzemolo sul tagliere blu (_C6A8016). ImageCarousel mostra i controlli.
      */
+    /*
+     * Carosello "Lo chef" — 13 scatti dello shooting del 7 agosto 2026, in
+     * ordine di racconto: la cucina prima, il servizio serale in fondo.
+     *
+     * ⚠️ NON ci sono più i tre scatti di luglio (mani-lime-prezzemolo,
+     * niccolo-impiatta-salmone, niccolo-pomodorini). I loro .webp restano in
+     * public/images/chef: due li usa ancora la sezione "La cucina" (story), il
+     * terzo è orfano — vedi la nota in fondo al file.
+     */
     chefImages: [
-      {id: 'niccolo-pomodorini', src: '/images/chef/3no-chef-niccolo-pomodorini.webp'},
-      {id: 'niccolo-impiatta-salmone', src: '/images/chef/3no-chef-niccolo-impiatta-salmone.webp'},
-      {id: 'mani-lime-prezzemolo', src: '/images/chef/3no-chef-mani-lime-prezzemolo.webp'}
+      // In cucina: preparazione e impiattamento.
+      {id: 'pentola-acciaio', src: '/images/chef/3no-chef-pentola-acciaio.webp'},
+      {id: 'niccolo', src: '/images/chef/3no-chef-niccolo.webp'},
+      {id: 'niccolo-dettagli', src: '/images/chef/3no-chef-niccolo-dettagli.webp'},
+      {id: 'impiatta-salmone-alto', src: '/images/chef/3no-chef-impiatta-salmone-alto.webp'},
+      {id: 'impiatta-salsa', src: '/images/chef/3no-chef-impiatta-salsa.webp'},
+      {id: 'impiatta-bottiglie', src: '/images/chef/3no-chef-impiatta-bottiglie.webp'},
+      {id: 'impiatta-bottiglie-2', src: '/images/chef/3no-chef-impiatta-bottiglie-2.webp'},
+      {id: 'niccolo-impiattamento', src: '/images/chef/3no-chef-niccolo-impiattamento.webp'},
+      // Fuori dalla cucina e in sala, di sera.
+      {id: 'controluce', src: '/images/chef/3no-chef-controluce.webp'},
+      {id: 'niccolo-esterno', src: '/images/chef/3no-chef-niccolo-esterno.webp'},
+      {id: 'servizio-sera-tavolo', src: '/images/chef/3no-chef-servizio-sera-tavolo.webp'},
+      {id: 'servizio-sera-finitura', src: '/images/chef/3no-chef-servizio-sera-finitura.webp'},
+      {id: 'fuori-servizio', src: '/images/chef/3no-chef-fuori-servizio.webp'}
     ]
     /*
      * NIENTE `storyImages`: la sezione "La cucina" è un mosaico, e le sue foto
@@ -202,18 +239,33 @@ export const restaurantConfig: RestaurantConfig = {
    */
   menu: {
     courses: [],
-    // Vetrina "Le nostre creazioni": nove piatti, disposti a MOSAICO (prova). Gli
-    // alt vivono nell'i18n → Menu.gallery.<id>.alt.
+    /*
+     * Vetrina "Le nostre creazioni": DODICI piatti a mosaico. Gli alt vivono
+     * nell'i18n → Menu.gallery.<id>.alt.
+     *
+     * Da nove a dodici: aggiunti quattro scatti dello shooting di agosto
+     * (crudo-salmone-caviale, crudo-agrumi, spaghetti-pomodoro, tiramisu) e
+     * TOLTO `gamberi-rossi-acqua`, che era lo stesso identico scatto dell'hero
+     * (`assets.heroImage`, verificato per hash): la stessa foto due volte nella
+     * stessa pagina si legge come una svista, non come un richiamo. Il .webp
+     * resta in public/images/menu, non è più referenziato da qui.
+     *
+     * Dodici e non tredici perché il mosaico è a 2 colonne su mobile e 3 da sm:
+     * dodici chiude entrambe le griglie senza lasciare una colonna corta.
+     */
     gallery: [
       {id: 'alici-limone', image: '/images/menu/3no-menu-alici-limone.webp'},
       {id: 'zuppa-legumi', image: '/images/menu/3no-menu-zuppa-legumi.webp'},
       {id: 'nigiri-gambero', image: '/images/menu/3no-menu-nigiri-gambero.webp'},
       {id: 'primo-pomodoro', image: '/images/menu/3no-menu-primo-pomodoro.webp'},
       {id: 'salmone-marinato', image: '/images/menu/3no-menu-salmone-marinato.webp'},
-      {id: 'gamberi-rossi-acqua', image: '/images/menu/3no-menu-gamberi-rossi-acqua.webp'},
+      {id: 'crudo-salmone-caviale', image: '/images/menu/3no-menu-crudo-salmone-caviale.webp'},
       {id: 'pesce-pomodorini-padella', image: '/images/menu/3no-menu-pesce-pomodorini-padella.webp'},
       {id: 'nigiri-gambero-tramonto', image: '/images/menu/3no-menu-nigiri-gambero-tramonto.webp'},
-      {id: 'primo-pomodoro-forchetta', image: '/images/menu/3no-menu-primo-pomodoro-forchetta.webp'}
+      {id: 'crudo-agrumi', image: '/images/menu/3no-menu-crudo-agrumi.webp'},
+      {id: 'primo-pomodoro-forchetta', image: '/images/menu/3no-menu-primo-pomodoro-forchetta.webp'},
+      {id: 'spaghetti-pomodoro', image: '/images/menu/3no-menu-spaghetti-pomodoro.webp'},
+      {id: 'tiramisu', image: '/images/menu/3no-menu-tiramisu.webp'}
     ]
   },
   /*
@@ -276,6 +328,82 @@ export const restaurantConfig: RestaurantConfig = {
         image: '/images/story/3no-story-triglie-tagliere.webp',
         mosaic: {slot: 'normal'}
       }
+    ]
+  },
+  /*
+   * Sezione "La sala" (#sala) — la stessa sala di giorno e di sera.
+   *
+   * `moment` NON è una didascalia: è il dato che decide la COMPOSIZIONE.
+   * SalaSection raggruppa 'day' nelle due colonne di sinistra e 'evening' in
+   * quelle di destra, con le colonne interne alzate a fare da cerniera fra le
+   * due luci. Cambiare `moment` su una foto la sposta di lato.
+   *
+   * CINQUE E CINQUE, ed è un vincolo del layout: la sezione spezza ogni gruppo
+   * in 2 + 3 foto. Con un gruppo di quattro o di sei le colonne si sbilanciano
+   * e la cerniera non torna. Aggiungendo foto vanno aggiunte a coppie, una per
+   * gruppo.
+   *
+   * ⚠️ Le cinque foto della SERA non vengono tutte dalla cartella Sala/ della
+   * consegna: quella cartella è quasi interamente diurna. Quattro arrivano da
+   * Esterno/ e una (interno-menu) è l'unico scatto d'interni dell'intero
+   * shooting. Non è un errore di catalogazione: è l'unico modo di avere un
+   * gruppo sera vero.
+   *
+   * Alt nell'i18n → Sala.gallery.<id>.alt.
+   */
+  sala: {
+    gallery: [
+      // GIORNO — dall'apparecchiatura alla vista.
+      {id: 'esterno-vista-mare', image: '/images/sala/3no-sala-esterno-vista-mare.webp', moment: 'day'},
+      {id: 'esterno-cameriere', image: '/images/sala/3no-sala-esterno-cameriere.webp', moment: 'day'},
+      {id: 'esterno-tavoli', image: '/images/sala/3no-sala-esterno-tavoli.webp', moment: 'day'},
+      {id: 'esterno-divani', image: '/images/sala/3no-sala-esterno-divani.webp', moment: 'day'},
+      {id: 'esterno', image: '/images/sala/3no-sala-esterno.webp', moment: 'day'},
+      // SERA — dai tavoli illuminati alla facciata.
+      {id: 'sera-tavoli-turchese', image: '/images/sala/3no-sala-sera-tavoli-turchese.webp', moment: 'evening'},
+      {id: 'interno-menu', image: '/images/sala/3no-sala-interno-menu.webp', moment: 'evening'},
+      {id: 'esterno-notte-1', image: '/images/sala/3no-sala-esterno-notte-1.webp', moment: 'evening'},
+      {id: 'esterno-notte-ingresso', image: '/images/sala/3no-sala-esterno-notte-ingresso.webp', moment: 'evening'},
+      {id: 'esterno-notte', image: '/images/sala/3no-sala-esterno-notte.webp', moment: 'evening'}
+    ]
+  },
+  /*
+   * Sezione "Cocktail" (#cocktail) — ritratti del barman a sinistra, drink a
+   * destra.
+   *
+   * Due elenchi separati perché sono due forme diverse: i `portraits` scorrono
+   * nel tempo (carosello), i `drinks` stanno insieme nello spazio (griglia).
+   *
+   * ⚠️ I drink sono NOVE perché la griglia è 3×3. Se un domani la griglia viene
+   * sostituita — è pensata per esserlo, vive in un componente a sé
+   * (components/CocktailGrid.tsx) iniettato come slot — questo vincolo cade e
+   * il numero lo detta la resa nuova.
+   *
+   * I .webp di questa sezione sono a 900px (preset `cocktail` in
+   * scripts/optimize-images.mjs), non 1400: in una griglia a tre colonne non se
+   * ne vedono di più.
+   *
+   * Alt nell'i18n → Cocktail.portraits.<id>.alt e Cocktail.drinks.<id>.alt.
+   */
+  cocktail: {
+    portraits: [
+      {id: 'barman-ritratto', src: '/images/cocktail/3no-cocktail-barman-ritratto.webp'},
+      {id: 'barman-shaker', src: '/images/cocktail/3no-cocktail-barman-shaker.webp'},
+      {id: 'barman-versa-mojito', src: '/images/cocktail/3no-cocktail-barman-versa-mojito.webp'},
+      {id: 'barman-guarnisce-mojito', src: '/images/cocktail/3no-cocktail-barman-guarnisce-mojito.webp'},
+      {id: 'barman-guarnisce-tumbler', src: '/images/cocktail/3no-cocktail-barman-guarnisce-tumbler.webp'},
+      {id: 'barman-bancone', src: '/images/cocktail/3no-cocktail-barman-bancone.webp'}
+    ],
+    drinks: [
+      {id: 'guarnizione-menta', image: '/images/cocktail/3no-cocktail-guarnizione-menta.webp'},
+      {id: 'coppa-menta-ghiaccio', image: '/images/cocktail/3no-cocktail-coppa-menta-ghiaccio.webp'},
+      {id: 'spritz-e-analcolico', image: '/images/cocktail/3no-cocktail-spritz-e-analcolico.webp'},
+      {id: 'cola-versata', image: '/images/cocktail/3no-cocktail-cola-versata.webp'},
+      {id: 'cola-versata-chiaro', image: '/images/cocktail/3no-cocktail-cola-versata-chiaro.webp'},
+      {id: 'due-calici-in-mano', image: '/images/cocktail/3no-cocktail-due-calici-in-mano.webp'},
+      {id: 'martini-crema-versata', image: '/images/cocktail/3no-cocktail-martini-crema-versata.webp'},
+      {id: 'espresso-martini-scuro', image: '/images/cocktail/3no-cocktail-espresso-martini-scuro.webp'},
+      {id: 'espresso-martini-chiaro', image: '/images/cocktail/3no-cocktail-espresso-martini-chiaro.webp'}
     ]
   },
   /*

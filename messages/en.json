@@ -27,7 +27,9 @@
     "story": "Our cooking",
     "venue": "The place",
     "reviews": "Reviews",
-    "contact": "Contacts"
+    "contact": "Contacts",
+    "sala": "The room",
+    "cocktail": "Cocktails"
   },
   "Cta": {
     "reserve": "Book"
@@ -94,6 +96,18 @@
       },
       "primo-pomodoro-forchetta": {
         "alt": "A fish fillet with cherry tomatoes and capers in sauce, cut with fork and knife on a white plate at a seaside table."
+      },
+      "crudo-salmone-caviale": {
+        "alt": "Salmon crudo with caviar and flowers, served on ice"
+      },
+      "crudo-agrumi": {
+        "alt": "Fish crudo with citrus, seen from above"
+      },
+      "spaghetti-pomodoro": {
+        "alt": "Spaghetti with tomato served in a white bowl"
+      },
+      "tiramisu": {
+        "alt": "Tiramisu dusted with cocoa on a beige plate"
       }
     }
   },
@@ -101,6 +115,100 @@
     "eyebrow": "Our cooking",
     "title": "Our creations",
     "intro": "A few dishes from our counter: raw, first and main courses that change with the day's catch."
+  },
+  "Sala": {
+    "eyebrow": "The spaces",
+    "title": "The room",
+    "intro": "On the seafront at Donnalucata: the same terrace changes twice a day, in the afternoon light and under the lamps.",
+    "dayGroup": "The room by day",
+    "eveningGroup": "The room in the evening",
+    "gallery": {
+      "esterno-vista-mare": {
+        "alt": "A laid table on the terrace, the sea behind it"
+      },
+      "esterno-cameriere": {
+        "alt": "A waiter setting a table overlooking the seafront"
+      },
+      "esterno-tavoli": {
+        "alt": "Laid tables with turquoise chairs, ready for service"
+      },
+      "esterno-divani": {
+        "alt": "White sofas with turquoise cushions facing the rocks"
+      },
+      "esterno": {
+        "alt": "The terrace seen from the seafront, tables and sea"
+      },
+      "sera-tavoli-turchese": {
+        "alt": "The terrace tables lit after sunset"
+      },
+      "interno-menu": {
+        "alt": "A guest reading the menu at her table in the warm evening light"
+      },
+      "esterno-notte-1": {
+        "alt": "The terrace in the evening, among the seafront lights"
+      },
+      "esterno-notte-ingresso": {
+        "alt": "The lit entrance at night"
+      },
+      "esterno-notte": {
+        "alt": "The Zafran facade lit after sunset"
+      }
+    }
+  },
+  "Cocktail": {
+    "eyebrow": "At the bar",
+    "title": "Cocktails",
+    "intro": "The bar works late: classics made properly, and a few variations with citrus from here.",
+    "carouselRegion": "The bartender at work",
+    "portraits": {
+      "barman-ritratto": {
+        "alt": "The bartender at the counter, among the bottles"
+      },
+      "barman-shaker": {
+        "alt": "The bartender shaking behind the bar"
+      },
+      "barman-versa-mojito": {
+        "alt": "The bartender pouring soda into a mojito"
+      },
+      "barman-guarnisce-mojito": {
+        "alt": "The bartender garnishing a mojito with mint"
+      },
+      "barman-guarnisce-tumbler": {
+        "alt": "The bartender finishing a drink with a mint leaf"
+      },
+      "barman-bancone": {
+        "alt": "The bartender making a drink at the lit counter"
+      }
+    },
+    "drinks": {
+      "guarnizione-menta": {
+        "alt": "Mint placed with tongs on an iced cocktail"
+      },
+      "coppa-menta-ghiaccio": {
+        "alt": "A coupe with ice, citrus and mint"
+      },
+      "spritz-e-analcolico": {
+        "alt": "A spritz and an alcohol-free drink side by side on the bar"
+      },
+      "cola-versata": {
+        "alt": "Cola poured over ice in a tall tumbler"
+      },
+      "cola-versata-chiaro": {
+        "alt": "The pour, backlit on the counter"
+      },
+      "due-calici-in-mano": {
+        "alt": "Two glasses served by hand across the bar"
+      },
+      "martini-crema-versata": {
+        "alt": "Cream poured into a martini glass"
+      },
+      "espresso-martini-scuro": {
+        "alt": "Espresso martini on a dark ground"
+      },
+      "espresso-martini-chiaro": {
+        "alt": "Espresso martini on a light ground"
+      }
+    }
   },
   "MenuFood": {
     "eyebrow": "The menu",
@@ -168,7 +276,10 @@
   "Story": {
     "eyebrow": "The kitchen",
     "title": "The sea as a pantry",
-    "statement": ["Take away,", "don't add"],
+    "statement": [
+      "Take away,",
+      "don't add"
+    ],
     "lines": [
       "The catch comes off the boats that return at dawn, a few hundred metres away.",
       "Short cooking times, measured seasoning: what stays on the plate is the sea."
