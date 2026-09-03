@@ -269,6 +269,25 @@
       "required": "Compila nome, persone, data, ora e telefono."
     }
   },
+  "Consent": {
+    "title": "Questo sito usa pochissimi cookie",
+    "body": "Nessun analytics, nessun tracciamento, nessun font caricato da fuori: su questo sito non c'è niente che ti segua. Restano i cookie tecnici, che servono solo a farlo funzionare e non richiedono consenso, e la mappa di Google nella sezione Contatti: quella la carichiamo solo se ce lo dici tu. Finché non scegli, nessun server esterno viene contattato.",
+    "policyLink": "Leggi la cookie policy",
+    "accept": "Accetta",
+    "reject": "Rifiuta",
+    "preferences": "Preferenze cookie",
+    "map": {
+      "blocked": "Per mostrarti la mappa dobbiamo caricarla dai server di Google, che può scrivere cookie sul tuo dispositivo. Serve il tuo consenso. Intanto “Come arrivare” qui sopra funziona lo stesso.",
+      "load": "Carica la mappa"
+    },
+    "current": {
+      "title": "Le tue preferenze",
+      "accepted": "Hai accettato i cookie di terze parti: la mappa di Google viene caricata.",
+      "rejected": "Hai rifiutato i cookie di terze parti: la mappa di Google non viene caricata.",
+      "undecided": "Non hai ancora scelto. Finché non lo fai, non viene caricato nulla di terze parti.",
+      "manage": "Cambia le preferenze"
+    }
+  },
   "NotFound": {
     "title": "Pagina non trovata",
     "description": "La pagina che cerchi non esiste o è stata spostata.",

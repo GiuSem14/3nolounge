@@ -269,6 +269,25 @@
       "required": "Please fill in name, guests, date, time and phone."
     }
   },
+  "Consent": {
+    "title": "This site uses very few cookies",
+    "body": "No analytics, no tracking, no fonts loaded from elsewhere: there is nothing on this site that follows you around. What is left are technical cookies, which only keep it working and need no consent, and the Google map in the Contact section: we load that one only if you tell us to. Until you choose, no external server is contacted.",
+    "policyLink": "Read the cookie policy",
+    "accept": "Accept",
+    "reject": "Decline",
+    "preferences": "Cookie preferences",
+    "map": {
+      "blocked": "To show you the map we have to load it from Google’s servers, which may write cookies on your device. That needs your consent. In the meantime, “How to get here” above works just the same.",
+      "load": "Load the map"
+    },
+    "current": {
+      "title": "Your preferences",
+      "accepted": "You accepted third-party cookies: the Google map is loaded.",
+      "rejected": "You declined third-party cookies: the Google map is not loaded.",
+      "undecided": "You have not chosen yet. Until you do, nothing third-party is loaded.",
+      "manage": "Change preferences"
+    }
+  },
   "NotFound": {
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",

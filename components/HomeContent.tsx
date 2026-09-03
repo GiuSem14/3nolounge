@@ -13,6 +13,7 @@ import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
+import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
 import {HeroSplit} from '@/components/HeroSplit';
 import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
@@ -146,6 +147,12 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
     : undefined;
   // Mappa resa solo con un embed reale (https): finché il campo è assente non
   // si renderizza nulla.
+  //
+  // NON va allo slot `mapEmbedUrl` di ContactSection, che monterebbe l'iframe
+  // subito: l'embed di Google carica risorse e scrive cookie di terze parti
+  // appena entra nel DOM, e senza consenso preventivo è una violazione. Passa
+  // invece per `ConsentGatedMap`, che rende un segnaposto finché l'utente non
+  // acconsente — vedi components/consent/.
   const contactMapEmbedUrl = map.embedUrl?.startsWith('https://') ? map.embedUrl : undefined;
 
   return (
@@ -267,8 +274,11 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
           phoneLocation={reservationConfig.location}
           callLabel={tContact('call', {phone: reservationConfig.location.phone.display})}
           email={contactEmail}
-          mapEmbedUrl={contactMapEmbedUrl}
-          mapTitle={tContact('mapTitle')}
+          map={
+            contactMapEmbedUrl ? (
+              <ConsentGatedMap embedUrl={contactMapEmbedUrl} title={tContact('mapTitle')} />
+            ) : undefined
+          }
         />
       </div>
     </main>

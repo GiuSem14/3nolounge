@@ -6,6 +6,9 @@ import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {isSectionLive} from '@/lib/sections';
 import {Header} from '@/components/header/Header';
+import {ConsentProvider} from '@/components/consent/ConsentProvider';
+import {CookieBanner} from '@/components/consent/CookieBanner';
+import {CookiePreferencesButton} from '@/components/consent/CookiePreferencesButton';
 import {ReservationModal} from '@/components/reservation/ReservationModal';
 
 /**
@@ -66,7 +69,25 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
     : [];
 
   return (
-    <>
+    /*
+     * ConsentProvider avvolge TUTTO il contenuto della cornice, non solo il
+     * banner: i suoi consumatori sono tre e stanno in punti diversi dell'albero
+     * — il banner qui sotto, il bottone "Preferenze cookie" nella barra legale
+     * del footer, e `ConsentGatedMap` dentro `children` (la mappa dei Contatti
+     * in HomeContent). Un provider più stretto lascerebbe fuori proprio la
+     * mappa, che è l'unica cosa per cui il consenso serve davvero.
+     *
+     * `children` è un elemento server passato come prop dentro un componente
+     * client: il context funziona lo stesso, perché a contare è dove l'albero
+     * viene RESO, non dove l'elemento è stato creato. Stesso schema di
+     * al-fogher/components/SiteShell.tsx.
+     */
+    <ConsentProvider>
+      {/* Il banner è il PRIMO elemento della cornice di proposito: è `fixed`,
+          quindi la posizione a schermo non dipende dall'ordine nel DOM, ma
+          l'ordine di TABULAZIONE sì. Chi naviga da tastiera ci arriva al primo
+          Tab, invece di doversi fare tutta la pagina. */}
+      <CookieBanner />
       <Header />
       {children}
       {/* Onda di transizione dai Contatti (sabbia) al footer (scuro), speculare
@@ -118,6 +139,13 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
         nav={footerNav}
         socialTitle={tFooter('socialTitle')}
         social={footerSocial}
+        /*
+         * Bottone "Preferenze cookie" nella barra legale. Va da solo, SENZA la
+         * prop `legal` (vedi il commento su `legalInfo` più sopra): `SiteFooter`
+         * rende la barra se c'è `legal` OPPURE `legalExtra`, quindi il bottone
+         * compare anche senza i link alle pagine legali, che ancora non esistono.
+         */
+        legalExtra={<CookiePreferencesButton />}
         legalInfo={legalInfo}
         copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}
       />
@@ -132,6 +160,6 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
         callHref={`tel:${reservationConfig.location.phone.e164}`}
         callDisplay={reservationConfig.location.phone.display}
       />
-    </>
+    </ConsentProvider>
   );
 }
