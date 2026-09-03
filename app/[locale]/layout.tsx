@@ -2,9 +2,11 @@ import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {buildRestaurantJsonLd} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {restaurantConfig} from '@/lib/restaurant-config';
-import {buildRouteMetadata} from '@/lib/seo';
+import {buildRouteMetadata, OG_IMAGE_PATH} from '@/lib/seo';
+import {absoluteUrl} from '@/lib/site-url';
 import {SiteChrome} from '@/components/SiteChrome';
 import '../globals.css';
 
@@ -61,6 +63,21 @@ export async function generateMetadata({
     title: {
       absolute: t('home.title'),
       template: `%s · ${t('siteName')}`
+    },
+    icons: {
+      // `app/favicon.ico` è servito da Next su /favicon.ico e si dichiara da sé;
+      // qui aggiungiamo le varianti PNG per i browser moderni e per la schermata
+      // Home di iOS. Le due dichiarazioni CONVIVONO — verificato nell'HTML
+      // costruito, l'oggetto `icons` non sopprime il file-based favicon.
+      //
+      // NB: favicon e icone grandi mostrano soggetti DIVERSI (glifo «3» sotto i
+      // 48px, lume + pennellata sopra). Non è una svista: vedi il perché in
+      // scripts/generate-icons-3no.mjs.
+      icon: [
+        {url: '/icon-192.png', sizes: '192x192', type: 'image/png'},
+        {url: '/icon-512.png', sizes: '512x512', type: 'image/png'}
+      ],
+      apple: [{url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'}]
     }
   };
 }
@@ -79,6 +96,42 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
+
+  const t = await getTranslations({locale, namespace: 'Metadata'});
+
+  /*
+   * Dati strutturati schema.org `Restaurant`. Montati QUI, nel layout: esce
+   * esattamente un blocco per pagina, e continuerà a valere per le pagine che
+   * verranno (/menu, legali) senza doverlo ripetere.
+   *
+   * ⚠️ SÌ, anche in pre-apertura. Non è una svista: tutto ciò che finisce nel
+   * blocco è già VERIFICATO in config (nome, indirizzo, telefono, orari, geo,
+   * fascia di prezzo, Instagram) e la landing di holding è indicizzabile di
+   * proposito. Sono esattamente i dati che servono a Google per collegare il
+   * sito alla scheda dell'attività PRIMA dell'apertura, non dopo.
+   *
+   * DIFFERENZE rispetto ad Al Fogher, tutte dovute a ciò che 3No non ha ancora:
+   *  - `menuUrl`: assente. Non c'è una /menu — passare un URL che risponde 404
+   *    sarebbe peggio che non dichiarare `hasMenu`.
+   *  - niente `foundingDate`: `identity.foundedYear` non è valorizzato (nuova
+   *    apertura), e il builder lo omette da sé.
+   *
+   * `servesCuisine` è TESTO, quindi arriva dall'i18n (Metadata.cuisine) e non
+   * dalla config — stessa scelta di Al Fogher.
+   *
+   * Niente `aggregateRating`: il voto medio non è mostrato a schermo, e Google
+   * richiede che i dati strutturati corrispondano a contenuto visibile.
+   */
+  const jsonLd = buildRestaurantJsonLd(restaurantConfig, {
+    url: absoluteUrl(`/${locale}`),
+    description: t('home.description'),
+    // URL ASSOLUTI: nel JSON-LD un percorso relativo non è risolvibile.
+    // Ordine voluto: PRIMA l'immagine di condivisione dedicata (composito 1,9:1,
+    // l'unica pensata per essere mostrata da sola), poi la foto dell'hero. Google
+    // preferisce la prima quando ne deve scegliere una — stesso ordine di Al Fogher.
+    image: [absoluteUrl(OG_IMAGE_PATH), absoluteUrl(restaurantConfig.assets.heroImage)],
+    servesCuisine: t('cuisine')
+  });
 
   /*
    * Header e footer si montano SOLO a sito aperto. In pre-apertura l'unica
@@ -123,6 +176,12 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           {isLive ? <SiteChrome locale={locale}>{children}</SiteChrome> : children}
         </NextIntlClientProvider>
+        <script
+          type="application/ld+json"
+          // JSON.stringify di un oggetto costruito da noi: nessun input utente,
+          // nessuna interpolazione di stringhe.
+          dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
+        />
       </body>
     </html>
   );

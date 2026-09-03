@@ -71,6 +71,27 @@ export function languageAlternates(path: RoutePath): Record<string, string> {
 }
 
 /**
+ * Immagine di condivisione (Open Graph / Twitter), 1200×630.
+ *
+ * Composito dedicato — lockup oro su fondo blu notte — e non un ritaglio di una
+ * foto: le venti immagini in `public/images` sono TUTTE verticali 2:3 e nessuna
+ * regge un 1,9:1 senza perdere il soggetto. Stessa conclusione di Al Fogher,
+ * misurata sugli scatti di 3No.
+ *
+ * Il logo è centrato OTTICAMENTE, non geometricamente: il suo centroide
+ * alpha-pesato sta al 58,9% dell'altezza (il wordmark è il 36% dell'inchiostro
+ * concentrato nel quarto inferiore), quindi centrarlo sul frame lo fa leggere
+ * spostato in basso. NB: centrarlo sul bounding box dei pixel opachi non
+ * servirebbe — quel bbox è l'intero file, il logo tocca tutti e quattro i bordi.
+ *
+ * PNG e non WebP: diversi crawler social non leggono WebP e mostrerebbero
+ * l'anteprima senza immagine.
+ */
+export const OG_IMAGE_PATH = '/images/og/3no-og.png';
+const OG_IMAGE_WIDTH = 1200;
+const OG_IMAGE_HEIGHT = 630;
+
+/**
  * Direttive per i crawler. In produzione: indicizza e segui, con le estensioni
  * `googleBot` che alzano i limiti su snippet e anteprime. Ovunque altro
  * (anteprime Vercel, build locali): `noindex, nofollow`, così il dominio di
@@ -93,19 +114,6 @@ const ROBOTS: Metadata['robots'] = isProductionDeploy
 /**
  * Blocco `Metadata` completo di una route: title, description, canonical,
  * hreflang, Open Graph, Twitter e direttive robots.
- *
- * ⚠️ NIENTE `openGraph.images` né `twitter.images`: 3No non ha ancora
- * l'immagine di condivisione 1200×630 (al-fogher la genera con
- * scripts/generate-og-image.mjs in /images/og/al-fogher-og.png; in
- * apps/3no/public non esiste nulla di equivalente). Dichiarare un path
- * inesistente darebbe anteprime social rotte — un `og:image` che risponde 404
- * è peggio di nessun `og:image`, perché i crawler lo mettono comunque in cache.
- * Per questo `twitter.card` è 'summary' e non 'summary_large_image': senza
- * immagine, la card grande non ha niente da mostrare.
- *
- * Quando l'immagine arriverà (fase separata, come da accordi) vanno aggiunti:
- * la costante `OG_IMAGE_PATH`, le tre `images` con width/height/type/alt e il
- * passaggio di `card` a 'summary_large_image'.
  *
  * @param locale  lingua della pagina (già validata dal chiamante)
  * @param path    route senza prefisso di lingua (oggi solo `''`)
@@ -149,12 +157,24 @@ export async function buildRouteMetadata({
         .map((other) => (other === 'it' ? 'it_IT' : 'en_GB')),
       url: absoluteUrl(canonical),
       title,
-      description
+      description,
+      images: [
+        {
+          url: OG_IMAGE_PATH,
+          width: OG_IMAGE_WIDTH,
+          height: OG_IMAGE_HEIGHT,
+          type: 'image/png',
+          alt: t('imageAlt')
+        }
+      ]
     },
     twitter: {
-      card: 'summary',
+      // `summary_large_image`: l'immagine 1200×630 va mostrata grande, non come
+      // miniatura quadrata accanto al testo.
+      card: 'summary_large_image',
       title,
-      description
+      description,
+      images: [OG_IMAGE_PATH]
     },
     robots: ROBOTS
   };
