@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
 import {
@@ -15,6 +16,7 @@ import {AboutSection} from '@/components/AboutSection';
 import {CocktailGrid, type CocktailGridPhoto} from '@/components/CocktailGrid';
 import {CocktailSection} from '@/components/CocktailSection';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
+import {CreationsMosaic} from '@/components/CreationsMosaic';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
 import {HeroSplit} from '@/components/HeroSplit';
 import {MenuReveal, type MenuRevealCourse} from '@/components/MenuReveal';
@@ -86,7 +88,24 @@ function isRealDirectionsUrl(url: string | undefined): url is string {
   return url != null && url !== '' && !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
-export function HomeContent() {
+export interface HomeContentProps {
+  /**
+   * Sostituisce la galleria di "Le nostre creazioni". Assente ⇒ il mosaico,
+   * che è ciò che vede il sito pubblico.
+   *
+   * È una FUNZIONE e non un nodo già pronto perché le foto nascono qui: il
+   * config porta gli `src`, l'i18n gli alt, e il join dei due sta in questo
+   * file. Passando un nodo, chi lo costruisce dovrebbe rifare quel join per
+   * conto suo — cioè tenerne due copie, che è il modo in cui in questo repo si
+   * sono già rotti un paio di link. Così invece la fonte resta una e chi
+   * chiama dice solo cosa farne.
+   *
+   * Oggi la usa solo la rotta di anteprima, per il commutatore delle varianti.
+   */
+  renderCreationsGrid?: (photos: readonly CreationPhoto[]) => ReactNode;
+}
+
+export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
   const locale = useLocale();
   const tHero = useTranslations('Hero');
   const tAbout = useTranslations('About');
@@ -245,7 +264,7 @@ export function HomeContent() {
         eyebrow={tCreations('eyebrow')}
         title={tCreations('title')}
         intro={tCreations('intro')}
-        photos={creationPhotos}
+        grid={renderCreationsGrid?.(creationPhotos) ?? <CreationsMosaic photos={creationPhotos} />}
       />
 
       {/* PRESENTAZIONE + MENÙ, una fascia sola. Fascia SCURA sul teal-mare: il

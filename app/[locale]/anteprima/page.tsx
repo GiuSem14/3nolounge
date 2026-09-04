@@ -1,9 +1,11 @@
-import {use} from 'react';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {setRequestLocale} from 'next-intl/server';
+import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
+import {CreationsMosaic} from '@/components/CreationsMosaic';
+import {CreationsSpiral} from '@/components/CreationsSpiral';
 import {HomeContent} from '@/components/HomeContent';
+import {VariantSwitcher} from '@/components/anteprima/VariantSwitcher';
 
 /*
  * Anteprima della home completa: locale e deploy di PREVIEW, mai in produzione.
@@ -32,14 +34,55 @@ export const metadata: Metadata = {
   robots: {index: false, follow: false}
 };
 
-export default function AnteprimaPage({params}: {params: Promise<{locale: string}>}) {
+export default async function AnteprimaPage({params}: {params: Promise<{locale: string}>}) {
   if (process.env.VERCEL_ENV === 'production') notFound();
 
-  const {locale} = use(params);
+  const {locale} = await params;
   setRequestLocale(locale);
 
-  // Solo in anteprima: la griglia di "Le nostre creazioni" è montata con gli
-  // effetti (GSAP). Nel sito pubblico HomeContent è reso senza questo prop e la
-  // griglia resta statica. Lo switcher e il provider stanno nel layout.
-  return <HomeContent />;
+  const t = await getTranslations({locale, namespace: 'Anteprima'});
+  const tCreations = await getTranslations({locale, namespace: 'Creations'});
+
+  /*
+   * È QUESTO FILE l'unico punto del progetto che conosce entrambe le varianti di
+   * "Le nostre creazioni", ed è la ragione per cui la spirale non finisce nel
+   * sito pubblico: nessuna pagina pubblica importa questo modulo, quindi nessuna
+   * importa `CreationsSpiral` — né, a cascata, `InfiniteSpiral`, che è codice
+   * di terzi (MIT + Commons Clause, vedi THIRD-PARTY-NOTICES.md).
+   *
+   * Se un domani serve confrontare un'altra sezione, si aggiunge un altro
+   * `VariantSwitcher` con la sua `storageKey`: il commutatore non sa niente di
+   * cosa gli si passa dentro.
+   *
+   * Le foto NON si costruiscono qui: arrivano già risolte da HomeContent, che
+   * è dove vive il join fra config e i18n. Vedi `renderCreationsGrid`.
+   */
+  return (
+    <HomeContent
+      renderCreationsGrid={(photos) => (
+        <VariantSwitcher
+          storageKey="anteprima:creazioni"
+          title={tCreations('title')}
+          question={t('switcher.question')}
+          hint={t('switcher.hint')}
+          variants={[
+            {
+              id: 'mosaico',
+              label: t('creazioni.mosaico.label'),
+              description: t('creazioni.mosaico.description'),
+              content: <CreationsMosaic photos={photos} />
+            },
+            {
+              id: 'spirale',
+              label: t('creazioni.spirale.label'),
+              description: t('creazioni.spirale.description'),
+              content: (
+                <CreationsSpiral photos={photos} label={t('creazioni.spiralLabel')} />
+              )
+            }
+          ]}
+        />
+      )}
+    />
+  );
 }

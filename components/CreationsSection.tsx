@@ -1,14 +1,5 @@
 import type {ReactNode} from 'react';
-import Image from 'next/image';
 import {Container, Heading, Section} from '@repo/ui';
-import {
-  aspectFor,
-  CREATIONS_CELL_CLASS,
-  CREATIONS_CELL_SIZES,
-  CREATIONS_GRID_CLASS,
-  CREATIONS_ITEM_CLASS,
-  type CreationPhoto
-} from '@/components/creations-shared';
 
 export type {CreationPhoto} from '@/components/creations-shared';
 
@@ -17,21 +8,30 @@ export interface CreationsSectionProps {
   eyebrow: ReactNode;
   title: ReactNode;
   intro?: ReactNode;
-  photos: readonly CreationPhoto[];
+  /**
+   * La galleria, iniettata come SLOT. Obbligatoria: la sezione è la cornice
+   * (titolo, occhiello, filetto), il contenuto lo mette chi la monta.
+   *
+   * Oggi arrivano due cose diverse: dal sito pubblico `CreationsMosaic`, dalla
+   * rotta di anteprima il commutatore che mette mosaico e spirale a confronto.
+   * La sezione non conosce né l'uno né l'altro — è la stessa regola di
+   * `CocktailSection.grid`.
+   */
+  grid: ReactNode;
 }
 
 /*
  * "Le nostre creazioni": galleria dei piatti, foto grandi e poco testo, su fondo
  * CHIARO (background) per far risaltare gli scatti — l'azzurro resta accento
- * della sola sezione chef. Componente SERVER, presentazionale, senza JS.
+ * della sola sezione chef. Componente SERVER, presentazionale, senza JS proprio.
  *
- * C'era uno slot `fxGrid` che permetteva di scavalcare il mosaico con una resa
- * alternativa lato client: prima una griglia animata in GSAP, poi la spirale
- * provata su branch. Nessuna delle due è rimasta, e uno slot senza chiamanti è
- * solo un ramo morto. Se ne servisse un'altra, il modello da riusare è quello
- * VIVO di `CocktailSection`, che riceve la griglia come slot obbligatorio.
+ * LA GALLERIA È UNO SLOT, non un import. Questa sezione ha avuto tre contenuti
+ * diversi — mosaico statico, griglia animata in GSAP, spirale — e finché li
+ * teneva dentro, ogni cambio la riscriveva. Ora è solo la cornice: il mosaico
+ * vive in `CreationsMosaic`, l'alternativa dove le pare, e questa sezione non
+ * cambia né quando se ne aggiunge una né quando se ne toglie una.
  */
-export function CreationsSection({id, eyebrow, title, intro, photos}: CreationsSectionProps) {
+export function CreationsSection({id, eyebrow, title, intro, grid}: CreationsSectionProps) {
   const headingId = `${id}-title`;
 
   return (
@@ -50,23 +50,7 @@ export function CreationsSection({id, eyebrow, title, intro, photos}: CreationsS
           ) : null}
         </div>
 
-        <ul className={`mt-12 list-none p-0 sm:mt-16 ${CREATIONS_GRID_CLASS}`}>
-          {photos.map((photo, index) => (
-            <li key={index} className={CREATIONS_ITEM_CLASS}>
-              <figure className="m-0">
-                <div className={`${CREATIONS_CELL_CLASS} ${aspectFor(index)}`}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes={CREATIONS_CELL_SIZES}
-                    className="object-cover"
-                  />
-                </div>
-              </figure>
-            </li>
-          ))}
-        </ul>
+        {grid}
       </Container>
     </Section>
   );
