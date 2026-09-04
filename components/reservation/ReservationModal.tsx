@@ -141,6 +141,8 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  /** La X. Ripiego per il focus quando non c'è un form da mettere a fuoco. */
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   /** Il "Prenota" che ha aperto il pannello: ci torna il focus alla chiusura. */
   const triggerRef = useRef<HTMLElement | null>(null);
 
@@ -218,7 +220,18 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
    */
   useEffect(() => {
     if (!open) return;
-    firstFieldRef.current?.focus({preventScroll: true});
+    /*
+     * SEMPRE qualcosa dentro il pannello, mai niente.
+     *
+     * Senza numero WhatsApp non c'è un form, quindi non c'è un primo campo: il
+     * focus restava dov'era e finiva FUORI da un dialog che si dichiara
+     * `aria-modal`. Si vedeva aprendo dal menu del telefono — il menu si chiude
+     * e restituisce il focus all'hamburger, che a quel punto è dietro il
+     * pannello aperto. La X è il ripiego giusto: è il primo elemento del
+     * pannello, ed è l'uscita.
+     */
+    const target = firstFieldRef.current ?? closeButtonRef.current;
+    target?.focus({preventScroll: true});
     return () => {
       const node = triggerRef.current;
       triggerRef.current = null;
@@ -368,6 +381,7 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={close}
             aria-label={f('close')}
