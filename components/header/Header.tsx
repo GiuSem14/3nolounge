@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import {Header as SharedHeader} from '@repo/ui/client';
 import {Link} from '@/i18n/navigation';
@@ -21,11 +22,60 @@ import {useNavItems} from './use-nav-items';
  * hero (una /menu, come in Al Fogher), qui va replicato il check `isHome` di
  * Al Fogher: su fondo chiaro senza foto sotto, un header trasparente non si
  * legge.
+ *
+ * ── MENU MOBILE: variante 'panel', vestita di scuro ─────────────────────────
+ *
+ * Il trattamento a pannello (marchio + X in cima, voci in lista con filetti,
+ * CTA e riga azioni in fondo) è quello CONDIVISO, lo stesso che usa Al Fogher.
+ * Qui non se ne scrive uno nuovo: si passano gli slot.
+ *
+ * Le tre differenze rispetto ad Al Fogher stanno TUTTE dentro l'app:
+ *  1. il colore — fondale teal e testi chiari — arriva da `#mobile-menu` in
+ *     globals.css, che ridefinisce i token come fanno le fasce scure. Nessuna
+ *     riga di @repo/ui cambia, e la regola vive nel CSS di 3No: Al Fogher non
+ *     la vede nemmeno;
+ *  2. il marchio è a SINISTRA e non centrato. Il contenitore condiviso è
+ *     `flex justify-center`, quindi basta passargli un figlio a `w-full`:
+ *     centrare un elemento largo quanto la riga non sposta niente, e il logo
+ *     dentro si allinea da sé. Il `pr-14` gli lascia il posto della X, che è
+ *     in posizione assoluta sul bordo destro;
+ *  3. il selettore di lingua sta nella riga in fondo. Non è una scelta
+ *     estetica: nella variante 'panel' la prop `languageSwitcher` NON viene
+ *     resa (vedi MobileMenu), quindi passarla sarebbe stato scriverla e non
+ *     vederla mai. Va nello slot `footer`, insieme a telefono e Instagram.
  */
 export function Header() {
   const t = useTranslations('Header');
   const tCta = useTranslations('Cta');
   const navItems = useNavItems();
+  const {identity, social} = restaurantConfig;
+  const phone = restaurantConfig.reservation.location.phone;
+
+  /* Instagram: reso solo se il config lo dichiara — stesso gate di prima. */
+  const instagramLink = social.instagram ? (
+    <a
+      href={social.instagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t('instagram')}
+      className="font-ui text-foreground focus-visible:ring-accent inline-flex items-center gap-2 text-sm tracking-wide outline-none focus-visible:ring-2"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      Instagram
+    </a>
+  ) : null;
 
   return (
     <SharedHeader
@@ -36,32 +86,63 @@ export function Header() {
       reserveCta={{href: anchorOf('reserve'), label: tCta('reserve')}}
       labels={{openMenu: t('openMenu'), closeMenu: t('closeMenu'), mainNav: t('mainNav')}}
       languageSwitcher={<LanguageSwitcher />}
-      mobileMenuLanguageSwitcher={<LanguageSwitcher className="text-base" />}
+      /* ----- Menu mobile "a pannello", scuro (vedi la nota in cima) ----- */
+      mobileMenuVariant="panel"
+      mobileMenuBrand={
+        /* `w-full` è ciò che sposta il marchio a SINISTRA senza toccare
+           @repo/ui: il contenitore condiviso è `justify-center`, e centrare un
+           figlio largo quanto la riga non lo sposta di un pixel.
+           `pr-14` tiene il logo fuori dalla X, che gli sta sopra in posizione
+           assoluta sul bordo destro.
+           Logo CHIARO: quello scuro ha fill #16282f e sul teal fa 2:1, come già
+           visto sulla banda presentazione. */
+        <span className="flex w-full items-center pr-14">
+          <Image
+            src="/logo/3no-logo-chiaro.svg"
+            alt={identity.name}
+            width={569}
+            height={902}
+            className="block h-12 w-auto"
+          />
+        </span>
+      }
+      mobileMenuPrimaryCta={
+        /* Pieno larghezza, in fondo. `bg-primary` dentro il menu è la SABBIA:
+           la regola su #mobile-menu rimappa primary su secondary, esattamente
+           come fanno le fasce scure. Qui non si scrive un colore a mano. */
+        <a
+          href={anchorOf('reserve')}
+          className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-accent focus-visible:ring-offset-background flex min-h-[52px] w-full items-center justify-center rounded-full px-6 text-[13px] font-medium uppercase tracking-[0.12em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
+        >
+          {tCta('reserveTable')}
+        </a>
+      }
       mobileMenuFooter={
-        restaurantConfig.social.instagram ? (
+        /* Riga azioni: telefono a sinistra, Instagram + lingua a destra.
+           `flex-wrap` perché a 320px i tre blocchi non ci stanno in riga. */
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <a
-            href={restaurantConfig.social.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t('instagram')}
-            className="font-ui text-foreground focus-visible:ring-accent inline-flex items-center gap-3 text-sm tracking-wide outline-none focus-visible:ring-2"
+            href={`tel:${phone.e164}`}
+            className="font-ui text-foreground focus-visible:ring-accent inline-flex items-center gap-2 text-sm font-medium outline-none focus-visible:ring-2"
           >
             <svg
-              width="22"
-              height="22"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.8"
               aria-hidden="true"
             >
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              <path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.5-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.2 2.3z" />
             </svg>
-            Instagram
+            {phone.display}
           </a>
-        ) : null
+          <div className="flex items-center gap-4">
+            {instagramLink}
+            <LanguageSwitcher className="text-base" />
+          </div>
+        </div>
       }
     />
   );

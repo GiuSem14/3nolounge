@@ -32,7 +32,8 @@
     "cocktail": "Cocktail"
   },
   "Cta": {
-    "reserve": "Prenota"
+    "reserve": "Prenota",
+    "reserveTable": "Prenota un tavolo"
   },
   "Header": {
     "home": "3No — torna alla home",

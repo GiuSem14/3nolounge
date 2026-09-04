@@ -189,6 +189,69 @@ body {
 }
 
 /*
+ * ─── MENU MOBILE: LA VARIANTE 'panel', VESTITA DI SCURO ────────────────
+ *
+ * Stessa tecnica delle fasce qui sopra, applicata a un id invece che a un
+ * `data-band`: `#mobile-menu` è scritto dentro `MobileMenu` (@repo/ui) ed è
+ * l'aggancio che permette di ricolorare il pannello SENZA toccare il pacchetto
+ * condiviso — cioè senza toccare Al Fogher, che la stessa variante 'panel' la
+ * usa chiara e in produzione. Questa regola vive nel CSS di 3No: l'altra app
+ * non la vede nemmeno.
+ *
+ * ⚠️ L'AGGANCIO È UN ID DI UN ALTRO PACCHETTO. Se un domani `MobileMenu`
+ * rinomina o toglie quell'id, qui non si rompe niente in modo rumoroso: il
+ * menu torna semplicemente chiaro. È il prezzo di non aver aggiunto una terza
+ * variante al componente condiviso, ed è un prezzo accettabile perché l'id non
+ * è decorativo — lo usa `aria-controls` dell'hamburger, quindi non può sparire
+ * senza che si rompa anche l'accessibilità del componente stesso.
+ *
+ * `--color-background` si può ridefinire qui senza la cautela che vale per le
+ * fasce: nel menu non c'è nessun carosello, quindi nessuna icona colorata con
+ * `text-background` da far sparire (vedi la nota sulle frecce più sopra).
+ *
+ * CONTRASTI: misurati nel browser a 375px, vedi il commento del commit.
+ */
+#mobile-menu {
+  background-color: var(--color-sea);
+
+  /* Fondale anche come TOKEN: `bg-background` veste il guscio, e
+     `ring-offset-background` fa cadere sulla banda l'offset dei focus ring. */
+  --color-background: var(--color-sea);
+  --color-foreground: #f7f9fa;
+  --color-muted: #c3d6db;
+
+  /*
+   * Filetti: NON il bianco pieno delle fasce (#f7f9fa). Lì servivano a far
+   * leggere i bordi di ContactSection; qui sono separatori fra le voci, e a
+   * piena opacità attraverso tutta la larghezza diventerebbero righe che
+   * gridano più delle voci che separano. Un bianco al 25% resta un filetto.
+   */
+  --color-border: color-mix(in srgb, #f7f9fa 25%, transparent);
+
+  /*
+   * Il pulsante "Prenota un tavolo" usa `bg-primary`/`text-primary-foreground`:
+   * rimappandoli sulla sabbia diventa sabbia con testo scuro senza che lo slot
+   * nell'app scriva un colore. Stessa coppia delle fasce scure.
+   */
+  --color-primary: var(--color-secondary);
+  --color-primary-foreground: var(--color-secondary-foreground);
+
+  /*
+   * ANCHE L'ACCENTO, ed è l'unica riga di questa regola che non copia le fasce.
+   * `--color-accent` è il corallo #e2603f, ed è il colore dei focus ring in
+   * tutta l'app (`focus-visible:ring-accent`). MISURATO sul teal: 2,17:1,
+   * sotto i 3:1 che WCAG 1.4.11 chiede agli indicatori di focus — un anello
+   * che si vede male è esattamente ciò che un anello non deve essere.
+   * La sabbia sullo stesso fondo fa 4,74:1, ed è già il colore che questa
+   * regola dà al pulsante: il pannello resta a due colori invece di tre.
+   *
+   * NB: il ring resta staccato dal pulsante anche quando sono dello stesso
+   * colore, perché in mezzo c'è l'offset di 2px, che è color pannello.
+   */
+  --color-accent: var(--color-secondary);
+}
+
+/*
  * ─── LEGGIBILITÀ DELL'HEADER SOPRA L'HERO ───────────────────────────────────
  *
  * L'header è trasparente finché non si scrolla (`data-solid="false"`) e i suoi

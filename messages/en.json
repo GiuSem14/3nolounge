@@ -32,7 +32,8 @@
     "cocktail": "Cocktails"
   },
   "Cta": {
-    "reserve": "Book"
+    "reserve": "Book",
+    "reserveTable": "Book a table"
   },
   "Header": {
     "home": "3No — back to home",
