@@ -14,7 +14,6 @@ import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
 import {CocktailGrid, type CocktailGridPhoto} from '@/components/CocktailGrid';
 import {CocktailSection} from '@/components/CocktailSection';
-import {CreationsSpiral} from '@/components/CreationsSpiral';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
 import {HeroSplit} from '@/components/HeroSplit';
@@ -43,10 +42,10 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
  * INIETTATI come prop così questo resta un componente server.
  *
- * La galleria di "Le nostre creazioni" passa dallo slot `fxGrid` di
- * CreationsSection. Il prototipo GSAP che ci stava prima (reveal/zoom/parallax,
- * con il suo commutatore in anteprima) è stato rimosso: quello slot ora porta
- * la spirale.
+ * "Le nostre creazioni" rende il MOSAICO statico di CreationsSection. Ci sono
+ * passati sopra due prototipi — la griglia GSAP con il suo commutatore in
+ * anteprima, poi la spirale su branch — entrambi montati da uno slot che li
+ * scavalcava. Nessuno dei due è rimasto: lo slot è stato tolto con il secondo.
  */
 
 /**
@@ -234,10 +233,6 @@ export function HomeContent() {
         title={tCreations('title')}
         intro={tCreations('intro')}
         photos={creationPhotos}
-        /* PROVA (branch prova/spirale-creazioni): la spirale prende lo slot
-           `fxGrid`. Il mosaico statico di CreationsSection resta nel codice,
-           solo scavalcato: per tornare indietro basta togliere questa riga. */
-        fxGrid={<CreationsSpiral photos={creationPhotos} label={tCreations('spiralLabel')} />}
       />
 
       {/* Chi siamo: fascia SCURA sul teal-mare. Il fondale e l'inversione dei

@@ -10,9 +10,12 @@ import {Container, Heading, Section} from '@repo/ui';
  * ⚠️ LA GRIGLIA È UNO SLOT, non un import.
  * È il punto che rende sostituibile la resa dei drink senza riscrivere niente:
  * HomeContent passa oggi `<CocktailGrid photos={...} />`, domani un componente
- * diverso (es. una spirale animata) con la stessa firma. Questa sezione, i suoi
- * testi, la sua ancora e il carosello restano identici. Vale la stessa regola
- * di `CreationsSection.fxGrid`.
+ * diverso con la stessa firma. Questa sezione, i suoi testi, la sua ancora e il
+ * carosello restano identici.
+ *
+ * È l'ULTIMO slot di questo tipo rimasto: `CreationsSection` ne aveva uno
+ * gemello (`fxGrid`), tolto quando anche il secondo prototipo che lo usava è
+ * stato scartato. Qui lo slot resta perché ha un chiamante vero.
  *
  * LAYOUT
  * - da lg: due colonne. Sinistra il carosello dei ritratti a TUTTA ALTEZZA

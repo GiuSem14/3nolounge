@@ -10,8 +10,7 @@ import Image from 'next/image';
  * (`{photos}`) e passarlo da HomeContent. Nessuna riga di CocktailSection
  * cambia, nessuna riga di HomeContent oltre a quale componente si passa.
  *
- * È lo stesso schema già usato da `CreationsSection` con `fxGrid`. Perché
- * questo file resti sostituibile davvero:
+ * Perché questo file resti sostituibile davvero:
  *  - NON deve conoscere la sezione che lo ospita (niente titolo, niente
  *    <section>, niente ancora: quelli stanno in CocktailSection);
  *  - NON deve leggere il config né l'i18n: riceve `photos` già risolte;

@@ -4,6 +4,7 @@ import {Container, Heading, Section} from '@repo/ui';
 import {
   aspectFor,
   CREATIONS_CELL_CLASS,
+  CREATIONS_CELL_SIZES,
   CREATIONS_GRID_CLASS,
   CREATIONS_ITEM_CLASS,
   type CreationPhoto
@@ -17,32 +18,20 @@ export interface CreationsSectionProps {
   title: ReactNode;
   intro?: ReactNode;
   photos: readonly CreationPhoto[];
-  /**
-   * Griglia ALTERNATIVA (client, con effetti) iniettata dall'anteprima. Se
-   * presente sostituisce la griglia statica; assente (sito pubblico) → griglia
-   * statica senza JS/GSAP. È la stessa regola d'iniezione dei componenti client
-   * (AnimateOnScroll, ImageCarousel): la sezione resta server e config-agnostica.
-   */
-  fxGrid?: ReactNode;
 }
 
 /*
  * "Le nostre creazioni": galleria dei piatti, foto grandi e poco testo, su fondo
  * CHIARO (background) per far risaltare gli scatti — l'azzurro resta accento
- * della sola sezione chef. Componente SERVER, presentazionale.
+ * della sola sezione chef. Componente SERVER, presentazionale, senza JS.
  *
- * Gli effetti sulle foto (reveal/zoom/parallax) sono un prototipo di anteprima:
- * arrivano via `fxGrid` iniettato, così il sito pubblico monta solo la griglia
- * statica (niente GSAP nel bundle pubblico).
+ * C'era uno slot `fxGrid` che permetteva di scavalcare il mosaico con una resa
+ * alternativa lato client: prima una griglia animata in GSAP, poi la spirale
+ * provata su branch. Nessuna delle due è rimasta, e uno slot senza chiamanti è
+ * solo un ramo morto. Se ne servisse un'altra, il modello da riusare è quello
+ * VIVO di `CocktailSection`, che riceve la griglia come slot obbligatorio.
  */
-export function CreationsSection({
-  id,
-  eyebrow,
-  title,
-  intro,
-  photos,
-  fxGrid
-}: CreationsSectionProps) {
+export function CreationsSection({id, eyebrow, title, intro, photos}: CreationsSectionProps) {
   const headingId = `${id}-title`;
 
   return (
@@ -61,27 +50,23 @@ export function CreationsSection({
           ) : null}
         </div>
 
-        {fxGrid != null ? (
-          fxGrid
-        ) : (
-          <ul className={`mt-12 list-none p-0 sm:mt-16 ${CREATIONS_GRID_CLASS}`}>
-            {photos.map((photo, index) => (
-              <li key={index} className={CREATIONS_ITEM_CLASS}>
-                <figure className="m-0">
-                  <div className={`${CREATIONS_CELL_CLASS} ${aspectFor(index)}`}>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 640px) 33vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className={`mt-12 list-none p-0 sm:mt-16 ${CREATIONS_GRID_CLASS}`}>
+          {photos.map((photo, index) => (
+            <li key={index} className={CREATIONS_ITEM_CLASS}>
+              <figure className="m-0">
+                <div className={`${CREATIONS_CELL_CLASS} ${aspectFor(index)}`}>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes={CREATIONS_CELL_SIZES}
+                    className="object-cover"
+                  />
+                </div>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </Container>
     </Section>
   );
