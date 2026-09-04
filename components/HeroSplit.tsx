@@ -98,8 +98,8 @@ export function HeroSplit({
         </div>
       </div>
 
-      {/* Onda di transizione verso Chi siamo, a tutta larghezza, SOPRA tutto
-          (z-20) così resta visibile anche sopra la fascia testi. */}
+      {/* Onda di transizione verso la sezione seguente, a tutta larghezza, SOPRA
+          tutto (z-20) così resta visibile anche sopra la fascia testi. */}
       {wave != null ? (
         <div
           aria-hidden="true"
@@ -115,6 +115,22 @@ export function HeroSplit({
               d="M0,44 C240,80 480,80 720,54 C960,28 1200,28 1440,50 L1440,80 L0,80 Z"
             />
           </svg>
+          {/*
+            FILETTO DI CHIUSURA — è quello che toglie la linea scura sotto l'hero.
+            L'ultima riga di pixel dell'SVG cade su un bordo FRAZIONARIO (misurato
+            su iPhone 375px: la sezione finisce a 1164,51px) e viene antialiasata:
+            resta semitrasparente, e da sotto affiora il fondale teal della
+            sezione, che su bianco si legge come un filetto scuro a tutta
+            larghezza. Non è un `border` — verificato: nell'hero non esiste NESSUN
+            bordo scuro né sfondo scuro.
+            Questa striscia ridipinge le ultime due righe in tinta piena
+            (`bg-current` = lo stesso colore dell'onda). `-mt-px` la fa
+            sovrapporre di un pixel all'SVG, così non si crea una seconda
+            giunzione. Non si può invece far debordare l'SVG oltre la sezione:
+            il contenitore ha `overflow-hidden`, che serve al ritaglio dello
+            scale del video su desktop.
+          */}
+          <span className="-mt-px block h-[2px] w-full bg-current" />
         </div>
       ) : null}
     </section>
