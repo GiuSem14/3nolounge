@@ -89,25 +89,60 @@ body {
  * Le fasce si agganciano a `data-band` sui wrapper di HomeContent, non agli id
  * delle sezioni: gli id sono ancore di navigazione e possono cambiare, la
  * posizione nella progressione no. Le regole 01/02/04 sono cadute con le sezioni
- * che le usavano (vetrina foto, storia, locale); restano 03 e contatti.
+ * che le usavano (vetrina foto, storia, locale).
+ *
+ * Oggi l'unica fascia VIVA è `contatti`, e non è più una sabbia: chiude la
+ * pagina sul teal dello chef. La 03 resta come riferimento ma non dipinge
+ * più nulla — nessun elemento la porta.
  */
+/* ⚠️ MORTA: nessun elemento porta più `data-band="03"` (verificato). Resta
+   come riferimento della sabbia tenue, ma non dipinge nulla. */
 [data-band='03'] {
   /* sabbia tenue: primo accenno di calore */
   background-color: color-mix(in srgb, var(--color-secondary) 28%, var(--color-background));
 }
-[data-band='04'],
 [data-band='contatti'] {
   /*
-   * Sabbia più calda: la chiusura della pagina. Il 45% NON è un valore
-   * arbitrario, è il tetto imposto dal contrasto: gli occhielli di sezione sono
-   * `primary` (#1b6e86) su questo fondale, e più sabbia si aggiunge più il
-   * fondale si scurisce verso il teal. Misurato: 45% → 4,57:1 (AA per testo
-   * piccolo è 4,5:1), 50% → 4,49:1, 55% → 4,40:1. Sopra il 48% l'occhiello
-   * non è più conforme.
-   * Se serve una chiusura più calda, va scurito PRIMA `--color-primary`, non
-   * alzata la percentuale qui.
+   * CHIUSURA SUL TEAL, non più sulla sabbia. Stesso fondale della sezione
+   * "Lo chef" (`bg-sea`), così la pagina si chiude sullo stesso affondo scuro
+   * con cui si apre la parte centrale.
+   *
+   * QUI STA IL TRUCCO, ed è il motivo per cui non serve toccare @repo/ui:
+   * le utility di Tailwind v4 compilano a `var(--color-*)` — verificato nel CSS
+   * costruito, `.text-foreground{color:var(--color-foreground)}` — quindi
+   * RIDEFINIRE i token su questo contenitore li fa cascare in tutto il
+   * sottoalbero. `ContactSection` non ha una prop `tone` e vive nel pacchetto
+   * condiviso: aggiungergliela avrebbe toccato anche Al Fogher, che è in
+   * produzione. Ridefinire le variabili ottiene lo stesso risultato restando
+   * dentro l'app.
+   *
+   * La mappatura ricalca `tone="dark"` di SplitSection (l'unica sezione scura
+   * già esistente), così le due fasce si somigliano invece di divergere:
+   *   occhiello  text-primary   → sabbia   (là come `text-secondary`)
+   *   titolo/testo text-foreground → chiaro (là come `text-background`)
+   *
+   * CONTRASTI MISURATI su #0d5c6b:
+   *   #f7f9fa (testo)      7,2:1  AAA
+   *   #e0c9a6 (occhiello)  4,74:1 AA   — la stessa coppia già usata dallo chef
+   *   #c3d6db (muted)      5,06:1 AA
+   * Il muted NON è il token globale schiarito a caso: #a9c2c9 dava 4,07:1,
+   * sotto la soglia. Cambiando questi valori vanno rimisurati.
    */
-  background-color: color-mix(in srgb, var(--color-secondary) 45%, var(--color-background));
+  background-color: var(--color-sea);
+
+  --color-background: var(--color-sea);
+  --color-foreground: #f7f9fa;
+  --color-muted: #c3d6db;
+  --color-border: #f7f9fa;
+  /*
+   * `primary` diventa la sabbia: è il token degli occhielli di sezione, e sul
+   * teal deve comportarsi come si comporta nello chef. Di conseguenza anche il
+   * suo foreground si ribalta sullo scuro, altrimenti il bottone "Carica la
+   * mappa" di ConsentGatedMap (hover `bg-primary` + `text-primary-foreground`)
+   * finirebbe chiaro su chiaro.
+   */
+  --color-primary: var(--color-secondary);
+  --color-primary-foreground: var(--color-secondary-foreground);
 }
 
 /*

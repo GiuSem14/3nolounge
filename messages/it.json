@@ -28,7 +28,7 @@
     "venue": "Il locale",
     "reviews": "Recensioni",
     "contact": "Contatti",
-    "sala": "La sala",
+    "sala": "La terrazza",
     "cocktail": "Cocktail"
   },
   "Cta": {
@@ -119,10 +119,10 @@
   },
   "Sala": {
     "eyebrow": "Gli spazi",
-    "title": "La sala",
+    "title": "La terrazza",
     "intro": "Sul lungomare di Donnalucata: la stessa terrazza cambia due volte al giorno, con la luce del pomeriggio e con quella delle lampade.",
-    "dayGroup": "La sala di giorno",
-    "eveningGroup": "La sala di sera",
+    "dayGroup": "La terrazza di giorno",
+    "eveningGroup": "La terrazza di sera",
     "gallery": {
       "esterno-vista-mare": {
         "alt": "Tavolo apparecchiato sulla terrazza, con il mare alle spalle"

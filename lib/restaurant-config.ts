@@ -69,8 +69,14 @@ export const restaurantConfig: RestaurantConfig = {
      * ORDINE DELLA HOME, ed è questo l'elenco che lo decide: HomeContent rende
      * le sezioni in quest'ordine e la nav le elenca uguale.
      *
-     * Chi siamo → Lo chef → Le nostre creazioni → Menù → La sala → Cocktail →
-     * Recensioni → Contatti.
+     * Chi siamo → Le nostre creazioni → Lo chef → Menù → La terrazza →
+     * Cocktail → Recensioni → Contatti.
+     *
+     * NB: l'ordine di questo array NON cambia con lo spostamento delle
+     * creazioni prima dello chef. "Le nostre creazioni" non è una voce di
+     * nav: è una vetrina ancorata a '#creazioni' che HomeContent rende da
+     * sé. Qui vivono solo le sezioni NAVIGABILI, e fra quelle l'ordine
+     * relativo (chef → menu → sala → cocktail → …) è invariato.
      *
      * "Chi siamo" e "Le nostre creazioni" NON compaiono qui: la prima è una
      * fascia narrativa senza voce di nav, la seconda è la vetrina fotografica
@@ -360,10 +366,10 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'esterno-divani', image: '/images/sala/3no-sala-esterno-divani.webp', moment: 'day'},
       {id: 'esterno', image: '/images/sala/3no-sala-esterno.webp', moment: 'day'},
       // SERA — dai tavoli illuminati alla facciata.
-      {id: 'sera-tavoli-turchese', image: '/images/sala/3no-sala-sera-tavoli-turchese.webp', moment: 'evening'},
+      {id: 'esterno-notte-ingresso', image: '/images/sala/3no-sala-esterno-notte-ingresso.webp', moment: 'evening'},
       {id: 'interno-menu', image: '/images/sala/3no-sala-interno-menu.webp', moment: 'evening'},
       {id: 'esterno-notte-1', image: '/images/sala/3no-sala-esterno-notte-1.webp', moment: 'evening'},
-      {id: 'esterno-notte-ingresso', image: '/images/sala/3no-sala-esterno-notte-ingresso.webp', moment: 'evening'},
+      {id: 'sera-tavoli-turchese', image: '/images/sala/3no-sala-sera-tavoli-turchese.webp', moment: 'evening'},
       {id: 'esterno-notte', image: '/images/sala/3no-sala-esterno-notte.webp', moment: 'evening'}
     ]
   },

@@ -28,7 +28,7 @@
     "venue": "The place",
     "reviews": "Reviews",
     "contact": "Contacts",
-    "sala": "The room",
+    "sala": "The terrace",
     "cocktail": "Cocktails"
   },
   "Cta": {
@@ -119,10 +119,10 @@
   },
   "Sala": {
     "eyebrow": "The spaces",
-    "title": "The room",
+    "title": "The terrace",
     "intro": "On the seafront at Donnalucata: the same terrace changes twice a day, in the afternoon light and under the lamps.",
-    "dayGroup": "The room by day",
-    "eveningGroup": "The room in the evening",
+    "dayGroup": "The terrace by day",
+    "eveningGroup": "The terrace in the evening",
     "gallery": {
       "esterno-vista-mare": {
         "alt": "A laid table on the terrace, the sea behind it"

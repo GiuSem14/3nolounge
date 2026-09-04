@@ -29,10 +29,10 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * false); in sviluppo è visibile su /[locale]/anteprima senza toccare il flag.
  *
  * STRUTTURA:
- *   Hero(+onda) → Chi siamo (bassa) → Lo chef (teal-mare) → Le nostre creazioni
- *   → Menù (dietro pulsante) → La sala (mosaico giorno/sera) → Cocktail
- *   (ritratti + drink) → Recensioni (reali, da Google) → Contatti →
- *   [onda] Footer
+ *   Hero(+onda) → Chi siamo (bassa) → Le nostre creazioni → Lo chef
+ *   (teal-mare) → Menù (dietro pulsante) → La terrazza (mosaico giorno/sera)
+ *   → Cocktail (ritratti + drink) → Recensioni (reali, da Google) →
+ *   Contatti → [onda] Footer
  *
  * Pattern invariato: il config porta struttura e ancore (anchorOf/domIdOf),
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
@@ -242,23 +242,6 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         cta={{href: anchorOf('reserve'), label: tAbout('cta')}}
       />
 
-      {/* Lo chef: Niccolò Treno, sul teal-mare (`bg-sea`) con testo chiaro
-          (tone="dark"). L'affondo scuro al centro della pagina. */}
-      <div className="bg-sea">
-        <SplitSection
-          id={domIdOf('chef')}
-          eyebrow={tChef('eyebrow')}
-          title={tChef('title')}
-          paragraphs={tChef.raw('body') as string[]}
-          images={chefImages}
-          carousel={ImageCarousel}
-          carouselLabels={carouselLabels}
-          imageSide="start"
-          tone="dark"
-          reveal={AnimateOnScroll}
-        />
-      </div>
-
       {/* Le nostre creazioni: galleria dei piatti su fondo chiaro. In anteprima
           la griglia arriva animata (CreationsFxGrid iniettato); nel sito pubblico
           resta statica. */}
@@ -276,6 +259,23 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
            branch è voluto. */
         fxGrid={<CreationsSpiral photos={creationPhotos} label={tCreations('spiralLabel')} />}
       />
+
+      {/* Lo chef: Niccolò Treno, sul teal-mare (`bg-sea`) con testo chiaro
+          (tone="dark"). L'affondo scuro al centro della pagina. */}
+      <div className="bg-sea">
+        <SplitSection
+          id={domIdOf('chef')}
+          eyebrow={tChef('eyebrow')}
+          title={tChef('title')}
+          paragraphs={tChef.raw('body') as string[]}
+          images={chefImages}
+          carousel={ImageCarousel}
+          carouselLabels={carouselLabels}
+          imageSide="start"
+          tone="dark"
+          reveal={AnimateOnScroll}
+        />
+      </div>
 
       {/* Menù dietro pulsante: fascia con titolo + "Vedi il menu"; al click la
           carta segnaposto si espande nella stessa pagina. */}
