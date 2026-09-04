@@ -12,15 +12,34 @@ export interface AboutSectionProps {
   title: ReactNode;
   /** Paragrafi introduttivi, in ordine di lettura. */
   paragraphs: readonly ReactNode[];
-  /** CTA di prenotazione: destinazione (ancora) + etichetta localizzata. */
-  cta: {href: string; label: ReactNode};
+  /**
+   * Pulsante "Vedi il menù" + carta che si apre sotto, iniettati come slot.
+   *
+   * È l'UNICO invito all'azione della sezione, ed è voluto: "Prenota" sta già
+   * nell'header e nell'hero, e un terzo pulsante qui competerebbe con loro
+   * invece di aiutare. Da qui la sparizione della vecchia prop `cta`, che
+   * puntava a '#prenota'.
+   *
+   * Slot e non import: il pannello ha uno stato (aperto/chiuso) e quindi è un
+   * componente CLIENT, mentre questa sezione resta SERVER — stesso patto di
+   * `SalaSection.carousel` e `CocktailSection.grid`.
+   */
+  disclosure: ReactNode;
 }
 
 /*
- * "Chi siamo": presentazione centrata subito sotto l'hero, su fondo chiaro
- * (il `background` del body — stesso colore dell'onda che chiude l'hero, così la
- * transizione è continua). Marchio piccolo, occhiello e titolo azzurri (primary,
- * ottimo contrasto sul bianco), poche righe e un CTA.
+ * SEZIONE DI PRESENTAZIONE + MENÙ, in una sola fascia.
+ *
+ * Erano due sezioni separate: "Chi siamo" (marchio, occhiello, titolo, due
+ * paragrafi) e "La carta", che veniva molto più in basso. Dopo le foto delle
+ * creazioni la domanda successiva è sempre la stessa — cosa si mangia — e
+ * costringere a scorrere oltre altre tre sezioni per arrivarci era attrito
+ * gratuito. Ora la presentazione finisce dove comincia il menù.
+ *
+ * Il menù non porta altrove: il pulsante lo apre QUI (vedi MenuReveal), quindi
+ * l'unione non aggiunge un salto, lo toglie.
+ *
+ * Marchio piccolo, occhiello e titolo `primary`, poche righe e un pulsante solo.
  *
  * Componente app-local (3No-specifico) e presentazionale: testi e logo arrivano
  * come props, il join config+i18n resta in HomeContent.
@@ -30,7 +49,14 @@ export interface AboutSectionProps {
  * serif. Se si vuole un vero serif editoriale qui, va introdotto un font
  * dedicato via next/font e applicato coerentemente alle altre sezioni.
  */
-export function AboutSection({id, logo, eyebrow, title, paragraphs, cta}: AboutSectionProps) {
+export function AboutSection({
+  id,
+  logo,
+  eyebrow,
+  title,
+  paragraphs,
+  disclosure
+}: AboutSectionProps) {
   const headingId = `${id}-title`;
 
   return (
@@ -77,12 +103,9 @@ export function AboutSection({id, logo, eyebrow, title, paragraphs, cta}: AboutS
           ))}
         </div>
 
-        <a
-          href={cta.href}
-          className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-primary focus-visible:ring-offset-background mt-10 inline-flex min-h-[52px] items-center justify-center rounded-full px-8 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-        >
-          {cta.label}
-        </a>
+        {/* `w-full`: il contenitore è `items-center`, e senza questo il pannello
+            del menù si stringerebbe sul contenuto invece di prendere la colonna. */}
+        <div className="mt-10 w-full">{disclosure}</div>
       </Container>
     </Section>
   );

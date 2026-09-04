@@ -53,9 +53,10 @@ export const restaurantConfig: RestaurantConfig = {
    * calendario eventi da mostrare — si rimette quando ci sarà davvero).
    *
    * `reserve` è fuori dalla nav: ha la sua CTA dedicata nell'header.
-   * `venue` e `reviews` sono dichiarate qui pur essendo ancora vuote — l'ancora
-   * ha così una fonte unica come tutte le altre. Finché non hanno contenuti né
-   * la sezione né la voce di nav vengono rese: il filtro sta in lib/sections.ts.
+   * `reviews` è dichiarata qui pur essendo partita vuota — l'ancora ha così una
+   * fonte unica come tutte le altre. Finché una sezione non ha contenuti né la
+   * sezione né la voce di nav vengono rese: il filtro sta in lib/sections.ts.
+   * (Il commento nominava anche `venue`: non è mai stata in questo elenco.)
    *
    * ANCORE IN ITALIANO, come in Al Fogher: sono lo slug che finisce negli URL
    * condivisi, e un sito italiano con '#story' accanto a '#contatti' si legge
@@ -69,25 +70,30 @@ export const restaurantConfig: RestaurantConfig = {
      * ORDINE DELLA HOME, ed è questo l'elenco che lo decide: HomeContent rende
      * le sezioni in quest'ordine e la nav le elenca uguale.
      *
-     * Le nostre creazioni → Chi siamo → La terrazza → Lo chef → La carta →
+     * Le nostre creazioni → Presentazione + menù → La terrazza → Lo chef →
      * Cocktail → Recensioni → Contatti.
      *
-     * "Chi siamo" e "Le nostre creazioni" NON compaiono qui, ed è il motivo per
-     * cui questo elenco parte dalla terrazza: la prima è una fascia narrativa
-     * senza voce di nav, la seconda è una vetrina ancorata a '#creazioni' che
-     * HomeContent rende da sé. Qui vivono solo le sezioni NAVIGABILI, nello
-     * stesso ordine in cui compaiono in pagina — l'ordine di rendering completo
-     * (fasce chiare e scure incluse) sta nel commento in cima a HomeContent.
+     * "Le nostre creazioni" NON compare qui: è una vetrina ancorata a
+     * '#creazioni' che HomeContent rende da sé, senza voce di nav. Qui vivono
+     * solo le sezioni NAVIGABILI, nello stesso ordine in cui compaiono in
+     * pagina — l'ordine di rendering completo (fasce chiare e scure incluse)
+     * sta nel commento in cima a HomeContent.
+     *
+     * ⚠️ 'menu' È IN TESTA, e non è un refuso. La presentazione ("Il mare, in
+     * tavola") e la carta erano due sezioni distinte e lontane; ora sono una
+     * sola fascia, ancorata a '#menu' perché è lei a contenere il menù. La
+     * vecchia ancora '#chisiamo' non era puntata da nessuno ed è sparita con
+     * la separazione. Nessuna voce è stata rimossa da questo elenco: "Chi
+     * siamo" non ne ha mai avuta una.
      *
      * Rimosse dalla home nella ristrutturazione: 'story' (mosaico "La cucina") e
      * 'venue' ("Il locale") — i loro dati/foto restano più sotto per riuso, e
      * 'sala' oggi racconta gli spazi meglio di 'venue'.
      */
-    // L'ordine segue quello della home: terrazza, chef, carta, cocktail.
+    {id: 'menu', href: '#menu'},
     {id: 'sala', href: '#sala'},
     // 'chef' è identico nelle due lingue: nessuna traduzione da fare.
     {id: 'chef', href: '#chef'},
-    {id: 'menu', href: '#menu'},
     {id: 'cocktail', href: '#cocktail'},
     {id: 'reviews', href: '#recensioni'},
     {id: 'contact', href: '#contatti'},

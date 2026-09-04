@@ -24,12 +24,30 @@ import {Container, Heading, Section} from '@repo/ui';
  * l'offset non è un trucco visivo appiccicato sopra.
  *
  * RESPONSIVE
- * - sotto sm: una colonna sola. L'ordine del DOM è colonna 1 → 4, cioè
- *   giorno, giorno, sera, sera: **l'ordine giorno→sera è preservato** senza
- *   nessun `order-*`, e chi legge con uno screen reader trova la stessa
- *   sequenza di chi guarda.
+ * - sotto sm: NON il mosaico ma un CAROSELLO (slot `carousel`). Dieci foto in
+ *   colonna singola volevano dire circa cinque schermate di scorrimento per
+ *   attraversare una sola sezione, e chi legge da telefono se ne andava prima
+ *   di arrivare allo chef. Il carosello le mette tutte in un riquadro solo.
  * - a sm: due colonne (giorno sopra, sera sotto), offset disattivato.
  * - da lg: le quattro colonne affiancate e la cerniera attiva.
+ *
+ * ⚠️ IL CAROSELLO NON È UN COMPONENTE NUOVO: arriva iniettato come slot e in
+ * pagina è `ImageCarousel` di @repo/ui, lo stesso dello chef e dei cocktail.
+ * Porta con sé la FINESTRA DI MONTAGGIO (corrente + due adiacenti), che è la
+ * ragione per cui non ripete il guasto per cui era nata: le slide impilate
+ * nella stessa posizione entrano tutte insieme nella soglia di lazy-loading, e
+ * un carosello ingenuo scaricherebbe dieci foto per mostrarne una.
+ *
+ * I DUE LAYOUT CONVIVONO NEL DOM e si alternano con `sm:hidden` / `hidden
+ * sm:grid`. Quello nascosto sta in un contenitore `display: none`: le sue
+ * immagini sono `loading="lazy"` e non intersecano mai il viewport, quindi non
+ * vengono richieste. Verificato misurando i byte, non leggendo l'attributo.
+ *
+ * NEL CAROSELLO IL RAGGRUPPAMENTO SPARISCE: giorno e sera non sono più due
+ * colonne affiancate ma una sequenza. L'ordine resta giorno → sera, così il
+ * passaggio di luce si legge ancora, ma scorrendo nel tempo invece che nello
+ * spazio. È il prezzo del formato, non una svista: i due `role="group"` con le
+ * loro etichette restano solo nel mosaico, dove i gruppi esistono davvero.
  */
 
 /** Una foto della sala, già risolta (src + alt) e assegnata al suo gruppo. */
@@ -50,6 +68,15 @@ export interface SalaSectionProps {
   /** Etichette dei due gruppi: solo per screen reader, non appaiono a schermo. */
   dayLabel: string;
   eveningLabel: string;
+  /**
+   * Carosello mostrato AL POSTO del mosaico sotto `sm`. Iniettato come slot:
+   * è un componente client (`ImageCarousel`) e questa sezione resta server,
+   * stesso patto di `CocktailSection.carousel` e di `CreationsSection` prima.
+   *
+   * Assente ⇒ sotto `sm` non si vede nulla, quindi il mosaico torna visibile
+   * a ogni larghezza: senza slot la sezione non resta muta.
+   */
+  carousel?: ReactNode;
 }
 
 /**
@@ -98,7 +125,8 @@ export function SalaSection({
   day,
   evening,
   dayLabel,
-  eveningLabel
+  eveningLabel,
+  carousel
 }: SalaSectionProps) {
   const headingId = `${id}-title`;
   const dayCols = splitColumns(day);
@@ -124,6 +152,19 @@ export function SalaSection({
         </div>
 
         {/*
+          CAROSELLO, solo sotto sm. Il riquadro è `relative` con lo stesso
+          rapporto e la stessa cornice delle celle del mosaico (CELL_CLASS):
+          ImageCarousel impila le slide in `absolute inset-0` e ha bisogno di un
+          genitore posizionato che gli dia l'altezza.
+          `carousel == null` ⇒ niente riquadro vuoto.
+        */}
+        {carousel != null ? (
+          <div className={`mt-12 sm:hidden ${CELL_CLASS}`}>{carousel}</div>
+        ) : null}
+
+        {/* MOSAICO. `hidden sm:grid` solo se c'è un carosello a sostituirlo
+            sotto sm; senza slot resta visibile ovunque (vedi la prop). */}
+        {/*
           DUE GRIGLIE ANNIDATE, non una da quattro colonne.
           Ogni gruppo è un <div role="group"> reale con la sua etichetta per
           screen reader — chi non vede la differenza di luce sa comunque dove
@@ -134,7 +175,11 @@ export function SalaSection({
           arriverebbe a nessuno. Due griglie annidate con lo STESSO `gap` danno
           quattro colonne visivamente identiche e un gruppo che esiste davvero.
         */}
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:gap-5 lg:grid-cols-2">
+        <div
+          className={`mt-12 grid-cols-1 gap-4 sm:mt-16 sm:gap-5 lg:grid-cols-2 ${
+            carousel != null ? 'hidden sm:grid' : 'grid'
+          }`}
+        >
           <div
             role="group"
             aria-label={dayLabel}

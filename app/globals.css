@@ -73,27 +73,30 @@ body {
 /*
  * ─── LUCE DELLE FASCE — trattamento "onda" ──────────────────────────────────
  *
- * I fondali scendono dal chiaro al caldo lungo la pagina, con UN affondo scuro
- * al centro (lo chef sul teal-mare). Ordine dopo la ristrutturazione della home:
- *   hero (scuro) → Chi siamo (bianco) → Lo chef (teal-mare, `bg-sea`)
- *   → Menù (bianco) → Recensioni (sabbia tenue, 03) → Contatti (sabbia calda)
- *   → onda → footer (scuro).
- * La pagina apre e chiude scura, con l'affondo marino a spezzare il bianco.
+ * La home ALTERNA chiaro e scuro, e apre e chiude scura. Ordine attuale:
+ *   hero (SCURO) → creazioni (chiaro) → presentazione+menù (SCURO)
+ *   → terrazza (chiaro) → chef (SCURO, `bg-sea`) → cocktail (chiaro)
+ *   → recensioni (chiaro) → contatti (SCURO) → onda → footer (scuro).
+ *
+ * Le tre fasce scure usano tutte lo STESSO teal-mare: non c'è più la
+ * progressione dal chiaro al caldo con le sabbie: quel disegno è caduto quando
+ * le fasce sono diventate un'alternanza. Le sabbie restano nei token, ma
+ * nessuna fascia le usa più come fondale.
  *
  * Non tocca i token del brand: i colori restano quelli sopra, cambia solo QUALE
- * token riceve ciascuna fascia. Chi siamo e Menù stanno sul `background` del
- * body (nessuna regola serve); lo chef usa l'utility `bg-sea` direttamente in
- * HomeContent (fondale speciale, non una fascia della progressione); Recensioni
- * e Contatti restano sulle due sabbie qui sotto (`data-band` sui wrapper).
+ * token riceve ciascuna fascia. Le sezioni chiare stanno sul `background` del
+ * body e non hanno bisogno di nessuna regola; lo chef usa l'utility `bg-sea`
+ * direttamente in HomeContent perché `SplitSection` ha una prop `tone` vera.
  *
  * Le fasce si agganciano a `data-band` sui wrapper di HomeContent, non agli id
  * delle sezioni: gli id sono ancore di navigazione e possono cambiare, la
  * posizione nella progressione no. Le regole 01/02/04 sono cadute con le sezioni
- * che le usavano (vetrina foto, storia, locale).
+ * che le usavano (vetrina foto, storia, locale); `cocktail` è caduta quando
+ * presentazione e menù si sono uniti e l'alternanza si è spostata di un posto.
  *
- * Oggi l'unica fascia VIVA è `contatti`, e non è più una sabbia: chiude la
- * pagina sul teal dello chef. La 03 resta come riferimento ma non dipinge
- * più nulla — nessun elemento la porta.
+ * Le fasce VIVE sono DUE: `presentazione` e `contatti`. La 03 resta come
+ * riferimento della sabbia tenue ma non dipinge nulla — nessun elemento la
+ * porta (verificato).
  */
 /* ⚠️ MORTA: nessun elemento porta più `data-band="03"` (verificato). Resta
    come riferimento della sabbia tenue, ma non dipinge nulla. */
@@ -101,16 +104,23 @@ body {
   /* sabbia tenue: primo accenno di calore */
   background-color: color-mix(in srgb, var(--color-secondary) 28%, var(--color-background));
 }
-[data-band='chisiamo'],
-[data-band='cocktail'],
+[data-band='presentazione'],
 [data-band='contatti'] {
   /*
-   * TRE FASCE SCURE sullo stesso fondale della sezione "Lo chef" (`bg-sea`).
+   * DUE FASCE SCURE sullo stesso fondale della sezione "Lo chef" (`bg-sea`).
    * Insieme a lei danno l'alternanza chiaro/scuro della home:
-   *   creazioni (chiara) → CHI SIAMO → terrazza (chiara) → chef →
-   *   carta (chiara) → COCKTAIL → recensioni (chiara) → CONTATTI
+   *   creazioni (chiara) → PRESENTAZIONE+MENÙ → terrazza (chiara) → chef →
+   *   cocktail (chiara) → recensioni (chiara) → CONTATTI
    * Lo chef non è in questo selettore perché passa da `tone="dark"` di
    * SplitSection: è l'unico componente che quella prop ce l'ha davvero.
+   *
+   * Erano TRE: c'era anche `cocktail`. È caduta quando presentazione e menù
+   * sono diventati una fascia sola — una in meno ha spostato l'alternanza di
+   * un posto e i cocktail sono tornati chiari.
+   *
+   * `chisiamo` si chiamava così finché la fascia era la sola presentazione.
+   * Ora contiene anche la carta ed è ancorata a '#menu': il vecchio nome
+   * avrebbe descritto metà del suo contenuto.
    *
    * QUI STA IL TRUCCO, ed è il motivo per cui non serve toccare @repo/ui:
    * le utility di Tailwind v4 compilano a `var(--color-*)` — verificato nel CSS
@@ -150,26 +160,30 @@ body {
 }
 
 /*
- * ⚠️ `--color-background` SOLO QUI, e COCKTAIL NE È ESCLUSA DI PROPOSITO.
- * NON riunificare questa regola con quella sopra: le frecce del carosello
- * spariscono.
+ * ⚠️ `--color-background` SOLO QUI, in una regola SEPARATA da quella sopra.
+ * Oggi le due elencano le stesse bande e sembrano unificabili. NON LO SONO:
+ * la separazione è la regola da rispettare quando si aggiunge una banda.
+ *
+ * LA REGOLA: una banda scura può stare qui sotto solo se NON contiene un
+ * carosello.
  *
  * Perché. Ridefinire `--color-background` serve a far cadere sulla banda
  * l'offset dei focus ring (`ring-offset-background`). Ma `ImageCarousel`
  * (@repo/ui) colora l'ICONA delle sue frecce con `text-background`, dando per
  * scontato che sia chiaro: dentro la banda diventerebbe teal su una pastiglia
- * teal-navy. Misurato quando lo era: 1,39:1, contro i 3:1 che WCAG 1.4.11
+ * teal-navy. MISURATO quando lo era: 1,39:1, contro i 3:1 che WCAG 1.4.11
  * chiede ai controlli. Praticamente invisibili.
  *
- * Chi siamo e Contatti non hanno caroselli, quindi lì il guadagno resta e il
- * costo non c'è. In Cocktail il baratto si inverte, e il prezzo di lasciarlo
- * fuori è minimo: gli offset dei focus ring restano chiari invece che color
- * banda — cioè un alone chiaro sul teal, che è PIÙ visibile, non meno.
- *
- * Se un domani si aggiunge un carosello a Chi siamo o a Contatti, quella banda
- * va spostata qui sotto insieme a Cocktail.
+ * Il caso che ha prodotto questa regola era Cocktail, che aveva un carosello
+ * di ritratti e per questo restava fuori da qui. Quella banda non esiste più
+ * (la sezione è tornata chiara), ma il vincolo resta vero per chiunque venga
+ * dopo: se un domani si aggiunge un carosello a Presentazione o a Contatti, o
+ * si crea una nuova banda scura che ne contiene uno, quella banda va lasciata
+ * FUORI da questa regola. Il prezzo è minimo: i suoi focus ring avranno
+ * l'offset chiaro invece che color banda — un alone chiaro sul teal, che è
+ * PIÙ visibile, non meno.
  */
-[data-band='chisiamo'],
+[data-band='presentazione'],
 [data-band='contatti'] {
   --color-background: var(--color-sea);
 }

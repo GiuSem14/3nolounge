@@ -62,8 +62,7 @@
     "body": [
       "Seafood cooking a few steps from the beach: a small fixed menu — raw dishes, first and main courses — and the catch of the day, every day.",
       "It's chosen in the morning, by what the boats bring in. Short cooking times, measured seasoning, the ingredient at the centre."
-    ],
-    "cta": "Book a table"
+    ]
   },
   "Menu": {
     "eyebrow": "In the kitchen",
@@ -120,6 +119,7 @@
     "eyebrow": "The spaces",
     "title": "The terrace",
     "intro": "On the seafront at Donnalucata: the same terrace changes twice a day, in the afternoon light and under the lamps.",
+    "carouselRegion": "Photos of the terrace",
     "dayGroup": "The terrace by day",
     "eveningGroup": "The terrace in the evening",
     "gallery": {
@@ -212,8 +212,6 @@
   },
   "MenuFood": {
     "eyebrow": "The menu",
-    "title": "From the sea, every day",
-    "note": "The menu changes every day with the catch.",
     "provisional": "Provisional draft, to be confirmed — the final menu will arrive with the opening.",
     "openLabel": "See the menu",
     "closeLabel": "Hide the menu",
@@ -319,6 +317,7 @@
     "eyebrow": "What people say",
     "title": "In our guests' words",
     "cta": "Read them all on Google",
+    "writeCta": "Been to see us? Tell us on Google",
     "cardRatingLabel": "Rated {rating} out of 5",
     "items": {
       "robert-appleton-sas": {

@@ -27,16 +27,31 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * false); in sviluppo è visibile su /[locale]/anteprima senza toccare il flag.
  *
  * STRUTTURA:
- *   Hero (azzurra) → Le nostre creazioni (bianca) → Chi siamo (SCURA) →
- *   La terrazza (bianca) → Lo chef (scura) → La carta (bianca) →
- *   Cocktail (SCURA) → Recensioni (bianca) → Contatti (scura) →
- *   [onda] Footer
+ *   Hero (scura) → Le nostre creazioni (chiara) → PRESENTAZIONE + MENÙ (SCURA)
+ *   → La terrazza (chiara) → Lo chef (SCURA) → Cocktail (chiara) →
+ *   Recensioni (chiara) → Contatti (SCURA) → [onda] Footer
  *
- * Le fasce scure si alternano a quelle chiare: sono QUATTRO e usano tutte lo
- * stesso fondale `--color-sea`. Lo chef passa da `tone="dark"` di
- * SplitSection; le altre tre da `data-band` + token ridefiniti in
- * globals.css, perché i loro componenti un `tone` non ce l'hanno e
- * aggiungerglielo avrebbe toccato @repo/ui, quindi Al Fogher.
+ * Le fasce scure sono TRE e usano tutte lo stesso fondale `--color-sea`. Lo
+ * chef passa da `tone="dark"` di SplitSection; le altre due da `data-band` +
+ * token ridefiniti in globals.css, perché i loro componenti un `tone` non ce
+ * l'hanno e aggiungerglielo avrebbe toccato @repo/ui, quindi Al Fogher.
+ *
+ * ── PERCHÉ DUE CHIARE DI FILA, E PERCHÉ STANNO LÌ ────────────────────────
+ *
+ * Cocktail e Recensioni sono entrambe chiare. Non è una svista: con sette
+ * sezioni l'alternanza perfetta è IMPOSSIBILE, perché due posizioni sono
+ * inchiodate. La prima deve essere chiara — l'onda che chiude l'hero è
+ * dipinta in `text-background`, e sopra una fascia scura si staccherebbe. Le
+ * recensioni devono essere chiare perché `ReviewsSection` si dipinge da sé il
+ * fondo (`bg-background`) e cambiarlo vorrebbe dire toccare @repo/ui.
+ * Chiara in 1 e chiara in 6, su sette: un'adiacenza è aritmetica.
+ *
+ * È stata messa fra due CHIARE di proposito. Due fasce chiare accostate non si
+ * fondono — il chiaro è il fondo di default della pagina, e le due sezioni
+ * sono visivamente lontanissime (foto e carosello contro card di testo). Due
+ * fasce SCURE accostate invece diventano un unico blocco di teal alto due
+ * sezioni: è lo stesso motivo per cui la fascia recensioni di Al Fogher è
+ * chiara (vedi il commento in ReviewsSection).
  *
  * Pattern invariato: il config porta struttura e ancore (anchorOf/domIdOf),
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
@@ -224,8 +239,6 @@ export function HomeContent() {
         wave={{colorClassName: 'text-background'}}
       />
 
-
-
       {/* Le nostre creazioni: galleria dei piatti su fondo chiaro. */}
       <CreationsSection
         id="creazioni"
@@ -235,16 +248,22 @@ export function HomeContent() {
         photos={creationPhotos}
       />
 
-      {/* Chi siamo: fascia SCURA sul teal-mare. Il fondale e l'inversione dei
-          testi arrivano da `[data-band='chisiamo']` in globals.css, non da una
-          prop: `AboutSection` non ha un `tone`, e dargliene uno avrebbe voluto
-          dire toccare un componente condiviso. Vedi il commento sulla banda. */}
-      <div data-band="chisiamo">
+      {/* PRESENTAZIONE + MENÙ, una fascia sola. Fascia SCURA sul teal-mare: il
+          fondale e l'inversione dei testi arrivano da `[data-band]` in
+          globals.css, non da una prop — `AboutSection` non ha un `tone`, e
+          dargliene uno avrebbe voluto dire toccare un componente condiviso.
+
+          ⚠️ L'ANCORA È '#menu', non più '#chisiamo'. È questa sezione a
+          contenere la carta, quindi è lei il bersaglio della voce di nav
+          "Menù", del link nel footer e del CTA secondario dell'hero. Il vecchio
+          '#chisiamo' non era puntato da nessuno (verificato) ed è sparito con
+          la sezione separata. */}
+      <div data-band="presentazione">
         <AboutSection
-          id="chisiamo"
+          id={domIdOf('menu')}
           logo={
             <Image
-              /* Logo CHIARO: "Chi siamo" è ora sulla banda scura. Lo scuro ha
+              /* Logo CHIARO: questa fascia è scura. Lo scuro ha
                  fill="#16282f" — lo stesso valore di --color-foreground — e sul
                  teal faceva 2,00:1, cioè spariva. È un ASSET, non un token: la
                  mappatura di [data-band] non poteva raggiungerlo.
@@ -262,7 +281,18 @@ export function HomeContent() {
           eyebrow={tAbout('eyebrow')}
           title={tAbout('title')}
           paragraphs={tAbout.raw('body') as string[]}
-          cta={{href: anchorOf('reserve'), label: tAbout('cta')}}
+          /* Il menù è l'unico invito all'azione della fascia. Prima qui c'era
+             un CTA "Prenota un tavolo" verso '#prenota': tolto, perché
+             "Prenota" sta già nell'header e nell'hero. */
+          disclosure={
+            <MenuReveal
+              panelLabel={tMenuFood('eyebrow')}
+              provisional={tMenuFood('provisional')}
+              courses={foodCourses}
+              openLabel={tMenuFood('openLabel')}
+              closeLabel={tMenuFood('closeLabel')}
+            />
+          }
         />
       </div>
 
@@ -278,6 +308,20 @@ export function HomeContent() {
           evening={salaEvening}
           dayLabel={tSala('dayGroup')}
           eveningLabel={tSala('eveningGroup')}
+          /* Sotto sm il mosaico lascia il posto a questo carosello: dieci foto
+             in colonna singola erano cinque schermate di scorrimento.
+             `sizes="92vw"` perché sotto sm il riquadro è largo quanto la gabbia
+             (viewport meno i px-4), non una frazione di griglia — lo stesso
+             valore che le celle del mosaico già usano a quella larghezza.
+             L'ordine è giorno POI sera: il passaggio di luce resta leggibile. */
+          carousel={
+            <ImageCarousel
+              images={[...salaDay, ...salaEvening]}
+              sizes="92vw"
+              labels={{...carouselLabels, region: tSala('carouselRegion')}}
+              className="absolute inset-0"
+            />
+          }
         />
       ) : null}
 
@@ -298,48 +342,29 @@ export function HomeContent() {
         />
       </div>
 
-      {/* Menù dietro pulsante: fascia con titolo + "Vedi il menu"; al click la
-          carta segnaposto si espande nella stessa pagina. */}
-      <MenuReveal
-        id={domIdOf('menu')}
-        eyebrow={tMenuFood('eyebrow')}
-        title={tMenuFood('title')}
-        note={tMenuFood('note')}
-        provisional={tMenuFood('provisional')}
-        courses={foodCourses}
-        openLabel={tMenuFood('openLabel')}
-        closeLabel={tMenuFood('closeLabel')}
-      />
-
-      {/* Cocktail: fascia SCURA sul teal-mare, come Chi siamo e Contatti.
+      {/* Cocktail: fascia CHIARA. Era scura, ed è tornata chiara con l'unione di
+          presentazione e menù: una fascia in meno ha spostato tutta l'alternanza
+          di un posto (vedi lo schema in cima a questo file).
           ⚠️ La GRIGLIA è passata come slot, non importata dalla sezione: è il
           punto d'innesto previsto per sostituirla (vedi CocktailGrid.tsx). Per
           cambiarla si tocca solo la riga `grid={...}` qui sotto. */}
-      <div data-band="cocktail">
-        {cocktailPortraits.length > 0 && cocktailDrinks.length > 0 ? (
-          <CocktailSection
-            id={domIdOf('cocktail')}
-            eyebrow={tCocktail('eyebrow')}
-            title={tCocktail('title')}
-            intro={tCocktail('intro')}
-            carousel={
-              <ImageCarousel
-                images={cocktailPortraits}
-                sizes="(min-width: 1024px) 35vw, 92vw"
-                labels={{...carouselLabels, region: tCocktail('carouselRegion')}}
-                className="absolute inset-0"
-              />
-            }
-            grid={<CocktailGrid photos={cocktailDrinks} />}
-          />
-        ) : null}
-      </div>
-
-
-
-
-
-
+      {cocktailPortraits.length > 0 && cocktailDrinks.length > 0 ? (
+        <CocktailSection
+          id={domIdOf('cocktail')}
+          eyebrow={tCocktail('eyebrow')}
+          title={tCocktail('title')}
+          intro={tCocktail('intro')}
+          carousel={
+            <ImageCarousel
+              images={cocktailPortraits}
+              sizes="(min-width: 1024px) 35vw, 92vw"
+              labels={{...carouselLabels, region: tCocktail('carouselRegion')}}
+              className="absolute inset-0"
+            />
+          }
+          grid={<CocktailGrid photos={cocktailDrinks} />}
+        />
+      ) : null}
 
       {/* Recensioni REALI dalla scheda Google (join config + i18n in
           ReviewsBlock, come Al Fogher). Sostituiscono le tre segnaposto

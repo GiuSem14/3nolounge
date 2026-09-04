@@ -27,6 +27,7 @@
  * a sua volta una fonte sola (`geo` + `map.placeId` → `buildDirectionsUrl`).
  */
 import {buildDirectionsUrl} from '@repo/ui';
+import {GOOGLE_REVIEW_WRITE_URL} from '@/lib/google-review-url';
 import {restaurantConfig} from '@/lib/restaurant-config';
 
 /*
@@ -78,18 +79,17 @@ export const qrLinks: readonly QrLink[] = [
    * 3No. È una risorsa DIVERSA da `reviews.googleUrl` nel config, che è l'URL
    * di LETTURA (`search.google.com/local/reviews?placeid=…`, bersaglio della
    * CTA "Leggi tutte su Google" in home). Due link diversi per due azioni
-   * diverse: qui non c'è niente da derivare e niente che possa divergere,
-   * perché questo indirizzo compare una volta sola in tutto il repo.
+   * diverse.
    *
-   * Non è ricavabile dal `placeId`: la forma breve `g.page/r/<id>/review` usa
-   * un'altra codifica della scheda (il CID in base64, `CX_6xwmFkdhmEBM`), non
-   * il Place ID. Valore VERIFICATO il 30/08/2026 insieme al Place ID — se un
-   * giorno la scheda viene ricreata, vanno riverificati entrambi.
+   * NON è più scritto qui: da quando anche la sezione recensioni della home
+   * invita a lasciarne una, questo indirizzo aveva due usi e stava per avere
+   * due copie. Vive in `lib/google-review-url.ts`, che è anche il posto dove
+   * sta scritto perché non è nel config e perché non si ricava dal placeId.
    */
   {
     id: 'review',
     label: 'Lascia una recensione su Google',
-    href: 'https://g.page/r/CX_6xwmFkdhmEBM/review',
+    href: GOOGLE_REVIEW_WRITE_URL,
     external: true
   },
   {id: 'vcard', label: 'Salva contatto', href: '/qr/vcard'},
