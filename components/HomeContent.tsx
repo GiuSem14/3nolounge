@@ -1,4 +1,3 @@
-import type {ComponentType} from 'react';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
 import {
@@ -44,15 +43,11 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
  * INIETTATI come prop così questo resta un componente server.
  *
- * EFFETTI FOTO (prototipo): la griglia animata di "Le nostre creazioni" arriva
- * via `creationsFxGrid` iniettato SOLO dall'anteprima; il sito pubblico monta la
- * griglia statica (nessun GSAP nel bundle pubblico).
+ * La galleria di "Le nostre creazioni" passa dallo slot `fxGrid` di
+ * CreationsSection. Il prototipo GSAP che ci stava prima (reveal/zoom/parallax,
+ * con il suo commutatore in anteprima) è stato rimosso: quello slot ora porta
+ * la spirale.
  */
-
-/** Props della griglia animata iniettata (client, solo anteprima). */
-export interface HomeContentProps {
-  creationsFxGrid?: ComponentType<{photos: readonly CreationPhoto[]}>;
-}
 
 /**
  * Foto del carosello: il config porta gli `src` per id, l'i18n gli alt.
@@ -77,7 +72,7 @@ function isRealDirectionsUrl(url: string | undefined): url is string {
   return url != null && url !== '' && !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
-export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps = {}) {
+export function HomeContent() {
   const locale = useLocale();
   const tHero = useTranslations('Hero');
   const tAbout = useTranslations('About');
@@ -232,9 +227,7 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
 
 
 
-      {/* Le nostre creazioni: galleria dei piatti su fondo chiaro. In anteprima
-          la griglia arriva animata (CreationsFxGrid iniettato); nel sito pubblico
-          resta statica. */}
+      {/* Le nostre creazioni: galleria dei piatti su fondo chiaro. */}
       <CreationsSection
         id="creazioni"
         eyebrow={tCreations('eyebrow')}
@@ -242,11 +235,8 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         intro={tCreations('intro')}
         photos={creationPhotos}
         /* PROVA (branch prova/spirale-creazioni): la spirale prende lo slot
-           `fxGrid`, che era già il punto d'innesto per la griglia animata
-           dell'anteprima. Il mosaico statico e `CreationsFxGrid` restano nel
-           codice, solo scavalcati: per tornare indietro basta rimettere la riga
-           precedente. `CreationsFxGrid` resta importato ma non reso — sul
-           branch è voluto. */
+           `fxGrid`. Il mosaico statico di CreationsSection resta nel codice,
+           solo scavalcato: per tornare indietro basta togliere questa riga. */
         fxGrid={<CreationsSpiral photos={creationPhotos} label={tCreations('spiralLabel')} />}
       />
 

@@ -216,8 +216,7 @@ export const restaurantConfig: RestaurantConfig = {
       {id: 'controluce', src: '/images/chef/3no-chef-controluce.webp'},
       {id: 'niccolo-esterno', src: '/images/chef/3no-chef-niccolo-esterno.webp'},
       {id: 'servizio-sera-tavolo', src: '/images/chef/3no-chef-servizio-sera-tavolo.webp'},
-      {id: 'servizio-sera-finitura', src: '/images/chef/3no-chef-servizio-sera-finitura.webp'},
-      {id: 'fuori-servizio', src: '/images/chef/3no-chef-fuori-servizio.webp'}
+      {id: 'servizio-sera-finitura', src: '/images/chef/3no-chef-servizio-sera-finitura.webp'}
     ]
     /*
      * NIENTE `storyImages`: la sezione "La cucina" è un mosaico, e le sue foto

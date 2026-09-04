@@ -4,7 +4,6 @@ import {notFound} from 'next/navigation';
 import {setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
 import {HomeContent} from '@/components/HomeContent';
-import {CreationsFxGrid} from '@/components/anteprima/CreationsFxGrid';
 
 /*
  * Anteprima della home completa: locale e deploy di PREVIEW, mai in produzione.
@@ -42,5 +41,5 @@ export default function AnteprimaPage({params}: {params: Promise<{locale: string
   // Solo in anteprima: la griglia di "Le nostre creazioni" è montata con gli
   // effetti (GSAP). Nel sito pubblico HomeContent è reso senza questo prop e la
   // griglia resta statica. Lo switcher e il provider stanno nel layout.
-  return <HomeContent creationsFxGrid={CreationsFxGrid} />;
+  return <HomeContent />;
 }

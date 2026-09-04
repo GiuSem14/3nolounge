@@ -1,8 +1,10 @@
 /*
- * Costanti e tipi condivisi tra la griglia STATICA di "Le nostre creazioni"
- * (CreationsSection, server) e quella ANIMATA (CreationsFxGrid, client), così le
- * due hanno lo stesso look. Modulo neutro (nessun componente): può essere
- * importato da entrambi i lati del confine RSC senza problemi.
+ * Costanti e tipi della griglia di "Le nostre creazioni" (CreationsSection,
+ * server). Modulo neutro (nessun componente): può essere importato da entrambi
+ * i lati del confine RSC senza problemi.
+ *
+ * Nacque condiviso con una griglia ANIMATA in GSAP (CreationsFxGrid), rimossa
+ * insieme al suo commutatore di effetti: da qui il taglio generico.
  *
  * LAYOUT: MOSAICO (prova). Masonry a colonne (CSS multi-column): le foto
  * verticali 2:3 vengono ritagliate a rapporti d'aspetto ALTERNATI (aspectFor),

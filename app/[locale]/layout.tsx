@@ -163,14 +163,6 @@ export default async function LocaleLayout({
       data-variant="onda"
       data-logo="lockup"
       data-hero="attuale"
-      /*
-       * L'anteprima scrive `data-fx` su <html> con uno script anti-lampo prima
-       * dell'hydration (switcher effetti "creazioni", solo in anteprima): senza
-       * questo, React segnala un mismatch perché il server non rende quell'attr.
-       * Vale solo per gli attributi di <html> (un livello); il sito pubblico non
-       * ha lo script, quindi lì non cambia nulla.
-       */
-      suppressHydrationWarning
     >
       <body className="bg-background text-foreground font-body antialiased">
         <NextIntlClientProvider>

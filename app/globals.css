@@ -175,6 +175,61 @@ body {
 }
 
 /*
+ * ─── LEGGIBILITÀ DELL'HEADER SOPRA L'HERO ───────────────────────────────────
+ *
+ * L'header è trasparente finché non si scrolla (`data-solid="false"`) e i suoi
+ * testi sono chiari (`text-background`). Sopra la fascia teal si leggono; sopra
+ * il VIDEO no.
+ *
+ * E il video è proprio lì. Misurato a 375px: il contenitore del video occupa
+ * 0–667px, l'header è `fixed` a 0–81px, quindi al primo caricamento l'header
+ * sta INTERAMENTE sopra il video — che è uno scatto luminoso, mare e piatto
+ * bianco. Il risultato non è un header mancante ma un header invisibile: appare
+ * "solo scrollando" perché a 50px `data-solid` passa a true e prende un fondo.
+ * Non è un bug di stato: `data-solid` a scrollY 0 vale correttamente "false".
+ *
+ * Anche su desktop il problema c'è, più contenuto: la colonna video parte a
+ * 632px e la CTA "Prenota" sta a 1130–1233px, cioè sopra il video. Il logo (a
+ * sinistra, sul teal) si legge già.
+ *
+ * Rimedio: una velatura dietro l'header trasparente — costante dove sta il
+ * testo, sfumata solo sotto. NON un fondo pieno su tutta l'altezza, che
+ * spegnerebbe l'effetto "header sospeso sull'hero" voluto.
+ *
+ * Vive QUI e non in @repo/ui di proposito: `data-solid` è esposto dal
+ * componente condiviso apposta per essere agganciato dal CSS dell'app (lo dice
+ * il suo commento), e toccare l'Header condiviso significherebbe toccare anche
+ * Al Fogher, che è in produzione e non ha questo problema — là l'hero è una
+ * foto scura a tutta pagina.
+ */
+header[data-solid='false']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /*
+   * COSTANTE sopra il testo, sfumata solo sotto. Il primo tentativo era una
+   * sfumatura che decadeva su tutta l'altezza: bella, ma inutile — il testo sta
+   * a metà header, dove il gradiente è già dimezzato. Misurato su un fotogramma
+   * chiaro: 3,77:1 partendo dal 55%, e alla riga del testo ancora meno (2,1:1).
+   * Una velatura che si dissolve ATTRAVERSO il testo non lo stacca da niente.
+   *
+   * Al 70% tenuto fino al 70% dell'altezza il caso peggiore — testo #f7f9fa su
+   * un fotogramma quasi bianco — sta a 6,06:1 (misurato nel browser), e la
+   * dissolvenza finale evita lo stacco netto contro l'hero. Il testo cade al
+   * ~15-50% dell'altezza, cioè dentro il tratto a opacità costante: se un
+   * domani l'header diventasse più alto, va rialzata quella soglia del 70%.
+   */
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-surface-dark) 70%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface-dark) 70%, transparent) 70%,
+    transparent 100%
+  );
+}
+
+/*
  * ─── MARCHIO NELL'HEADER ────────────────────────────────────────────────────
  *
  * Il trattamento scelto è il LOCKUP completo (lampada + wordmark); l'alternativa
