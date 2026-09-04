@@ -394,7 +394,13 @@
       "call": "Call",
       "close": "Close",
       "greeting": "Hello 3No! I would like to reserve a table.",
-      "required": "Please fill in name, guests, date, time and phone."
+      "required": "Please fill in name, guests, date, time and phone.",
+      "consentBefore": "I have read the ",
+      "consentLink": "privacy policy",
+      "consentAfter": " and I consent to my data being processed — including any allergy or intolerance information I write in the notes — to handle this request.",
+      "consentNoPolicy": "I consent to my data being processed — including any allergy or intolerance information I write in the notes — to handle this request.",
+      "consentRequired": "To send the request you must first accept the privacy policy.",
+      "dataNote": "What you write here is only used to compose the WhatsApp message you send yourself from your phone: it does not pass through any server of this site."
     }
   },
   "Consent": {

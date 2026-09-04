@@ -521,16 +521,22 @@ export const restaurantConfig: RestaurantConfig = {
    * hardcoded e non si possono escludere da config). 3No fa SOLO SERA, quindi
    * "Pranzo" sarebbe una scelta falsa: il campo ora libero è corretto qui.
    *
-   * ⛔ NON PORTARE QUESTO FORM IN PRODUZIONE COSÌ COM'È.
-   * Il fork NON ha checkbox di consenso né link all'informativa privacy, ma
-   * raccoglie nome, telefono e note che invitano esplicitamente a scrivere le
-   * allergie (dato sulla salute, art. 9 GDPR). Al Fogher ha risolto esattamente
-   * questo: il suo `consentAfter` cita "comprese le eventuali informazioni su
-   * allergie o intolleranze che scrivo nelle note".
-   * Prima del go-live servono, in quest'ordine:
-   *   1. le pagine legali (/privacy, /cookie-policy) — oggi 3No non ne ha;
-   *   2. checkbox di consenso + `privacyHref` nel form, sul modello di
-   *      packages/ui/src/reservation/ReservationFormModal.tsx.
+   * CONSENSO: FATTO. Il form ha la checkbox non pre-spuntata e il testo che
+   * cita le allergie per nome, sul modello del `consentAfter` di Al Fogher —
+   * quelle sono dati sulla salute, art. 9 GDPR, e il consenso dev'essere
+   * esplicito e informato.
+   *
+   * ⛔ RESTA IL BLOCCO, ed è l'INFORMATIVA: 3No non ha ancora /privacy, e un
+   * consenso che rimanda a una pagina inesistente non è informato. Non è una
+   * nota da ricordarsi: il flag `PRIVACY_POLICY_EXISTS` in lib/legal-pages.ts
+   * tiene il link spento E fa fallire sia `check-config` sia il build di
+   * produzione (lib/config-checks.ts + next.config.ts). Scritta l'informativa,
+   * si alza quel flag e cadono insieme il blocco e il link mancante.
+   *
+   * Il flag NON sta qui dentro, e non per scelta: `reservation` è tipizzata
+   * `ReservationConfig` da @repo/ui e un campo in più sarebbe un errore di
+   * excess property — aggiungerlo al tipo vorrebbe dire toccare il pacchetto
+   * condiviso con Al Fogher, che è in produzione.
    *
    * Il canale WhatsApp dipende da `location.whatsappPhone` qui sotto: vuoto ⇒
    * SiteChrome non passa alcun numero e la via WhatsApp non viene resa affatto.

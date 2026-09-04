@@ -19,6 +19,13 @@
   --color-secondary: #e0c9a6; /* sabbia */
   --color-secondary-foreground: #16282f; /* scuro sulla sabbia chiara */
   --color-accent: #e2603f; /* corallo */
+  /*
+   * Rosso dei MESSAGGI D'ERRORE. Non è l'accento: il corallo su `background`
+   * MISURA 3,33:1, sotto il 4,5:1 che AA chiede al testo normale — e un errore
+   * è esattamente il testo che non ci si può permettere di far leggere male.
+   * Questo è lo stesso rosso portato in profondità finché non passa.
+   */
+  --color-danger: #a8331a;
   --color-muted: #6b7d83;
   --color-border: #d9e2e5; /* grigio-azzurro tra background e muted */
   --color-surface-dark: #10222b; /* blu notte marino */
@@ -186,6 +193,56 @@ body {
 [data-band='presentazione'],
 [data-band='contatti'] {
   --color-background: var(--color-sea);
+}
+
+/*
+ * ─── FORM DI PRENOTAZIONE: ENTRATA ────────────────────────────────
+ *
+ * Due entrate diverse per due forme diverse, agganciate a un data-attribute
+ * come le fasce e il menu mobile: su TELEFONO il pannello è un bottom sheet e
+ * sale dal bordo inferiore; da sm in su è un riquadro centrato, e farlo salire
+ * da fuori schermo sarebbe un viaggio lungo e inutile — gli basta un accenno.
+ *
+ * Perché in CSS e non in Tailwind: servono DUE animazioni diverse allo stesso
+ * elemento a due larghezze diverse. Con le utility bisognerebbe sovrascrivere
+ * la proprietà `animation` a `sm:`, e chi vince dipende dall'ordine in cui
+ * Tailwind emette le due classi — una cosa che non si controlla dal componente.
+ * Una media query fa la stessa cosa dicendola.
+ *
+ * `prefers-reduced-motion` avvolge TUTTO: chi ha chiesto meno movimento vede il
+ * pannello già al suo posto, senza salti. Non c'è uno stato iniziale da
+ * annullare, perché senza l'animazione non viene mai applicato.
+ */
+@keyframes rt-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rt-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reservation-sheet] {
+    animation: rt-sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (min-width: 40rem) {
+    [data-reservation-sheet] {
+      animation: rt-sheet-in 200ms ease-out both;
+    }
+  }
 }
 
 /*

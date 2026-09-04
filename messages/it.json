@@ -394,7 +394,13 @@
       "call": "Chiama",
       "close": "Chiudi",
       "greeting": "Ciao 3No! Vorrei prenotare un tavolo.",
-      "required": "Compila nome, persone, data, ora e telefono."
+      "required": "Compila nome, persone, data, ora e telefono.",
+      "consentBefore": "Ho letto l’",
+      "consentLink": "informativa privacy",
+      "consentAfter": " e acconsento al trattamento dei miei dati — comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — per gestire questa richiesta.",
+      "consentNoPolicy": "Acconsento al trattamento dei miei dati — comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — per gestire questa richiesta.",
+      "consentRequired": "Per inviare la richiesta devi prima accettare l’informativa privacy.",
+      "dataNote": "I dati che scrivi qui servono solo a comporre il messaggio WhatsApp che invii tu dal tuo telefono: non passano da nessun server di questo sito."
     }
   },
   "Consent": {

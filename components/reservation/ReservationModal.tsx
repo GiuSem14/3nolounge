@@ -1,20 +1,53 @@
 'use client';
 
-import {useCallback, useEffect, useRef, useState} from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent
+} from 'react';
 import {useTranslations} from 'next-intl';
+import {Link} from '@/i18n/navigation';
+import {PRIVACY_POLICY_EXISTS, PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
 
 /*
- * Form di prenotazione in MODALE, aperto da TUTTI i "Prenota"/"Prenota un tavolo".
+ * Form di prenotazione, aperto da TUTTI i "Prenota"/"Prenota un tavolo".
  *
  * Nessun backend: al submit compone un messaggio WhatsApp precompilato coi dati
  * e apre wa.me. In più un pulsante "Chiama" (tel:).
  *
- * Come si aggancia ai bottoni senza toccarli: header, hero e "Chi siamo" rendono
- * i "Prenota" come `<a href="#prenota">` (ancora sentinella da restaurant-config).
- * Qui un listener delegato sul document intercetta i click su quei link,
- * previene la navigazione e apre la modale. Così i componenti condivisi
- * (Header, Hero) restano invariati e il sito pubblico e l'anteprima si comportano
- * uguale. Senza JS il link non fa nulla (nessuna sezione #prenota in pagina).
+ * Come si aggancia ai bottoni senza toccarli: header, hero e la sezione di
+ * presentazione rendono i "Prenota" come `<a href="#prenota">` (ancora
+ * sentinella da restaurant-config). Qui un listener delegato sul document
+ * intercetta i click su quei link, previene la navigazione e apre il form. Così
+ * i componenti condivisi (Header, Hero) restano invariati e il sito pubblico e
+ * l'anteprima si comportano uguale. Senza JS il link non fa nulla (nessuna
+ * sezione #prenota in pagina).
+ *
+ * ── FORMA: BOTTOM SHEET SU TELEFONO, RIQUADRO SU DESKTOP ───────────────────
+ *
+ * Su mobile il pannello è ancorato al bordo inferiore e sale da lì: è dove sta
+ * il pollice, ed è la forma che su un telefono si legge come "pannello che si
+ * apre" invece che come "pagina nuova". Da sm in su torna un riquadro centrato.
+ * Le due entrate sono in globals.css, agganciate a `data-reservation-sheet`.
+ *
+ * `max-h` + `overflow-y-auto` sul PANNELLO e non sul contenitore: con la
+ * tastiera del telefono aperta il viewport si dimezza, e un pannello che non
+ * scorre per conto suo lascia il pulsante d'invio irraggiungibile.
+ *
+ * ── CONSENSO ───────────────────────────────────────────────────────────────
+ *
+ * Il placeholder delle note invita a scrivere le allergie: è un dato sulla
+ * salute (art. 9 GDPR), quindi il consenso dev'essere esplicito e informato.
+ * Da qui la checkbox — MAI pre-spuntata, art. 4(11) — e il rimando
+ * all'informativa. Il modello è `ReservationFormModal` di @repo/ui, che Al
+ * Fogher usa già: stesse chiavi, stesso testo che cita le allergie per nome.
+ *
+ * ⛔ L'INFORMATIVA DI 3No NON ESISTE ANCORA. Finché `PRIVACY_POLICY_EXISTS` è
+ * false il link non viene reso (un rimando a una pagina che risponde 404 è
+ * peggio di nessun rimando) e la guard FA FALLIRE check-config e il build di
+ * produzione — vedi lib/config-checks.ts. Non è una nota: è un blocco.
  */
 
 /** Digits-only per wa.me. */
@@ -28,15 +61,65 @@ function prettyDate(value: string): string {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : value;
 }
 
+/*
+ * Elementi che possono ricevere il focus da tastiera, per la trappola del Tab.
+ *
+ * ⚠️ DUPLICATO da packages/ui/src/site/MobileMenu.tsx, e non per svista: là la
+ * logica è scritta dentro il componente e non è esportata, quindi oggi NON è
+ * riusabile senza estrarla in un modulo condiviso — cioè senza toccare
+ * @repo/ui, che è anche di Al Fogher. Se un domani quella estrazione si fa, i
+ * due punti da unire sono questo e quello: valgono una ventina di righe.
+ */
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Vero se l'elemento può davvero ricevere il focus adesso. */
+function isFocusable(node: HTMLElement | null): node is HTMLElement {
+  return (
+    node != null &&
+    node.isConnected &&
+    node.getClientRects().length > 0 &&
+    node.closest('[inert]') == null
+  );
+}
+
+/*
+ * Rimette il focus sul "Prenota" che aveva aperto il pannello. Se quel bottone
+ * NON è più focalizzabile, ripiega sul primo "Prenota" visibile in pagina.
+ *
+ * Il ripiego serve a un caso concreto, non teorico: da telefono si apre il menu,
+ * si tocca "Prenota un tavolo", e QUEL link chiude il menu insieme all'apertura
+ * del form — quindi alla chiusura si trova dentro un pannello `inert`, e
+ * `focus()` su di lui non fa niente in silenzio. Senza ripiego il focus
+ * cadrebbe sul body, cioè in cima all'ordine di tabulazione, che per chi naviga
+ * da tastiera vuol dire ricominciare la pagina da capo.
+ *
+ * Stessa cosa, meno ovvia, fra desktop e mobile: i due header rendono DUE
+ * "Prenota" diversi e uno dei due è sempre nascosto. Se la larghezza cambia
+ * mentre il form è aperto, quello che l'ha aperto può essere sparito.
+ */
+function focusOrFallback(node: HTMLElement | null): void {
+  if (isFocusable(node)) {
+    node.focus();
+    return;
+  }
+  const fallback = Array.from(
+    document.querySelectorAll<HTMLElement>('a[href$="#prenota"], [data-reserve]')
+  ).find(isFocusable);
+  fallback?.focus();
+}
+
 export interface ReservationModalProps {
   /**
    * Numero WhatsApp (con prefisso, cifre o formattato) a cui inviare la
    * prenotazione, da `reservation.location.whatsappPhone` del config.
    *
-   * ASSENTE = il ristorante non offre WhatsApp: la modale non rende né il form
-   * né il bottone "Invia su WhatsApp", e resta il solo "Chiama" (tel:). È il
-   * caso di 3No oggi. Un form senza destinazione sarebbe peggio di nessun form:
-   * inviterebbe a compilare campi che non arrivano da nessuna parte.
+   * ASSENTE = il ristorante non offre WhatsApp: il pannello non rende né il
+   * form né il bottone "Invia su WhatsApp", e resta il solo "Chiama" (tel:). È
+   * il caso di 3No oggi. Un form senza destinazione sarebbe peggio di nessun
+   * form: inviterebbe a compilare campi che non arrivano da nessuna parte —
+   * e, da quando c'è la checkbox, a dare un consenso per un invio che non
+   * avviene.
    */
   whatsappNumber?: string;
   /** Href del pulsante "Chiama" (es. 'tel:+393773790834'). */
@@ -51,21 +134,32 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
 
   const [open, setOpen] = useState(false);
   const [error, setError] = useState(false);
+  // Consenso: parte SEMPRE da false. Una checkbox pre-spuntata non è un
+  // consenso (art. 4(11) GDPR, e la sentenza Planet49 lo dice per esteso).
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
+
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  /** Il "Prenota" che ha aperto il pannello: ci torna il focus alla chiusura. */
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const close = useCallback(() => {
     setOpen(false);
     setError(false);
+    setConsentError(false);
+    // Il consenso NON si conserva fra un'apertura e l'altra: chi riapre il form
+    // ricomincia da capo, come se non avesse mai spuntato niente.
+    setConsent(false);
   }, []);
 
   // Handler CONDIVISO: un solo form, aperto da TUTTI i punti di prenotazione
-  // (header desktop/mobile, hero, AboutSection). Il criterio è FUNZIONALE —
-  // l'ancora sentinella `reserve` = '#prenota' del config, o un esplicito
-  // `data-reserve` — NON il testo del bottone. Delegando sul document, i
-  // componenti condivisi (Header, Hero, AboutSection) restano invariati:
-  // rendono `<a href="#prenota">` e vengono catturati qui, senza dover passare
-  // un onClick attraverso @repo/ui.
+  // (header desktop/mobile, hero, sezione di presentazione). Il criterio è
+  // FUNZIONALE — l'ancora sentinella `reserve` = '#prenota' del config, o un
+  // esplicito `data-reserve` — NON il testo del bottone. Delegando sul
+  // document, i componenti condivisi restano invariati: rendono
+  // `<a href="#prenota">` e vengono catturati qui, senza dover passare un
+  // onClick attraverso @repo/ui.
   //
   // `href$="#prenota"` copre anche un href risolto col locale ('/it#prenota');
   // `[data-reserve]` è l'aggancio per trigger non-àncora (es. un <button>).
@@ -77,13 +171,20 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
       const trigger = target?.closest<HTMLElement>('a[href$="#prenota"], [data-reserve]');
       if (trigger == null) return;
       e.preventDefault();
+      // Si ricorda QUI e non da `document.activeElement`: il trigger è
+      // l'elemento cliccato, che è ciò a cui il focus deve tornare. Un click
+      // col mouse non sempre lascia il focus dove ci si aspetta.
+      triggerRef.current = trigger;
       setOpen(true);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, []);
 
-  // Escape per chiudere + blocco scroll del body + focus iniziale quando aperta.
+  /*
+   * Esc per chiudere + blocco dello scroll del body.
+   * Separato dall'effetto del focus qui sotto: quello dipende solo da `open`.
+   */
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -92,12 +193,73 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
     document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    firstFieldRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
     };
   }, [open, close]);
+
+  /*
+   * FOCUS: dentro all'apertura, indietro alla chiusura.
+   *
+   * ⚠️ DIPENDE SOLO DA `open`, e non da `close`. `close` è una `useCallback`
+   * stabile, quindi oggi non farebbe danni — ma metterla fra le dipendenze
+   * legherebbe il ripristino del focus a un dettaglio che può cambiare, e la
+   * cleanup ripartirebbe a ogni cambio di identità rimettendo il focus sul
+   * "Prenota" a pannello ancora aperto. È lo stesso motivo per cui in
+   * MobileMenu i due effetti sono separati.
+   *
+   * Il ripristino sta nella cleanup, quindi copre TUTTI i modi di chiudere —
+   * X, Esc, click sullo sfondo, invio riuscito — senza doverli conoscere.
+   *
+   * `preventScroll`: mettere a fuoco il primo campo non deve portarlo in vista
+   * scrollando via l'intestazione. Su un bottom sheet vorrebbe dire aprirlo
+   * "già a metà form".
+   */
+  useEffect(() => {
+    if (!open) return;
+    firstFieldRef.current?.focus({preventScroll: true});
+    return () => {
+      const node = triggerRef.current;
+      triggerRef.current = null;
+      focusOrFallback(node);
+    };
+  }, [open]);
+
+  /*
+   * TRAPPOLA DEL TAB: il focus non esce dal pannello finché è aperto.
+   *
+   * La lista si ricalcola a ogni pressione e non è memorizzata all'apertura:
+   * il contenuto del pannello CAMBIA mentre è aperto — il messaggio d'errore
+   * del consenso compare e sparisce, e il link all'informativa esiste solo se
+   * la pagina esiste. Una lista congelata chiuderebbe il ciclo nel punto
+   * sbagliato. Stessa scelta, e stesse ragioni, di MobileMenu.
+   */
+  const handleTabKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Tab') return;
+
+    const root = event.currentTarget;
+    const focusable = Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+      (element) => element.getClientRects().length > 0
+    );
+    if (focusable.length === 0) return;
+
+    const first = focusable[0]!;
+    const last = focusable[focusable.length - 1]!;
+    const active = document.activeElement;
+
+    if (event.shiftKey) {
+      if (active === first) {
+        event.preventDefault();
+        last.focus();
+      }
+      return;
+    }
+    if (active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   // Canale WhatsApp attivo solo con un numero reale in config (vedi props).
   const hasWhatsApp = whatsappNumber != null && whatsappNumber.trim() !== '';
@@ -122,6 +284,18 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
       return;
     }
 
+    /*
+     * IL CANCELLO VERO È QUI, non nell'attributo del bottone. Il bottone si
+     * annuncia come non attivabile (`aria-disabled`) ma resta cliccabile
+     * proprio per poter arrivare fin qui e SPIEGARE: un `disabled` non genera
+     * eventi, quindi non potrebbe dire niente a nessuno e sembrerebbe soltanto
+     * rotto.
+     */
+    if (!consent) {
+      setConsentError(true);
+      return;
+    }
+
     const lines = [
       f('greeting'),
       '',
@@ -142,6 +316,9 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
   if (!open) return null;
 
   const titleId = 'reservation-modal-title';
+  const consentId = 'rf-consent';
+  const consentErrorId = 'rf-consent-error';
+  const dataNoteId = 'rf-data-note';
   const callButtonClass =
     'border-border text-foreground font-ui hover:bg-foreground/5 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
   const callIcon = (
@@ -155,10 +332,12 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center overflow-y-auto p-0 sm:items-center sm:p-6"
+      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
+      onKeyDown={handleTabKey}
+      ref={dialogRef}
     >
       {/* Sfondo scuro cliccabile per chiudere. */}
       <button
@@ -169,15 +348,22 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
       />
 
       <div
-        ref={dialogRef}
-        className="bg-background relative z-10 w-full max-w-lg rounded-t-2xl p-6 shadow-2xl sm:rounded-2xl sm:p-8"
+        data-reservation-sheet
+        className="bg-background relative z-10 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl sm:p-8 sm:pb-8"
       >
+        {/* Maniglia: solo su telefono, dove il pannello è un foglio che sale.
+            Decorativa — si chiude con la X, con Esc o toccando fuori. */}
+        <span
+          aria-hidden="true"
+          className="bg-foreground/20 mx-auto -mt-2 mb-4 block h-1 w-10 rounded-full sm:hidden"
+        />
+
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id={titleId} className="text-foreground font-display text-2xl font-medium">
               {f('title')}
             </h2>
-            <p className="font-body text-muted mt-1 text-sm leading-relaxed">
+            <p className="font-body text-foreground/70 mt-1 text-sm leading-relaxed">
               {hasWhatsApp ? f('intro') : f('callOnlyIntro')}
             </p>
           </div>
@@ -195,7 +381,7 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
 
         {/* Senza numero WhatsApp niente form: solo il "Chiama". Un form che non
             ha dove inviare i dati inviterebbe a compilare campi che non
-            arrivano da nessuna parte. */}
+            arrivano da nessuna parte — e a dare un consenso per niente. */}
         {!hasWhatsApp ? (
           <div className="mt-6">
             <a href={callHref} className={`${callButtonClass} w-full`}>
@@ -245,15 +431,77 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
           </div>
 
           {error ? (
-            <p role="alert" className="font-body text-accent mt-4 text-sm">
+            <p role="alert" className="font-body text-danger mt-4 text-sm">
               {f('required')}
             </p>
           ) : null}
 
+          {/* ── Consenso ──────────────────────────────────────────────────── */}
+          <div className="border-border mt-6 border-t pt-5">
+            <div className="flex items-start gap-3">
+              <input
+                id={consentId}
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  if (e.target.checked) setConsentError(false);
+                }}
+                aria-invalid={consentError || undefined}
+                aria-describedby={consentError ? consentErrorId : undefined}
+                className="accent-primary focus-visible:ring-primary focus-visible:ring-offset-background mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              />
+              <label
+                htmlFor={consentId}
+                className="font-body text-foreground/85 cursor-pointer text-sm leading-relaxed"
+              >
+                {/* Il link compare SOLO se l'informativa esiste: rimandare a un
+                    404 non renderebbe il consenso più informato, lo renderebbe
+                    falso. Stessa tecnica di COOKIE_POLICY_EXISTS nel banner. */}
+                {PRIVACY_POLICY_EXISTS ? (
+                  <>
+                    {f('consentBefore')}
+                    <Link
+                      href={PRIVACY_POLICY_PATH}
+                      target="_blank"
+                      className="text-primary focus-visible:ring-primary rounded-sm font-medium underline underline-offset-2 outline-none focus-visible:ring-2"
+                    >
+                      {f('consentLink')}
+                    </Link>
+                    {f('consentAfter')}
+                  </>
+                ) : (
+                  f('consentNoPolicy')
+                )}
+              </label>
+            </div>
+
+            {consentError ? (
+              <p id={consentErrorId} role="alert" className="font-body text-danger mt-3 text-sm">
+                {f('consentRequired')}
+              </p>
+            ) : null}
+
+            {/* Dove finiscono davvero i dati. Non è una rassicurazione di
+                cortesia: è il motivo per cui questo form non ha un backend da
+                dichiarare nell'informativa. */}
+            <p id={dataNoteId} className="font-body text-foreground/70 mt-4 text-xs leading-relaxed">
+              {f('dataNote')}
+            </p>
+          </div>
+
           <div className="mt-6 flex flex-col gap-3 sm:flex-row-reverse">
+            {/* `aria-disabled` e non `disabled`: il bottone si annuncia come non
+                attivabile, ma resta raggiungibile col Tab e cliccabile — così
+                chi prova a inviare senza consenso RICEVE il messaggio che
+                spiega perché non parte. Il gate vero è in `onSubmit`. */}
             <button
               type="submit"
-              className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              aria-disabled={!consent || undefined}
+              aria-describedby={dataNoteId}
+              className={`bg-primary text-primary-foreground font-ui focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
+                consent ? 'hover:opacity-90' : 'cursor-not-allowed opacity-50'
+              }`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.6.1-.6.8-.7 1-.3.2-.5.1a6.6 6.6 0 01-1.9-1.2 7.3 7.3 0 01-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3A2.9 2.9 0 006 8.7a5 5 0 001.1 2.7 11.5 11.5 0 004.4 3.9c.6.3 1.1.4 1.5.5a3.5 3.5 0 001.6.1c.5-.1 1.4-.6 1.6-1.1s.2-1 .1-1.1l-.9-.6z" />
