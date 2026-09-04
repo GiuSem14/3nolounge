@@ -69,29 +69,25 @@ export const restaurantConfig: RestaurantConfig = {
      * ORDINE DELLA HOME, ed è questo l'elenco che lo decide: HomeContent rende
      * le sezioni in quest'ordine e la nav le elenca uguale.
      *
-     * Chi siamo → Le nostre creazioni → Lo chef → Menù → La terrazza →
+     * Le nostre creazioni → Chi siamo → La terrazza → Lo chef → La carta →
      * Cocktail → Recensioni → Contatti.
      *
-     * NB: l'ordine di questo array NON cambia con lo spostamento delle
-     * creazioni prima dello chef. "Le nostre creazioni" non è una voce di
-     * nav: è una vetrina ancorata a '#creazioni' che HomeContent rende da
-     * sé. Qui vivono solo le sezioni NAVIGABILI, e fra quelle l'ordine
-     * relativo (chef → menu → sala → cocktail → …) è invariato.
-     *
-     * "Chi siamo" e "Le nostre creazioni" NON compaiono qui: la prima è una
-     * fascia narrativa senza voce di nav, la seconda è la vetrina fotografica
-     * ancorata a '#creazioni' e resa da HomeContent fra chef e menù. Questo
-     * elenco porta le sezioni NAVIGABILI; l'ordine di rendering completo sta
-     * nel commento in cima a HomeContent.
+     * "Chi siamo" e "Le nostre creazioni" NON compaiono qui, ed è il motivo per
+     * cui questo elenco parte dalla terrazza: la prima è una fascia narrativa
+     * senza voce di nav, la seconda è una vetrina ancorata a '#creazioni' che
+     * HomeContent rende da sé. Qui vivono solo le sezioni NAVIGABILI, nello
+     * stesso ordine in cui compaiono in pagina — l'ordine di rendering completo
+     * (fasce chiare e scure incluse) sta nel commento in cima a HomeContent.
      *
      * Rimosse dalla home nella ristrutturazione: 'story' (mosaico "La cucina") e
      * 'venue' ("Il locale") — i loro dati/foto restano più sotto per riuso, e
      * 'sala' oggi racconta gli spazi meglio di 'venue'.
      */
+    // L'ordine segue quello della home: terrazza, chef, carta, cocktail.
+    {id: 'sala', href: '#sala'},
     // 'chef' è identico nelle due lingue: nessuna traduzione da fare.
     {id: 'chef', href: '#chef'},
     {id: 'menu', href: '#menu'},
-    {id: 'sala', href: '#sala'},
     {id: 'cocktail', href: '#cocktail'},
     {id: 'reviews', href: '#recensioni'},
     {id: 'contact', href: '#contatti'},

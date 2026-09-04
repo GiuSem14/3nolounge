@@ -29,10 +29,16 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * false); in sviluppo è visibile su /[locale]/anteprima senza toccare il flag.
  *
  * STRUTTURA:
- *   Hero(+onda) → Chi siamo (bassa) → Le nostre creazioni → Lo chef
- *   (teal-mare) → Menù (dietro pulsante) → La terrazza (mosaico giorno/sera)
- *   → Cocktail (ritratti + drink) → Recensioni (reali, da Google) →
- *   Contatti → [onda] Footer
+ *   Hero (azzurra) → Le nostre creazioni (bianca) → Chi siamo (SCURA) →
+ *   La terrazza (bianca) → Lo chef (scura) → La carta (bianca) →
+ *   Cocktail (SCURA) → Recensioni (bianca) → Contatti (scura) →
+ *   [onda] Footer
+ *
+ * Le fasce scure si alternano a quelle chiare: sono QUATTRO e usano tutte lo
+ * stesso fondale `--color-sea`. Lo chef passa da `tone="dark"` di
+ * SplitSection; le altre tre da `data-band` + token ridefiniti in
+ * globals.css, perché i loro componenti un `tone` non ce l'hanno e
+ * aggiungerglielo avrebbe toccato @repo/ui, quindi Al Fogher.
  *
  * Pattern invariato: il config porta struttura e ancore (anchorOf/domIdOf),
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
@@ -224,23 +230,7 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         wave={{colorClassName: 'text-background'}}
       />
 
-      {/* Chi siamo: presentazione centrata sul bianco, subito sotto l'onda. */}
-      <AboutSection
-        id="chisiamo"
-        logo={
-          <Image
-            src="/logo/3no-logo-scuro.svg"
-            alt={identity.name}
-            width={569}
-            height={902}
-            className="block h-16 w-auto"
-          />
-        }
-        eyebrow={tAbout('eyebrow')}
-        title={tAbout('title')}
-        paragraphs={tAbout.raw('body') as string[]}
-        cta={{href: anchorOf('reserve'), label: tAbout('cta')}}
-      />
+
 
       {/* Le nostre creazioni: galleria dei piatti su fondo chiaro. In anteprima
           la griglia arriva animata (CreationsFxGrid iniettato); nel sito pubblico
@@ -259,6 +249,52 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
            branch è voluto. */
         fxGrid={<CreationsSpiral photos={creationPhotos} label={tCreations('spiralLabel')} />}
       />
+
+      {/* Chi siamo: fascia SCURA sul teal-mare. Il fondale e l'inversione dei
+          testi arrivano da `[data-band='chisiamo']` in globals.css, non da una
+          prop: `AboutSection` non ha un `tone`, e dargliene uno avrebbe voluto
+          dire toccare un componente condiviso. Vedi il commento sulla banda. */}
+      <div data-band="chisiamo">
+        <AboutSection
+          id="chisiamo"
+          logo={
+            <Image
+              /* Logo CHIARO: "Chi siamo" è ora sulla banda scura. Lo scuro ha
+                 fill="#16282f" — lo stesso valore di --color-foreground — e sul
+                 teal faceva 2,00:1, cioè spariva. È un ASSET, non un token: la
+                 mappatura di [data-band] non poteva raggiungerlo.
+                 Lo scuro non serve più da nessuna parte: era l'unico uso in
+                 tutta l'app (verificato). Se un giorno torna una sezione chiara
+                 con il marchio, la scelta va legata alla banda, non riportata
+                 globalmente allo scuro. */
+              src="/logo/3no-logo-chiaro.svg"
+              alt={identity.name}
+              width={569}
+              height={902}
+              className="block h-16 w-auto"
+            />
+          }
+          eyebrow={tAbout('eyebrow')}
+          title={tAbout('title')}
+          paragraphs={tAbout.raw('body') as string[]}
+          cta={{href: anchorOf('reserve'), label: tAbout('cta')}}
+        />
+      </div>
+
+      {/* La sala: mosaico a quattro colonne, giorno a sinistra e sera a destra,
+          colonne interne alzate a fare da cerniera fra le due luci. */}
+      {salaDay.length > 0 && salaEvening.length > 0 ? (
+        <SalaSection
+          id={domIdOf('sala')}
+          eyebrow={tSala('eyebrow')}
+          title={tSala('title')}
+          intro={tSala('intro')}
+          day={salaDay}
+          evening={salaEvening}
+          dayLabel={tSala('dayGroup')}
+          eveningLabel={tSala('eveningGroup')}
+        />
+      ) : null}
 
       {/* Lo chef: Niccolò Treno, sul teal-mare (`bg-sea`) con testo chiaro
           (tone="dark"). L'affondo scuro al centro della pagina. */}
@@ -290,42 +326,35 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         closeLabel={tMenuFood('closeLabel')}
       />
 
-      {/* La sala: mosaico a quattro colonne, giorno a sinistra e sera a destra,
-          colonne interne alzate a fare da cerniera fra le due luci. */}
-      {salaDay.length > 0 && salaEvening.length > 0 ? (
-        <SalaSection
-          id={domIdOf('sala')}
-          eyebrow={tSala('eyebrow')}
-          title={tSala('title')}
-          intro={tSala('intro')}
-          day={salaDay}
-          evening={salaEvening}
-          dayLabel={tSala('dayGroup')}
-          eveningLabel={tSala('eveningGroup')}
-        />
-      ) : null}
-
-      {/* Cocktail: ritratti del barman a sinistra (carosello), drink a destra.
+      {/* Cocktail: fascia SCURA sul teal-mare, come Chi siamo e Contatti.
           ⚠️ La GRIGLIA è passata come slot, non importata dalla sezione: è il
           punto d'innesto previsto per sostituirla (vedi CocktailGrid.tsx). Per
           cambiarla si tocca solo la riga `grid={...}` qui sotto. */}
-      {cocktailPortraits.length > 0 && cocktailDrinks.length > 0 ? (
-        <CocktailSection
-          id={domIdOf('cocktail')}
-          eyebrow={tCocktail('eyebrow')}
-          title={tCocktail('title')}
-          intro={tCocktail('intro')}
-          carousel={
-            <ImageCarousel
-              images={cocktailPortraits}
-              sizes="(min-width: 1024px) 35vw, 92vw"
-              labels={{...carouselLabels, region: tCocktail('carouselRegion')}}
-              className="absolute inset-0"
-            />
-          }
-          grid={<CocktailGrid photos={cocktailDrinks} />}
-        />
-      ) : null}
+      <div data-band="cocktail">
+        {cocktailPortraits.length > 0 && cocktailDrinks.length > 0 ? (
+          <CocktailSection
+            id={domIdOf('cocktail')}
+            eyebrow={tCocktail('eyebrow')}
+            title={tCocktail('title')}
+            intro={tCocktail('intro')}
+            carousel={
+              <ImageCarousel
+                images={cocktailPortraits}
+                sizes="(min-width: 1024px) 35vw, 92vw"
+                labels={{...carouselLabels, region: tCocktail('carouselRegion')}}
+                className="absolute inset-0"
+              />
+            }
+            grid={<CocktailGrid photos={cocktailDrinks} />}
+          />
+        ) : null}
+      </div>
+
+
+
+
+
+
 
       {/* Recensioni REALI dalla scheda Google (join config + i18n in
           ReviewsBlock, come Al Fogher). Sostituiscono le tre segnaposto

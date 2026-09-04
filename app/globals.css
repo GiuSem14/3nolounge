@@ -101,11 +101,16 @@ body {
   /* sabbia tenue: primo accenno di calore */
   background-color: color-mix(in srgb, var(--color-secondary) 28%, var(--color-background));
 }
+[data-band='chisiamo'],
+[data-band='cocktail'],
 [data-band='contatti'] {
   /*
-   * CHIUSURA SUL TEAL, non più sulla sabbia. Stesso fondale della sezione
-   * "Lo chef" (`bg-sea`), così la pagina si chiude sullo stesso affondo scuro
-   * con cui si apre la parte centrale.
+   * TRE FASCE SCURE sullo stesso fondale della sezione "Lo chef" (`bg-sea`).
+   * Insieme a lei danno l'alternanza chiaro/scuro della home:
+   *   creazioni (chiara) → CHI SIAMO → terrazza (chiara) → chef →
+   *   carta (chiara) → COCKTAIL → recensioni (chiara) → CONTATTI
+   * Lo chef non è in questo selettore perché passa da `tone="dark"` di
+   * SplitSection: è l'unico componente che quella prop ce l'ha davvero.
    *
    * QUI STA IL TRUCCO, ed è il motivo per cui non serve toccare @repo/ui:
    * le utility di Tailwind v4 compilano a `var(--color-*)` — verificato nel CSS
@@ -130,7 +135,6 @@ body {
    */
   background-color: var(--color-sea);
 
-  --color-background: var(--color-sea);
   --color-foreground: #f7f9fa;
   --color-muted: #c3d6db;
   --color-border: #f7f9fa;
@@ -143,6 +147,31 @@ body {
    */
   --color-primary: var(--color-secondary);
   --color-primary-foreground: var(--color-secondary-foreground);
+}
+
+/*
+ * ⚠️ `--color-background` SOLO QUI, e COCKTAIL NE È ESCLUSA DI PROPOSITO.
+ * NON riunificare questa regola con quella sopra: le frecce del carosello
+ * spariscono.
+ *
+ * Perché. Ridefinire `--color-background` serve a far cadere sulla banda
+ * l'offset dei focus ring (`ring-offset-background`). Ma `ImageCarousel`
+ * (@repo/ui) colora l'ICONA delle sue frecce con `text-background`, dando per
+ * scontato che sia chiaro: dentro la banda diventerebbe teal su una pastiglia
+ * teal-navy. Misurato quando lo era: 1,39:1, contro i 3:1 che WCAG 1.4.11
+ * chiede ai controlli. Praticamente invisibili.
+ *
+ * Chi siamo e Contatti non hanno caroselli, quindi lì il guadagno resta e il
+ * costo non c'è. In Cocktail il baratto si inverte, e il prezzo di lasciarlo
+ * fuori è minimo: gli offset dei focus ring restano chiari invece che color
+ * banda — cioè un alone chiaro sul teal, che è PIÙ visibile, non meno.
+ *
+ * Se un domani si aggiunge un carosello a Chi siamo o a Contatti, quella banda
+ * va spostata qui sotto insieme a Cocktail.
+ */
+[data-band='chisiamo'],
+[data-band='contatti'] {
+  --color-background: var(--color-sea);
 }
 
 /*
