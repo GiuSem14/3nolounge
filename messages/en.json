@@ -114,7 +114,8 @@
   "Creations": {
     "eyebrow": "Our cooking",
     "title": "Our creations",
-    "intro": "A few dishes from our counter: raw, first and main courses that change with the day's catch."
+    "intro": "A few dishes from our counter: raw, first and main courses that change with the day's catch.",
+    "spiralLabel": "Our dishes, in a spiral"
   },
   "Sala": {
     "eyebrow": "The spaces",

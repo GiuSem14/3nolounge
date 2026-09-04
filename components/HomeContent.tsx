@@ -15,6 +15,7 @@ import {reservationConfig} from '@/lib/reservation-config';
 import {AboutSection} from '@/components/AboutSection';
 import {CocktailGrid, type CocktailGridPhoto} from '@/components/CocktailGrid';
 import {CocktailSection} from '@/components/CocktailSection';
+import {CreationsSpiral} from '@/components/CreationsSpiral';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
 import {type CreationPhoto, CreationsSection} from '@/components/CreationsSection';
 import {HeroSplit} from '@/components/HeroSplit';
@@ -267,7 +268,13 @@ export function HomeContent({creationsFxGrid: CreationsFxGrid}: HomeContentProps
         title={tCreations('title')}
         intro={tCreations('intro')}
         photos={creationPhotos}
-        fxGrid={CreationsFxGrid != null ? <CreationsFxGrid photos={creationPhotos} /> : undefined}
+        /* PROVA (branch prova/spirale-creazioni): la spirale prende lo slot
+           `fxGrid`, che era già il punto d'innesto per la griglia animata
+           dell'anteprima. Il mosaico statico e `CreationsFxGrid` restano nel
+           codice, solo scavalcati: per tornare indietro basta rimettere la riga
+           precedente. `CreationsFxGrid` resta importato ma non reso — sul
+           branch è voluto. */
+        fxGrid={<CreationsSpiral photos={creationPhotos} label={tCreations('spiralLabel')} />}
       />
 
       {/* Menù dietro pulsante: fascia con titolo + "Vedi il menu"; al click la
