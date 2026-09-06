@@ -231,9 +231,14 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
 
   return (
     <main>
-      {/* Hero SPLIT: fascia teal (primary) coi testi a sinistra, blur-hero
-          (video verticale intero + fondo sfocato) a destra. Su mobile: video
-          sopra, testi sulla fascia teal sotto. */}
+      {/* Hero SPLIT: fascia teal (primary) coi testi a sinistra, video verticale
+          a destra. Su mobile: video sopra, testi sulla fascia teal sotto.
+
+          Qui c'era scritto "blur-hero (video verticale intero + fondo sfocato)":
+          quel fondo sfocato NON È MAI ESISTITO nel codice. Sotto il video c'è
+          solo il poster, e ci sono voluti due passaggi per accorgersene, perché
+          questa riga diceva il contrario. Se un domani il fondo sfocato si fa
+          davvero, si aggiorna qui; finché non c'è, non si nomina. */}
       <HeroSplit
         logo={
           <Image

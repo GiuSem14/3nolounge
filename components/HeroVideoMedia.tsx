@@ -27,6 +27,13 @@ export interface HeroVideoMediaProps {
  *   (clip dell'`overflow-hidden` del contenitore). Scala uniforme ⇒ NIENTE
  *   deformazione; `object-center` tiene il taglio simmetrico.
  *
+ * ⚠️ IL POSTER NON SEGUE PIÙ QUESTE STESSE CLASSI. Le seguiva, e sbordava: i
+ * due file hanno rapporti diversi (video 9:16, poster 2:3) e in `contain` alla
+ * stessa altezza il poster dipinge più largo. Ora vive in un riquadro 9:16
+ * calcolato in globals.css (`[data-hero-poster]`) che coincide col video.
+ * Cambiare il fit del video QUI senza aggiornare quella regola là li fa
+ * divergere di nuovo: sono due metà della stessa decisione.
+ *
  * ── DUE LIVELLI, non uno che sostituisce l'altro ───────────────────────────
  *
  * Il poster è SEMPRE nel markup, come strato di base; il video gli sta SOPRA e
@@ -71,6 +78,7 @@ export interface HeroVideoMediaProps {
  * il comportamento CORRETTO, non un guasto: prima di cercare un bug nel video,
  * va escluso quell'interruttore (Impostazioni → Accessibilità → Movimento).
  */
+/** Fit del VIDEO soltanto — vedi l'avvertenza sul poster qui sopra. */
 const FIT = 'object-cover object-center lg:object-contain lg:scale-[1.18]';
 
 export function HeroVideoMedia({poster, alt, sources}: HeroVideoMediaProps) {
@@ -116,16 +124,39 @@ export function HeroVideoMedia({poster, alt, sources}: HeroVideoMediaProps) {
   const showVideo = motionOk && !failed;
 
   return (
-    <>
-      {/* Strato di base, sempre presente. `priority`: è l'LCP dell'hero. */}
-      <Image
-        src={poster}
-        alt={alt}
-        fill
-        priority
-        sizes="(min-width: 1024px) 60vw, 100vw"
-        className={FIT}
-      />
+    /*
+     * Il contenitore è QUI e non in HeroSplit perché è il container query di
+     * `[data-hero-poster]`: la CSS in globals.css misura questo riquadro per
+     * calcolare dove cade il video. Tenendoli insieme, chi tocca l'uno vede
+     * l'altro.
+     */
+    <div data-hero-media className="absolute inset-0">
+      {/*
+        POSTER, confinato nel RIQUADRO DEL VIDEO.
+        Sotto lg copre tutto (come il video, che lì è in `cover`); da lg in su
+        è il più grande riquadro 9:16 che entra nella colonna, centrato e
+        scalato 1,18 — cioè ESATTAMENTE dove `object-contain` mette il video.
+        La geometria sta in globals.css: vedi `[data-hero-poster]` e il perché.
+
+        Prima il poster usava lo stesso `FIT` del video, ma i due file non
+        hanno lo stesso rapporto — video 720×1280 (9:16), poster 1600×2400
+        (2:3) — e in `contain` alla stessa altezza il più largo sborda. Si
+        vedevano due strisce di poster ai lati del video, in permanenza:
+        misurate 17,9px per lato a 1280 e 61,4px a 1920.
+
+        `object-cover` DENTRO il riquadro: è ciò che porta il 2:3 a 9:16,
+        ritagliando ai lati invece di aggiungere bande.
+      */}
+      <span data-hero-poster>
+        <Image
+          src={poster}
+          alt={alt}
+          fill
+          priority
+          sizes="(min-width: 1024px) 60vw, 100vw"
+          className="object-cover object-center"
+        />
+      </span>
 
       {showVideo ? (
         <video
@@ -151,6 +182,6 @@ export function HeroVideoMedia({poster, alt, sources}: HeroVideoMediaProps) {
           ))}
         </video>
       ) : null}
-    </>
+    </div>
   );
 }

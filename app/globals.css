@@ -196,6 +196,70 @@ body {
 }
 
 /*
+ * ─── HERO: IL POSTER STA DOVE STA IL VIDEO ──────────────────────────
+ *
+ * IL PROBLEMA. Poster e video non hanno lo stesso rapporto: il video è
+ * 720×1280 (9:16 = 0,5625), il poster 1600×2400 (2:3 = 0,6667). Con lo stesso
+ * `object-contain` nello stesso riquadro sono entrambi limitati dall'ALTEZZA,
+ * quindi dipingono alla stessa altezza ma il poster — che ha il rapporto più
+ * largo — dipinge più largo. Il video gli sta sopra e non lo copre ai lati:
+ * restavano due strisce di poster visibili in permanenza, non solo all'avvio.
+ * Misurate: 17,9px per lato a 1280×900, 61,4px a 1920×1000. Crescono con la
+ * finestra, perché a 1280 l'eccedenza del poster viene tagliata dalla colonna
+ * mentre a 1920 ci sta tutta dentro.
+ *
+ * LA CORREZIONE. Il poster non usa più `object-contain`: viene confinato nel
+ * riquadro 9:16 dove cade il video, e lo riempie con `object-cover`. Sotto c'è
+ * ancora tutta la foto, ma ritagliata ai lati invece che rimpicciolita — quindi
+ * i due strati coincidono e non c'è più niente che affiori.
+ *
+ * ⚠️ IL POSTER NON SI PUÒ TOGLIERE, ed è il motivo per cui si fa così invece di
+ * nasconderlo: è l'immagine LCP dell'hero ed è il ripiego in DUE casi in cui il
+ * video non c'è — `prefers-reduced-motion` (il <video> non viene montato) e
+ * video fallito (viene smontato). In entrambi resta lui, nella stessa cornice
+ * in cui sarebbe stato il video: nessuno scarto fra i tre casi.
+ *
+ * PERCHÉ `cqh`/`cqw` E NON `vh`/`vw`. Servono le misure della COLONNA, non
+ * della finestra. Sono quasi la stessa cosa — la colonna è metà viewport per
+ * 100vh — ma non del tutto: la sezione ha un `min-h-[600px]`, e su una finestra
+ * più bassa di 600px la colonna smette di valere 100vh. Con le unità di
+ * container il calcolo non fa ipotesi sugli antenati e resta giusto comunque.
+ *
+ * `min()` è la definizione di `contain`: il riquadro 9:16 più grande che entra,
+ * limitato dall'altezza oppure dalla larghezza, quale delle due arriva prima.
+ * Il caso limitato dalla larghezza non è teorico: capita con una finestra più
+ * alta che larga (colonna più stretta di 9:16), ed è la ragione per cui non
+ * basta `height: 100%`.
+ *
+ * `scale: 1.18` ripete lo scale del video. Le due scalature hanno lo stesso
+ * centro — quello della colonna — quindi restano sovrapposte.
+ */
+[data-hero-poster] {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 64rem) {
+  /* Il riquadro misurato da `cqh`/`cqw` qui sotto. */
+  [data-hero-media] {
+    container-type: size;
+  }
+
+  [data-hero-poster] {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    height: min(100cqh, calc(100cqw * 16 / 9));
+    aspect-ratio: 9 / 16;
+    /* `translate` e `scale` sono proprietà a sé (non `transform`): si applicano
+       in ordine translate → scale, quindi la scalatura avviene attorno al
+       centro già centrato. */
+    translate: -50% -50%;
+    scale: 1.18;
+  }
+}
+
+/*
  * ─── FORM DI PRENOTAZIONE: ENTRATA ────────────────────────────────
  *
  * Due entrate diverse per due forme diverse, agganciate a un data-attribute
