@@ -332,9 +332,8 @@
     }
   },
   "Reviews": {
-    "eyebrow": "What people say",
-    "title": "In our guests' words",
-    "cta": "Read them all on Google",
+    "eyebrow": "Reviews",
+    "title": "What people say about us",
     "writeCta": "Been to see us? Tell us on Google",
     "cardRatingLabel": "Rated {rating} out of 5",
     "items": {

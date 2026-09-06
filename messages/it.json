@@ -332,9 +332,8 @@
     }
   },
   "Reviews": {
-    "eyebrow": "Dicono di noi",
-    "title": "Le parole dei nostri ospiti",
-    "cta": "Leggi tutte su Google",
+    "eyebrow": "Recensioni",
+    "title": "Cosa dicono di noi",
     "writeCta": "Sei stato da noi? Raccontalo su Google",
     "cardRatingLabel": "Valutazione {rating} su 5",
     "items": {

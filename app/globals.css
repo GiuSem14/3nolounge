@@ -26,6 +26,14 @@
    * Questo è lo stesso rosso portato in profondità finché non passa.
    */
   --color-danger: #a8331a;
+  /*
+   * ORO delle stelle nelle card recensione. NON è la sabbia
+   * (`--color-secondary`, #e0c9a6): quella su bianco pieno sta attorno a
+   * 1,6:1, e le stelle sono l'unica cosa che comunica il voto — sotto i 3:1
+   * che WCAG 1.4.11 chiede alla grafica portante non si possono lasciare.
+   * Questo è lo stesso oro portato in profondità finché passa.
+   */
+  --color-gold: #a8790a;
   --color-muted: #6b7d83;
   --color-border: #d9e2e5; /* grigio-azzurro tra background e muted */
   --color-surface-dark: #10222b; /* blu notte marino */

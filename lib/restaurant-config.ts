@@ -200,7 +200,7 @@ export const restaurantConfig: RestaurantConfig = {
      * prezzemolo sul tagliere blu (_C6A8016). ImageCarousel mostra i controlli.
      */
     /*
-     * Carosello "Lo chef" — 13 scatti dello shooting del 7 agosto 2026, in
+     * Carosello "Lo chef" — 12 scatti dello shooting del 7 agosto 2026, in
      * ordine di racconto: la cucina prima, il servizio serale in fondo.
      *
      * ⚠️ NON ci sono più i tre scatti di luglio (mani-lime-prezzemolo,
@@ -210,8 +210,10 @@ export const restaurantConfig: RestaurantConfig = {
      */
     chefImages: [
       // In cucina: preparazione e impiattamento.
-      {id: 'pentola-acciaio', src: '/images/chef/3no-chef-pentola-acciaio.webp'},
+      // `niccolo` apre il carosello: è la prima che si vede, e il carosello
+      // parte sempre dall'indice 0.
       {id: 'niccolo', src: '/images/chef/3no-chef-niccolo.webp'},
+      {id: 'pentola-acciaio', src: '/images/chef/3no-chef-pentola-acciaio.webp'},
       {id: 'niccolo-dettagli', src: '/images/chef/3no-chef-niccolo-dettagli.webp'},
       {id: 'impiatta-salmone-alto', src: '/images/chef/3no-chef-impiatta-salmone-alto.webp'},
       {id: 'impiatta-salsa', src: '/images/chef/3no-chef-impiatta-salsa.webp'},
@@ -472,8 +474,12 @@ export const restaurantConfig: RestaurantConfig = {
    * che porta DIRETTAMENTE alle recensioni e non alla scheda intera — stessa
    * forma di Al Fogher. Contiene lo stesso `map.placeId` qui sopra: se un
    * giorno il Place ID cambia (vedi la nota di riverifica), vanno aggiornati
-   * ENTRAMBI. Con l'URL valorizzato ReviewsBlock rende la CTA "Leggi tutte su
-   * Google" (il gate è `startsWith('https://')`).
+   * ENTRAMBI.
+   *
+   * ⚠️ OGGI NESSUNA PAGINA LO MOSTRA: la sezione recensioni ha un solo link a
+   * Google ed è quello di SCRITTURA. Il campo resta perché è obbligatorio nel
+   * contratto condiviso `ReviewsConfig` e perché è il posto dove sta scritto
+   * qual è la scheda — non perché ci sia un bottone che ci porta.
    *
    * NB: questo è l'URL per LEGGERE. Quello per SCRIVERE una recensione è un
    * altro (`https://g.page/r/.../review`) e vive in lib/qr-links.ts, dove è
