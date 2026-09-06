@@ -178,6 +178,10 @@
     "title": "Cocktail",
     "intro": "Il bancone lavora fino a tardi: classici fatti come si deve, qualche variazione con gli agrumi di qui.",
     "carouselRegion": "Il barman al lavoro",
+    "panelLabel": "La carta dei cocktail",
+    "openLabel": "Vedi i cocktail",
+    "closeLabel": "Nascondi i cocktail",
+    "allergens": "Per informazioni su allergeni e intolleranze, rivolgersi al barman.",
     "portraits": {
       "barman-ritratto": {
         "alt": "Il barman al bancone, fra le bottiglie"

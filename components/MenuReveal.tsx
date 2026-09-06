@@ -2,16 +2,23 @@
 
 import {useId, useState, type ReactNode} from 'react';
 
-/** Un piatto già pronto al rendering (nome + prezzo, qui '—'). */
+/** Una voce già pronta al rendering (nome + prezzo). */
 export interface MenuRevealDish {
   id: string;
   name: ReactNode;
   price: ReactNode;
 }
-/** Una portata già pronta al rendering. */
+/** Un gruppo di voci già pronto al rendering (una portata, una famiglia…). */
 export interface MenuRevealCourse {
   id: string;
-  label: ReactNode;
+  /**
+   * Intestazione del gruppo. OPZIONALE: senza, il gruppo si rende come elenco
+   * nudo, senza titolo né filetto. Serve a chi ha un elenco solo e nessun
+   * raggruppamento vero — la carta cocktail, finché i gruppi non li dà il
+   * cliente (vedi lib/cocktail-menu.ts). Un'intestazione inventata lì sopra
+   * darebbe un nome a una categoria che non esiste.
+   */
+  label?: ReactNode;
   dishes: readonly MenuRevealDish[];
 }
 
@@ -24,8 +31,13 @@ export interface MenuRevealProps {
    * `aria-labelledby` — senza, il pannello sarebbe una regione senza nome.
    */
   panelLabel: ReactNode;
-  /** Rimando alla natura provvisoria (mostrato dentro il menù aperto). */
-  provisional?: ReactNode;
+  /**
+   * Fine-stampa in fondo al pannello. Si chiamava `provisional` quando l'unico
+   * uso era la bozza della carta cibo; oggi la carta cocktail ci mette la nota
+   * sugli allergeni, che provvisoria non è — un obbligo di legge sotto un nome
+   * che dice "temporaneo" è un invito a cancellarlo.
+   */
+  footnote?: ReactNode;
   courses: readonly MenuRevealCourse[];
   openLabel: string;
   closeLabel: string;
@@ -50,11 +62,17 @@ export interface MenuRevealProps {
  * link: non manda da nessuna parte, apre la carta dov'è. Da lì viene il senso
  * dell'unione — dopo le foto si vuole il menù, e il menù è lì sotto.
  *
- * Contenuto: la carta segnaposto provvisoria (prezzi '—'), la stessa di prima.
+ * ── DUE CARTE, UN COMPONENTE ───────────────────────────────────────────────
+ *
+ * Lo usano la presentazione (carta CIBO: bozza segnaposto, prezzi '—') e la
+ * sezione Cocktail (carta COCKTAIL: nomi e prezzi reali, un gruppo unico senza
+ * intestazione). Non c'è niente di specifico del cibo qui dentro: riceve
+ * gruppi, voci, prezzi ed etichette già pronti, e la fascia in cui sta gli dà
+ * i colori. Il nome è rimasto quello del primo uso.
  */
 export function MenuReveal({
   panelLabel,
-  provisional,
+  footnote,
   courses,
   openLabel,
   closeLabel
@@ -87,7 +105,11 @@ export function MenuReveal({
         id={panelId}
         role="region"
         aria-labelledby={labelId}
-        className={`grid transition-all duration-500 ease-out ${
+        /* `w-full`: il pannello sta in contenitori `items-center` (qui e nella
+           sezione Cocktail), dove senza si stringerebbe sul contenuto invece di
+           prendere la colonna. Il pulsante sopra resta `inline-flex`, quindi
+           continua a centrarsi da sé. */
+        className={`grid w-full transition-all duration-500 ease-out ${
           open ? 'mt-14 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}
       >
@@ -108,17 +130,27 @@ export function MenuReveal({
             </p>
 
             {courses.map((course) => (
-              <section key={course.id} aria-labelledby={`${baseId}-${course.id}`}>
-                <div className="text-center">
-                  <h3
-                    id={`${baseId}-${course.id}`}
-                    className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm"
-                  >
-                    {course.label}
-                  </h3>
-                  <span className="bg-secondary mx-auto mt-4 block h-px w-10" aria-hidden="true" />
-                </div>
-                <ul className="mt-8 flex list-none flex-col gap-7 p-0">
+              /* `aria-labelledby` SOLO se il gruppo ha un'intestazione:
+                 puntare a un id che non viene reso lascerebbe la regione senza
+                 nome accessibile invece che senza etichetta, che è peggio. */
+              <section
+                key={course.id}
+                {...(course.label != null ? {'aria-labelledby': `${baseId}-${course.id}`} : {})}
+              >
+                {course.label != null ? (
+                  <div className="text-center">
+                    <h3
+                      id={`${baseId}-${course.id}`}
+                      className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm"
+                    >
+                      {course.label}
+                    </h3>
+                    <span className="bg-secondary mx-auto mt-4 block h-px w-10" aria-hidden="true" />
+                  </div>
+                ) : null}
+                <ul
+                  className={`flex list-none flex-col gap-7 p-0 ${course.label != null ? 'mt-8' : ''}`}
+                >
                   {course.dishes.map((dish) => (
                     <li key={dish.id}>
                       <div className="flex items-baseline gap-3">
@@ -139,9 +171,18 @@ export function MenuReveal({
               </section>
             ))}
 
-            {provisional != null ? (
-              <p className="font-body text-muted mx-auto max-w-md text-center text-sm italic leading-relaxed">
-                {provisional}
+            {/*
+              `text-foreground/75` e non `text-muted`: MISURATO, il muted di
+              pagina (#6b7d83 su #f7f9fa) sta a 4,07:1, sotto i 4,5:1 che AA
+              chiede a un testo di 14px. Qui sotto ci finisce la nota sugli
+              allergeni, che è un obbligo di legge: scriverla in un grigio che
+              non si legge è il modo di rispettarlo solo sulla carta. Ora 6,53.
+              (Il token globale resta com'è: cambiarlo tocca tutta l'app ed è
+              una decisione di sistema, non di questo pannello.)
+            */}
+            {footnote != null ? (
+              <p className="font-body text-foreground/75 mx-auto max-w-md text-center text-sm italic leading-relaxed">
+                {footnote}
               </p>
             ) : null}
           </div>

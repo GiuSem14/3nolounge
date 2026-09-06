@@ -178,6 +178,10 @@
     "title": "Cocktails",
     "intro": "The bar works late: classics made properly, and a few variations with citrus from here.",
     "carouselRegion": "The bartender at work",
+    "panelLabel": "The cocktail list",
+    "openLabel": "See the cocktails",
+    "closeLabel": "Hide the cocktails",
+    "allergens": "For information on allergens and intolerances, please ask our bartender.",
     "portraits": {
       "barman-ritratto": {
         "alt": "The bartender at the counter, among the bottles"

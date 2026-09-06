@@ -35,6 +35,19 @@ export interface CocktailSectionProps {
   carousel: ReactNode;
   /** Resa dei drink. Sostituibile per intero — vedi il commento sopra. */
   grid: ReactNode;
+  /**
+   * Pulsante "Vedi i cocktail" + carta che si apre sotto, iniettati come slot.
+   *
+   * Stesso schema della presentazione (`AboutSection.disclosure`) e per lo
+   * stesso motivo: il pannello ha uno stato e quindi è CLIENT, mentre questa
+   * sezione resta SERVER. È anche lo stesso componente — `MenuReveal` — perché
+   * la sua parte interattiva non ha mai saputo niente di cibo.
+   *
+   * Sta SOTTO le due colonne e non dentro una delle due: la carta riguarda
+   * tutta la sezione, e in mezza colonna 28 righe di nome e prezzo diventano
+   * una colonnina stretta accanto a un carosello.
+   */
+  disclosure?: ReactNode;
 }
 
 export function CocktailSection({
@@ -43,7 +56,8 @@ export function CocktailSection({
   title,
   intro,
   carousel,
-  grid
+  grid,
+  disclosure
 }: CocktailSectionProps) {
   const headingId = `${id}-title`;
 
@@ -73,6 +87,13 @@ export function CocktailSection({
           </div>
           <div className="lg:col-span-3">{grid}</div>
         </div>
+
+        {/* Pulsante centrato sotto le due colonne, con la carta che si apre
+            lì. `flex-col` e non solo `text-center`: il pannello che si apre è
+            un blocco, e centrarne il contenuto non lo centrerebbe. */}
+        {disclosure != null ? (
+          <div className="mt-12 flex flex-col items-center sm:mt-16">{disclosure}</div>
+        ) : null}
       </Container>
     </Section>
   );

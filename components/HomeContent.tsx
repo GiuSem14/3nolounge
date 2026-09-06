@@ -1,11 +1,12 @@
 import type {ReactNode} from 'react';
 import Image from 'next/image';
-import {useLocale, useTranslations} from 'next-intl';
+import {useFormatter, useLocale, useTranslations} from 'next-intl';
 import {type CarouselImageRef, SplitSection, type SplitSectionImage} from '@repo/ui';
 import {buildDirectionsUrl} from '@repo/ui';
 import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
+import {COCKTAILS} from '@/lib/cocktail-menu';
 import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {AboutSection} from '@/components/AboutSection';
 import {ContactSection} from '@/components/ContactSection';
@@ -103,6 +104,7 @@ export interface HomeContentProps {
 
 export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
   const locale = useLocale();
+  const format = useFormatter();
   const tHero = useTranslations('Hero');
   const tAbout = useTranslations('About');
   const tMenu = useTranslations('Menu');
@@ -251,6 +253,28 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
     (photo) => ({src: photo.image, alt: cocktailDrinkAlts[photo.id]?.alt ?? ''})
   );
 
+  /*
+   * CARTA COCKTAIL — nomi e prezzi REALI da lib/cocktail-menu.ts, prezzi
+   * formattati secondo la lingua ('10,00 €' / '€10.00') come fa /menu di
+   * Al Fogher. Niente i18n per i nomi: sono nomi propri.
+   *
+   * UN GRUPPO SOLO, senza intestazione. `MenuReveal` prende un elenco di
+   * GRUPPI, ma i gruppi veri della carta cocktail non li abbiamo — vanno
+   * chiesti al cliente — e l'ordine di oggi è per prezzo crescente, cioè
+   * provvisorio. Il dettaglio, e cosa fare quando arrivano, stanno nel commento
+   * in cima a lib/cocktail-menu.ts.
+   */
+  const cocktailCourses: MenuRevealCourse[] = [
+    {
+      id: 'cocktails',
+      dishes: COCKTAILS.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: format.number(item.price, {style: 'currency', currency: 'EUR'})
+      }))
+    }
+  ];
+
   // Mappa resa solo con un embed reale (https): finché il campo è assente non
   // si renderizza nulla.
   //
@@ -343,7 +367,7 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
           disclosure={
             <MenuReveal
               panelLabel={tMenuFood('eyebrow')}
-              provisional={tMenuFood('provisional')}
+              footnote={tMenuFood('provisional')}
               courses={foodCourses}
               openLabel={tMenuFood('openLabel')}
               closeLabel={tMenuFood('closeLabel')}
@@ -419,6 +443,22 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
             />
           }
           grid={<CocktailGrid photos={cocktailDrinks} />}
+          /*
+           * Stesso schema del menù cibo, e lo stesso componente: un pulsante
+           * che apre la carta lì sotto, non una pagina a parte. La nota sugli
+           * allergeni è in fondo al pannello ed è un RINVIO al personale, non
+           * un elenco: gli allergeni per bevanda non li abbiamo (vedi il
+           * commento in lib/cocktail-menu.ts).
+           */
+          disclosure={
+            <MenuReveal
+              panelLabel={tCocktail('panelLabel')}
+              footnote={tCocktail('allergens')}
+              courses={cocktailCourses}
+              openLabel={tCocktail('openLabel')}
+              closeLabel={tCocktail('closeLabel')}
+            />
+          }
         />
       ) : null}
 
