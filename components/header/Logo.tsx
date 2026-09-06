@@ -4,6 +4,7 @@ import Image from 'next/image';
 import {useTranslations} from 'next-intl';
 import {cn} from '@repo/ui';
 import {Link} from '@/i18n/navigation';
+import {useHomeHref} from '@/lib/home-href';
 
 /*
  * Marchio nell'header: lockup completo (lampada + wordmark), verticale, a
@@ -27,10 +28,16 @@ const LOCKUP = {w: 569.14, h: 901.8};
 
 export function Logo({className}: {className?: string}) {
   const t = useTranslations('Header');
+  /*
+   * NON `/` fisso: in anteprima quella è la landing di holding, cioè fuori
+   * dalla pagina che si sta guardando. La regola sta in lib/home-href.ts, non
+   * qui: non riguarda il marchio ma quale pagina faccia da home — vedi lì.
+   */
+  const home = useHomeHref();
 
   return (
     <Link
-      href="/"
+      href={home}
       aria-label={t('home')}
       className={cn(
         'group inline-flex items-center text-current',
