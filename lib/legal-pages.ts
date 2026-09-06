@@ -16,26 +16,33 @@
  *
  * ── COME SI USA ─────────────────────────────────────────────────────────────
  *
- * Due consumatori, e fanno cose opposte:
+ * Tre consumatori, e non fanno la stessa cosa:
  *  - il FORM di prenotazione rende il link all'informativa solo se la pagina
- *    esiste (stessa tecnica di `COOKIE_POLICY_EXISTS` in CookieBanner);
- *  - la GUARD (lib/config-checks.ts) FALLISCE finché non esiste, così il form
- *    con le allergie non può andare online senza informativa.
+ *    esiste;
+ *  - il FOOTER rende i due link legali, ognuno col proprio flag: possono
+ *    arrivare in momenti diversi, e chi arriva per primo compare da solo;
+ *  - la GUARD (lib/config-checks.ts) FALLISCE finché l'informativa non esiste,
+ *    così il form con le allergie non può andare online senza.
  *
- * Quando la pagina esisterà: portare la costante a `true`. La guard smette di
- * lamentarsi e il link compare, in un colpo solo.
+ * Quando le pagine esisteranno: portare le costanti a `true`. La guard smette
+ * di lamentarsi e i link compaiono, in un colpo solo.
  *
- * Tipizzata `boolean` e non lasciata al letterale `false` di proposito: così il
- * ramo con il <Link> resta codice vivo per TypeScript e per il linter, invece
- * di diventare un ramo morto che il prossimo passaggio è tentato di cancellare.
- * È la stessa ragione — e la stessa forma — di COOKIE_POLICY_EXISTS.
+ * Tipizzate `boolean` e non lasciate ai letterali `false` di proposito: così i
+ * rami con il <Link> restano codice vivo per TypeScript e per il linter, invece
+ * di diventare rami morti che il prossimo passaggio è tentato di cancellare.
  *
- * ⚠️ Quel gemello vive ancora dentro components/consent/CookieBanner.tsx.
- * Quando arriveranno le pagine legali, i due flag vanno a cadere insieme: se
- * invece uno dovesse sopravvivere all'altro, il posto giusto per entrambi è
- * questo file.
+ * ⚠️ `COOKIE_POLICY_EXISTS` VIVE QUI DA ORA. Stava dentro
+ * components/consent/CookieBanner.tsx, che era il suo unico lettore; da quando
+ * lo legge anche il footer, due copie della stessa verità avrebbero potuto
+ * divergere — ed è il caso previsto dal commento che stava proprio lì. Il
+ * banner ora la importa da questo file.
  */
 export const PRIVACY_POLICY_EXISTS: boolean = false;
 
 /** Percorso dell'informativa, quando esisterà. Locale aggiunto dal Link i18n. */
 export const PRIVACY_POLICY_PATH = '/privacy';
+
+export const COOKIE_POLICY_EXISTS: boolean = false;
+
+/** Percorso della cookie policy, quando esisterà. Locale dal Link i18n. */
+export const COOKIE_POLICY_PATH = '/cookie-policy';

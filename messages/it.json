@@ -351,22 +351,25 @@
   "Contact": {
     "eyebrow": "Contatti",
     "title": "Dove trovarci",
-    "intro": "Siamo dentro lo Zafran Boutique Hotel, a Donnalucata. Per un tavolo, meglio chiamare.",
-    "addressTitle": "Dove siamo",
+    "addressTitle": "Dove",
+    "venue": "dentro lo {venue}",
     "directions": "Come arrivare",
-    "hoursTitle": "Orari",
+    "hoursTitle": "Quando",
+    "everyDay": "Tutti i giorni",
+    "hoursNote": "Apericena e cena",
     "closed": "Chiuso",
-    "contactTitle": "Contatti",
+    "contactTitle": "Come",
     "call": "Chiama {phone}",
     "email": "Scrivici",
     "mapTitle": "Mappa — come raggiungere 3No"
   },
+  "Legal": {
+    "privacy": "Informativa privacy",
+    "cookiePolicy": "Cookie policy"
+  },
   "Footer": {
-    "brandLine": "Donnalucata — Zafran Boutique Hotel",
-    "tagline": "Il mare, in tavola.",
-    "contactTitle": "Contatti",
+    "hoursLine": "Tutti i giorni {hours}",
     "navTitle": "Naviga",
-    "socialTitle": "Seguici",
     "copyright": "© {year} 3No. Tutti i diritti riservati."
   },
   "Reservation": {

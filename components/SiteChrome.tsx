@@ -1,10 +1,19 @@
 import type {ReactNode} from 'react';
 import Image from 'next/image';
 import {getTranslations} from 'next-intl/server';
-import {getNavSections, isRouteHref, SiteFooter} from '@repo/ui';
+import {getNavSections, isRouteHref} from '@repo/ui';
+import {Link} from '@/i18n/navigation';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
+import {
+  COOKIE_POLICY_EXISTS,
+  COOKIE_POLICY_PATH,
+  PRIVACY_POLICY_EXISTS,
+  PRIVACY_POLICY_PATH
+} from '@/lib/legal-pages';
+import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {isSectionLive} from '@/lib/sections';
+import {FOOTER_LINK_CLASS, SiteFooter} from '@/components/SiteFooter';
 import {Header} from '@/components/header/Header';
 import {ConsentProvider} from '@/components/consent/ConsentProvider';
 import {CookieBanner} from '@/components/consent/CookieBanner';
@@ -24,8 +33,9 @@ import {ReservationModal} from '@/components/reservation/ReservationModal';
 export async function SiteChrome({locale, children}: {locale: string; children: ReactNode}) {
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
   const tNav = await getTranslations({locale, namespace: 'Nav'});
+  const tLegal = await getTranslations({locale, namespace: 'Legal'});
 
-  const {identity, address, social, email, legal} = restaurantConfig;
+  const {identity, address, email, legal, hours} = restaurantConfig;
 
   /*
    * Numero WhatsApp: UNICA fonte è il config. Prima qui c'era una costante
@@ -43,20 +53,58 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
   /*
    * Riga anagrafica legale del footer (ragione sociale · P.IVA · sede legale),
    * stessa forma di al-fogher/components/SiteShell.tsx.
-   *
-   * ⚠️ Si passa SOLO `legalInfo`, NON la prop `legal` di SiteFooter: quella è la
-   * barra di LINK a /privacy e /cookie-policy, che in 3No non esistono ancora.
-   * Passarla produrrebbe due link a pagine 404. Va aggiunta insieme alle pagine.
    */
   const legalInfo = legal
     ? `${legal.businessName} · P.IVA ${legal.vatNumber} · ${legal.registeredAddress}`
     : undefined;
 
+  /*
+   * LINK LEGALI: ognuno compare quando la SUA pagina esiste, non quando
+   * esistono entrambe. I due flag stanno in lib/legal-pages.ts e oggi sono
+   * `false` tutti e due, quindi l'elenco è vuoto e nella riga restano
+   * l'anagrafica e le preferenze cookie. Un link a una 404, in una barra
+   * legale, è peggio del link mancante: chi ci clicca sta cercando proprio
+   * quello.
+   *
+   * `Link` di next-intl e non un <a> con `/${locale}/…` scritto a mano: il
+   * prefisso lo mette lui, ed è l'unico modo perché resti giusto anche quando
+   * la strategia dei locale cambia. (Il footer condiviso usa <a> puri, ed è il
+   * motivo per cui Al Fogher se lo cuce a mano.)
+   */
+  const footerLegal = [
+    ...(PRIVACY_POLICY_EXISTS
+      ? [
+          <Link key="privacy" href={PRIVACY_POLICY_PATH} className={FOOTER_LINK_CLASS}>
+            {tLegal('privacy')}
+          </Link>
+        ]
+      : []),
+    ...(COOKIE_POLICY_EXISTS
+      ? [
+          <Link key="cookie" href={COOKIE_POLICY_PATH} className={FOOTER_LINK_CLASS}>
+            {tLegal('cookiePolicy')}
+          </Link>
+        ]
+      : [])
+  ];
+
+  /*
+   * Orario nella riga del footer: SOLO se la settimana è uniforme. Sette fasce
+   * diverse in una riga sola non ci stanno, e in quel caso l'orario resta nella
+   * scheda QUANDO dei Contatti, che è dove uno lo cerca.
+   */
+  const hoursSummary = summarizeOpeningHours(hours, locale);
+  const footerHours =
+    hoursSummary?.kind === 'everyDay'
+      ? tFooter('hoursLine', {hours: hoursSummary.hours})
+      : undefined;
+
   // Stesso filtro della nav dell'header: niente voci verso sezioni che in
   // pagina non esistono ancora (vedi lib/sections.ts).
-  // Le rotte ('/menu') andrebbero prefissate col locale — il footer usa <a>
-  // puri, non il Link i18n — mentre le ancore restano com'erano. Oggi 3No ha
-  // solo ancore, ma la regola è già qui per il giorno in cui avrà una pagina.
+  // Le rotte ('/menu') vanno prefissate col locale a mano — le voci di nav del
+  // footer sono <a> puri, perché per le ancore ('#menu') il Link i18n non
+  // servirebbe a niente — mentre le ancore restano com'erano. Oggi 3No ha solo
+  // ancore, ma la regola è già qui per il giorno in cui avrà una pagina.
   const footerNav = getNavSections(restaurantConfig)
     .filter((section) => isSectionLive(section.id))
     .map((section) => ({
@@ -64,9 +112,11 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
       label: tNav(section.id)
     }));
 
-  const footerSocial = social.instagram
-    ? [{href: social.instagram, label: 'Instagram', external: true}]
-    : [];
+  /*
+   * Instagram NON è più nel footer: sta nella scheda COME dei Contatti, accanto
+   * al telefono. Un solo canale social, in fondo alla pagina e da solo, era una
+   * colonna intera per una riga.
+   */
 
   return (
     /*
@@ -114,7 +164,7 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
          * commutare, il fondo è scuro e basta.
          * `identity.name` resta come alt: è il nome del brand.
          */
-        brandName={
+        brand={
           <Image
             src="/logo/3no-logo-chiaro.svg"
             alt={identity.name}
@@ -123,28 +173,26 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
             className="block h-20 w-auto"
           />
         }
-        // `formatLockupLine` darebbe solo 'Donnalucata' (3No non ha foundedYear):
-        // la riga completa con l'hotel è testo di presentazione e vive nell'i18n,
-        // come già fa PreLaunch.place.
-        brandLine={tFooter('brandLine')}
-        tagline={tFooter('tagline')}
-        contactTitle={tFooter('contactTitle')}
-        addressLines={[address.street, `${address.locality} (${address.region})`]}
+        nav={footerNav}
+        navLabel={tFooter('navTitle')}
+        /*
+         * Indirizzo su UNA riga, col trattone del config sostituito da una
+         * virgola: 'Via … 47 — Zafran Boutique Hotel' più 'Donnalucata (RG)'
+         * incollati porterebbero due trattoni nella stessa riga.
+         */
+        addressLine={`${address.street.replace(' — ', ', ')}, ${address.locality} (${address.region})`}
         phone={{
           href: `tel:${reservationConfig.location.phone.e164}`,
           label: reservationConfig.location.phone.display
         }}
         email={email ? {href: `mailto:${email}`, label: email} : undefined}
-        navTitle={tFooter('navTitle')}
-        nav={footerNav}
-        socialTitle={tFooter('socialTitle')}
-        social={footerSocial}
+        hoursLine={footerHours}
         /*
-         * Bottone "Preferenze cookie" nella barra legale. Va da solo, SENZA la
-         * prop `legal` (vedi il commento su `legalInfo` più sopra): `SiteFooter`
-         * rende la barra se c'è `legal` OPPURE `legalExtra`, quindi il bottone
-         * compare anche senza i link alle pagine legali, che ancora non esistono.
+         * Riga legale: i link alle pagine (oggi nessuno: vedi `footerLegal`) più
+         * il bottone "Preferenze cookie", che è uno slot e non un link perché
+         * esegue un'azione nella pagina invece di portare altrove.
          */
+        legal={footerLegal}
         legalExtra={<CookiePreferencesButton />}
         legalInfo={legalInfo}
         copyright={tFooter('copyright', {year: String(new Date().getFullYear())})}

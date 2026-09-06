@@ -3,6 +3,7 @@
 import {useEffect, useId, useRef} from 'react';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
+import {COOKIE_POLICY_EXISTS, COOKIE_POLICY_PATH} from '@/lib/legal-pages';
 import {useConsent, useConsentPanelRequestedByUser} from './ConsentProvider';
 
 /**
@@ -40,17 +41,10 @@ import {useConsent, useConsentPanelRequestedByUser} from './ConsentProvider';
  * il link che deve funzionare. Il testo i18n `Consent.policyLink` è già
  * tradotto e resta pronto.
  *
- * Quando la pagina esisterà: portare questa costante a `true`, e togliere sia
- * lei sia questo commento. Oggi il banner non è comunque servito (preLaunch
- * tiene spento SiteChrome), ma la costante evita che il link rotto compaia al
- * primo abbassamento del flag, che è esattamente il momento in cui nessuno lo
- * ricontrollerebbe.
- *
- * Tipizzata `boolean` e non lasciata al letterale `false` di proposito: così il
- * ramo con il <Link> resta codice vivo per TypeScript e per il linter, invece
- * di diventare un ramo morto che il prossimo passaggio è tentato di cancellare.
+ * Il flag NON sta più qui: vive in lib/legal-pages.ts accanto al gemello
+ * PRIVACY_POLICY_EXISTS, da quando lo legge anche il footer. Due lettori, una
+ * sola verità — è il caso che il commento di quel file prevedeva.
  */
-const COOKIE_POLICY_EXISTS: boolean = false;
 
 export function CookieBanner() {
   const t = useTranslations('Consent');
@@ -101,7 +95,7 @@ export function CookieBanner() {
               <>
                 {' '}
                 <Link
-                  href="/cookie-policy"
+                  href={COOKIE_POLICY_PATH}
                   className="text-background focus-visible:ring-accent focus-visible:ring-offset-surface-dark rounded-sm underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
                 >
                   {t('policyLink')}

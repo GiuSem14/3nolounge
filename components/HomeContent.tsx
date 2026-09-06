@@ -1,18 +1,14 @@
 import type {ReactNode} from 'react';
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
-import {
-  type CarouselImageRef,
-  ContactSection,
-  formatWeekHours,
-  SplitSection,
-  type SplitSectionImage
-} from '@repo/ui';
+import {type CarouselImageRef, SplitSection, type SplitSectionImage} from '@repo/ui';
 import {buildDirectionsUrl} from '@repo/ui';
 import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
+import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {AboutSection} from '@/components/AboutSection';
+import {ContactSection} from '@/components/ContactSection';
 import {CocktailGrid, type CocktailGridPhoto} from '@/components/CocktailGrid';
 import {CocktailSection} from '@/components/CocktailSection';
 import {ConsentGatedMap} from '@/components/consent/ConsentGatedMap';
@@ -165,17 +161,42 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
 
   // ——— Contatti: solo i dati reali, il resto resta spento ————————————————
 
-  const contactAddressLines = [address.street, `${address.locality} (${address.region})`];
-  // Orari non ancora dichiarati (config.hours vuoto) ⇒ lista vuota, e
-  // ContactSection salta l'intera colonna: sette righe "Chiuso" sarebbero
-  // un'informazione falsa, non un dato mancante.
-  const contactHoursRows =
-    Object.keys(hours).length > 0
-      ? formatWeekHours(hours, locale).map((row) => ({
-          label: row.label,
-          value: row.ranges.length > 0 ? row.ranges.join(', ') : undefined
-        }))
-      : [];
+  /*
+   * INDIRIZZO E STRUTTURA, da un campo solo. `address.street` ricopia il Google
+   * Business Profile alla lettera — 'Via Luigi Pirandello 47 — Zafran Boutique
+   * Hotel' — perché è la forma che vuole il JSON-LD, dove `streetAddress` è una
+   * stringa sola. Nella scheda DOVE le due cose stanno su righe diverse, e la
+   * seconda prende la preposizione dall'i18n ("dentro lo …" / "inside the …").
+   *
+   * Lo SPACCHETTAMENTO si fa qui, sul trattone, e non duplicando l'indirizzo in
+   * un secondo campo: due copie dello stesso dato divergono, e su questo config
+   * è già successo col link "come arrivare" (vedi il commento di `map`).
+   * Se il trattone non c'è, la riga resta intera e la struttura non si nomina —
+   * mai inventata.
+   */
+  const [streetLine, venueName] = address.street.split(' — ');
+  const contactAddressLines = [streetLine, `${address.locality} (${address.region})`];
+  const contactVenue = venueName ? tContact('venue', {venue: venueName}) : undefined;
+
+  /*
+   * Orari riassunti quando la settimana è uniforme (vedi lib/opening-hours.ts).
+   * Oggi 3No è aperto tutti i giorni con lo stesso turno ⇒ una riga sola.
+   */
+  const hoursSummary = summarizeOpeningHours(hours, locale);
+  const contactWhen =
+    hoursSummary == null
+      ? undefined
+      : {
+          label: tContact('hoursTitle'),
+          days:
+            hoursSummary.kind === 'everyDay'
+              ? [{label: tContact('everyDay'), hours: hoursSummary.hours}]
+              : hoursSummary.days.map((day) => ({
+                  label: day.label,
+                  hours: day.hours ?? tContact('closed')
+                })),
+          note: tContact('hoursNote')
+        };
   // Derivato: 3No non ha ancora `geo`, quindi ricade sul link esplicito del
   // config. Quando le coordinate arriveranno, il link si aggiornerà da sé —
   // senza la doppia copia che ha già fatto danni su Al Fogher.
@@ -186,6 +207,17 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
   const contactEmail = restaurantConfig.email
     ? {href: `mailto:${restaurantConfig.email}`, label: tContact('email')}
     : undefined;
+  /*
+   * Instagram nella scheda COME. L'handle è DERIVATO dall'URL del config, non
+   * riscritto accanto: '@3no.lounge' e il link non possono puntare a due
+   * profili diversi. Reso solo se il profilo c'è.
+   */
+  const instagramUrl = restaurantConfig.social?.instagram;
+  const instagramHandle = instagramUrl?.replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '');
+  const contactInstagram =
+    instagramUrl && instagramHandle
+      ? {href: instagramUrl, label: `Instagram @${instagramHandle}`}
+      : undefined;
   /*
    * "La sala": il config porta src + `moment`, l'i18n gli alt. Il RAGGRUPPAMENTO
    * si fa qui e non nella sezione, che riceve due liste già pronte: così
@@ -401,25 +433,29 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
           parametrico il fondo in ReviewsSection (tocca anche Al Fogher). */}
       <ReviewsBlock id={domIdOf('reviews')} />
 
-      {/* Contatti: indirizzo e telefono reali. Chiude la pagina sulla sabbia più
-          calda; sotto, l'onda porta al footer scuro (vedi SiteChrome). */}
+      {/* Contatti: indirizzo, orari e telefono reali, in tre schede sulla fascia
+          teal. Chiude la pagina; sotto, l'onda porta al footer scuro (vedi
+          SiteChrome). La sezione è d'app (components/ContactSection.tsx): la
+          fascia e i suoi colori arrivano da questo wrapper, non da lei. */}
       <div data-band="contatti">
         <ContactSection
           id={domIdOf('contact')}
           eyebrow={tContact('eyebrow')}
           title={tContact('title')}
-          intro={tContact('intro')}
-          align="center"
-          addressTitle={tContact('addressTitle')}
-          addressLines={contactAddressLines}
-          directions={contactDirections}
-          hoursTitle={tContact('hoursTitle')}
-          hoursRows={contactHoursRows}
-          closedLabel={tContact('closed')}
-          contactTitle={tContact('contactTitle')}
-          phoneLocation={reservationConfig.location}
-          callLabel={tContact('call', {phone: reservationConfig.location.phone.display})}
-          email={contactEmail}
+          where={{
+            label: tContact('addressTitle'),
+            lines: contactAddressLines,
+            venue: contactVenue,
+            directions: contactDirections
+          }}
+          when={contactWhen}
+          how={{
+            label: tContact('contactTitle'),
+            phoneLocation: reservationConfig.location,
+            callLabel: tContact('call', {phone: reservationConfig.location.phone.display}),
+            email: contactEmail,
+            instagram: contactInstagram
+          }}
           map={
             contactMapEmbedUrl ? (
               <ConsentGatedMap embedUrl={contactMapEmbedUrl} title={tContact('mapTitle')} />
