@@ -196,28 +196,20 @@ body {
 }
 
 /*
- * ─── HERO: IL POSTER STA DOVE STA IL VIDEO ──────────────────────────
+ * ─── HERO: IL FERMO IMMAGINE STA DOVE STAREBBE IL VIDEO ────────────────
  *
- * IL PROBLEMA. Poster e video non hanno lo stesso rapporto: il video è
- * 720×1280 (9:16 = 0,5625), il poster 1600×2400 (2:3 = 0,6667). Con lo stesso
- * `object-contain` nello stesso riquadro sono entrambi limitati dall'ALTEZZA,
- * quindi dipingono alla stessa altezza ma il poster — che ha il rapporto più
- * largo — dipinge più largo. Il video gli sta sopra e non lo copre ai lati:
- * restavano due strisce di poster visibili in permanenza, non solo all'avvio.
- * Misurate: 17,9px per lato a 1280×900, 61,4px a 1920×1000. Crescono con la
- * finestra, perché a 1280 l'eccedenza del poster viene tagliata dalla colonna
- * mentre a 1920 ci sta tutta dentro.
+ * All'apertura l'hero NON mostra nessuna immagine ferma: si vede il teal della
+ * colonna, poi il video. Questo riquadro serve ai due casi in cui il video non
+ * arriverà mai — `prefers-reduced-motion` e video fallito — dove al suo posto
+ * torna la foto (vedi HeroVideoMedia, `showStill`).
  *
- * LA CORREZIONE. Il poster non usa più `object-contain`: viene confinato nel
- * riquadro 9:16 dove cade il video, e lo riempie con `object-cover`. Sotto c'è
- * ancora tutta la foto, ma ritagliata ai lati invece che rimpicciolita — quindi
- * i due strati coincidono e non c'è più niente che affiori.
- *
- * ⚠️ IL POSTER NON SI PUÒ TOGLIERE, ed è il motivo per cui si fa così invece di
- * nasconderlo: è l'immagine LCP dell'hero ed è il ripiego in DUE casi in cui il
- * video non c'è — `prefers-reduced-motion` (il <video> non viene montato) e
- * video fallito (viene smontato). In entrambi resta lui, nella stessa cornice
- * in cui sarebbe stato il video: nessuno scarto fra i tre casi.
+ * PERCHÉ UN RIQUADRO E NON `object-contain` COME IL VIDEO. I due file non hanno
+ * lo stesso rapporto: video 720×1280 (9:16 = 0,5625), foto 1600×2400
+ * (2:3 = 0,6667). Con `contain` sono entrambi limitati dall'altezza e la foto,
+ * più larga di rapporto, dipinge più larga: il ripiego occuperebbe una fetta
+ * diversa da quella del video, e passando da un caso all'altro la mezza-colonna
+ * cambierebbe misura. Confinata qui, la foto sta ESATTAMENTE dove sarebbe il
+ * video, e i tre casi hanno la stessa geometria.
  *
  * PERCHÉ `cqh`/`cqw` E NON `vh`/`vw`. Servono le misure della COLONNA, non
  * della finestra. Sono quasi la stessa cosa — la colonna è metà viewport per
@@ -232,9 +224,9 @@ body {
  * basta `height: 100%`.
  *
  * `scale: 1.18` ripete lo scale del video. Le due scalature hanno lo stesso
- * centro — quello della colonna — quindi restano sovrapposte.
+ * centro — quello della colonna — quindi il ripiego cade dove cadeva il video.
  */
-[data-hero-poster] {
+[data-hero-still] {
   position: absolute;
   inset: 0;
 }
@@ -245,7 +237,7 @@ body {
     container-type: size;
   }
 
-  [data-hero-poster] {
+  [data-hero-still] {
     inset: auto;
     top: 50%;
     left: 50%;

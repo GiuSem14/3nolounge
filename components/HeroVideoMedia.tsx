@@ -27,33 +27,42 @@ export interface HeroVideoMediaProps {
  *   (clip dell'`overflow-hidden` del contenitore). Scala uniforme ⇒ NIENTE
  *   deformazione; `object-center` tiene il taglio simmetrico.
  *
- * ⚠️ IL POSTER NON SEGUE PIÙ QUESTE STESSE CLASSI. Le seguiva, e sbordava: i
- * due file hanno rapporti diversi (video 9:16, poster 2:3) e in `contain` alla
- * stessa altezza il poster dipinge più largo. Ora vive in un riquadro 9:16
- * calcolato in globals.css (`[data-hero-poster]`) che coincide col video.
- * Cambiare il fit del video QUI senza aggiornare quella regola là li fa
- * divergere di nuovo: sono due metà della stessa decisione.
+ * ⚠️ IL FERMO IMMAGINE NON SEGUE QUESTE CLASSI, ma un riquadro 9:16 definito
+ * in globals.css (`[data-hero-still]`). I due file hanno rapporti diversi —
+ * video 720×1280 (9:16), foto 1600×2400 (2:3) — e con lo stesso `contain` la
+ * foto dipingerebbe più larga del video. Cambiare il fit del video QUI senza
+ * aggiornare quella regola là li fa divergere: sono due metà della stessa cosa.
  *
- * ── DUE LIVELLI, non uno che sostituisce l'altro ───────────────────────────
+ * ── UNO SOLO ALLA VOLTA ───────────────────────────────────────
  *
- * Il poster è SEMPRE nel markup, come strato di base; il video gli sta SOPRA e
- * compare solo quando sta davvero riproducendo (`onPlaying`).
+ * Video e fermo immagine non convivono mai: o l'uno o l'altro, e per un tratto
+ * né l'uno né l'altro.
  *
- * Prima era un aut-aut — o il poster o il video — e produceva il lampo: al primo
- * paint usciva il poster, poi il video lo SOSTITUIVA e restava a sua volta
- * fermo sul proprio attributo `poster` finché non aveva buffer, poi saltava al
- * primo fotogramma. Due stacchi visibili, circa un secondo.
+ * PRIMA la foto stava SEMPRE sotto, come strato di base, e il video le sfumava
+ * sopra. Serviva a coprire il buco iniziale, ma il buco lo riempiva con la cosa
+ * sbagliata: quella foto e il primo fotogramma del video sono DUE SCATTI
+ * DIVERSI — piatto di gamberi in primo piano contro campo lungo sul mare, media
+ * dei colori rgb(191,176,164) contro rgb(120,138,137), 1,72 volte più scuro.
+ * La dissolvenza fra i due non si leggeva come un caricamento ma come uno
+ * stacco di montaggio, e nessuna durata di fade poteva nasconderlo.
  *
- * Ora il poster non se ne va mai: resta sotto e viene semplicemente coperto.
- * L'attributo `poster` sul <video> è stato TOLTO — con l'immagine sotto sarebbe
- * un doppione, e per giunta costoso: il browser lo scaricherebbe come file
- * grezzo, saltando l'ottimizzazione di next/image che serve la stessa foto
- * all'altro strato.
+ * Ora l'apertura non ha nessuna immagine ferma: si vede il fondo teal della
+ * colonna finché il video non riproduce davvero, e poi il video. Il teal è il
+ * colore della metà accanto, quindi l'hero resta un blocco solo invece di
+ * mostrare una foto che verrà sostituita.
  *
  * Cosa si vede nei tre casi:
- *   video ok        → poster subito (LCP), poi il video sfuma sopra: nessun buco
- *   reduced-motion  → il <video> non viene montato: resta il poster
- *   video fallito   → il <video> viene smontato: torna il poster
+ *   video ok        → teal, poi il video sfuma sopra (nessuna foto, mai)
+ *   reduced-motion  → il <video> non viene montato: resta la FOTO, ferma
+ *   video fallito   → il <video> viene smontato: torna la FOTO, ferma
+ *
+ * La foto resta nei due casi permanenti perché là non stona con niente — non
+ * c'è nessun video con cui confrontarla — e mezzo hero vuoto per sempre sarebbe
+ * stato peggio, per giunta proprio per chi ha chiesto meno movimento.
+ *
+ * L'attributo `poster` sul <video> resta TOLTO: farebbe scaricare la stessa
+ * foto una seconda volta, grezza, saltando next/image — e la rimetterebbe
+ * proprio nell'istante in cui non deve esserci.
  *
  * ── AUTOPLAY SU iOS ────────────────────────────────────────────────────────
  *
@@ -82,8 +91,18 @@ export interface HeroVideoMediaProps {
 const FIT = 'object-cover object-center lg:object-contain lg:scale-[1.18]';
 
 export function HeroVideoMedia({poster, alt, sources}: HeroVideoMediaProps) {
-  // Primo render (server e client): solo poster. È l'immagine LCP.
-  const [motionOk, setMotionOk] = useState(false);
+  /*
+   * TRE valori, non due, e la differenza è tutto il punto:
+   *   null  = non lo sappiamo ancora (server e primo paint) → non si mostra NULLA
+   *   true  = si può animare → video
+   *   false = movimento ridotto → fermo immagine
+   *
+   * Con un booleano che parte da `false` il fermo immagine sarebbe comparso su
+   * OGNI apertura, per la frazione di secondo prima che l'effetto giri: cioè
+   * esattamente l'immagine ferma che qui non si vuole vedere. Il terzo stato la
+   * toglie di mezzo senza rinunciare al ripiego.
+   */
+  const [motionOk, setMotionOk] = useState<boolean | null>(null);
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -121,42 +140,53 @@ export function HeroVideoMedia({poster, alt, sources}: HeroVideoMediaProps) {
     if (started != null) started.catch(() => setFailed(true));
   }, []);
 
-  const showVideo = motionOk && !failed;
+  /*
+   * Video quando si può animare e non è fallito. Fermo immagine SOLO nei due
+   * casi in cui il video non arriverà mai: movimento ridotto, o errore. Con
+   * `motionOk` ancora `null`, o mentre il video carica, non si rende né l'uno né
+   * l'altro: resta il teal della colonna.
+   */
+  const showVideo = motionOk === true && !failed;
+  const showStill = motionOk === false || failed;
 
   return (
     /*
      * Il contenitore è QUI e non in HeroSplit perché è il container query di
-     * `[data-hero-poster]`: la CSS in globals.css misura questo riquadro per
-     * calcolare dove cade il video. Tenendoli insieme, chi tocca l'uno vede
+     * `[data-hero-still]`: la CSS in globals.css misura questo riquadro per
+     * calcolare dove cadrebbe il video. Tenendoli insieme, chi tocca l'uno vede
      * l'altro.
      */
     <div data-hero-media className="absolute inset-0">
       {/*
-        POSTER, confinato nel RIQUADRO DEL VIDEO.
-        Sotto lg copre tutto (come il video, che lì è in `cover`); da lg in su
-        è il più grande riquadro 9:16 che entra nella colonna, centrato e
-        scalato 1,18 — cioè ESATTAMENTE dove `object-contain` mette il video.
-        La geometria sta in globals.css: vedi `[data-hero-poster]` e il perché.
+        FERMO IMMAGINE, e SOLO quando il video non arriverà.
+        All'apertura non c'è: si vede il teal della colonna finché il video non
+        parte, e poi il video. Un'immagine ferma al posto suo, anche solo per un
+        istante, è ciò che si notava — questa foto e il primo fotogramma del
+        video sono due scatti diversi (piatto in primo piano contro campo lungo
+        sul mare, 1,72 volte più scuro), quindi la dissolvenza fra i due si
+        leggeva come uno stacco di montaggio, non come un caricamento.
 
-        Prima il poster usava lo stesso `FIT` del video, ma i due file non
-        hanno lo stesso rapporto — video 720×1280 (9:16), poster 1600×2400
-        (2:3) — e in `contain` alla stessa altezza il più largo sborda. Si
-        vedevano due strisce di poster ai lati del video, in permanenza:
-        misurate 17,9px per lato a 1280 e 61,4px a 1920.
+        Nei due casi in cui il video NON arriva mai — movimento ridotto, video
+        fallito — la foto torna, e lì non stona con niente perché non c'è
+        nessun video con cui confrontarla. Mezzo hero vuoto per sempre sarebbe
+        stato peggio, e proprio per chi ha chiesto meno movimento.
 
-        `object-cover` DENTRO il riquadro: è ciò che porta il 2:3 a 9:16,
-        ritagliando ai lati invece di aggiungere bande.
+        `loading="eager"` e non `priority`: questo nodo esiste solo DOPO
+        l'idratazione, quindi un preload nell'head arriverebbe comunque tardi.
+        Eager basta a non farlo trattare come immagine sotto la piega.
       */}
-      <span data-hero-poster>
-        <Image
-          src={poster}
-          alt={alt}
-          fill
-          priority
-          sizes="(min-width: 1024px) 60vw, 100vw"
-          className="object-cover object-center"
-        />
-      </span>
+      {showStill ? (
+        <span data-hero-still>
+          <Image
+            src={poster}
+            alt={alt}
+            fill
+            loading="eager"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            className="object-cover object-center"
+          />
+        </span>
+      ) : null}
 
       {showVideo ? (
         <video
