@@ -50,7 +50,7 @@
     "goToImage": "Go to photo {n}"
   },
   "Hero": {
-    "imageAlt": "A plate of raw red prawns held above the water's edge, backlit against the sea at Donnalucata.",
+    "imageAlt": "Salmon crudo with caviar and flowers, served on ice.",
     "claim": "The sea, on the table",
     "locationLine": "Donnalucata — Zafran Boutique Hotel",
     "tagline": "Seafood cooking a few steps from the beach, with the same family welcome.",
@@ -84,9 +84,6 @@
       },
       "salmone-marinato": {
         "alt": "Slices of marinated salmon fanned out, with drops of green sauce and citrus."
-      },
-      "gamberi-rossi-acqua": {
-        "alt": "A plate of red prawns held above the water's edge, backlit against the sea."
       },
       "pesce-pomodorini-padella": {
         "alt": "Pieces of fish with cherry tomatoes and basil in a pan, seen from above."
@@ -282,15 +279,6 @@
       "He works with local fishermen and with inland vegetable gardens: what gets cooked is decided in the morning, once you see what has come in."
     ],
     "images": {
-      "niccolo-pomodorini": {
-        "alt": "Niccolò Treno in a white 3No polo shirt slicing cherry tomatoes at the kitchen bench, among bowls of vegetables and basil."
-      },
-      "niccolo-impiatta-salmone": {
-        "alt": "Niccolò Treno plating a slice of marinated salmon at the steel bench, with a brushstroke of sauce."
-      },
-      "mani-lime-prezzemolo": {
-        "alt": "Gloved hands cleaning a whole fish on a blue cutting board, with chopped parsley and half a lime in the foreground."
-      }
     }
   },
   "Story": {

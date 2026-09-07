@@ -50,7 +50,7 @@
     "goToImage": "Vai alla foto {n}"
   },
   "Hero": {
-    "imageAlt": "Un piatto di gamberi rossi crudi tenuto sopra il pelo dell'acqua, controluce sul mare di Donnalucata.",
+    "imageAlt": "Crudo di salmone con caviale e fiori, servito sul ghiaccio.",
     "claim": "Il mare, in tavola",
     "locationLine": "Donnalucata — Zafran Boutique Hotel",
     "tagline": "Cucina di mare a due passi dalla spiaggia, con la stessa ospitalità di famiglia.",
@@ -84,9 +84,6 @@
       },
       "salmone-marinato": {
         "alt": "Scaloppe di salmone marinato disposte a ventaglio, con gocce di salsa verde e agrumi."
-      },
-      "gamberi-rossi-acqua": {
-        "alt": "Un piatto di gamberi rossi tenuto sopra il pelo dell'acqua, controluce sul mare."
       },
       "pesce-pomodorini-padella": {
         "alt": "Tranci di pesce con pomodorini e basilico in una padella, visti dall'alto."
@@ -282,15 +279,6 @@
       "Lavora con i pescatori del posto e con gli orti dell'entroterra: quello che si cucina si decide la mattina, quando si vede cosa è arrivato."
     ],
     "images": {
-      "niccolo-pomodorini": {
-        "alt": "Niccolò Treno in polo bianca 3No taglia pomodorini al banco della cucina, tra ciotole di verdure e basilico."
-      },
-      "niccolo-impiatta-salmone": {
-        "alt": "Niccolò Treno impiatta una scaloppa di salmone marinato al banco d'acciaio, con una pennellata di salsa."
-      },
-      "mani-lime-prezzemolo": {
-        "alt": "Mani con guanti neri puliscono un pesce intero su un tagliere blu, con prezzemolo tritato e mezzo lime in primo piano."
-      }
     }
   },
   "Story": {

@@ -183,8 +183,25 @@ export const restaurantConfig: RestaurantConfig = {
    * (Chef.images.<id>.alt, Story.gallery.<id>.alt, ecc.).
    */
   assets: {
-    // Hero: piatto di gamberi rossi controluce sul pelo dell'acqua.
-    heroImage: '/images/hero/3no-hero-piatto-gamberi-sul-mare.webp',
+    /*
+     * Hero: crudo di salmone con caviale, sul ghiaccio.
+     *
+     * ⚠️ È UNA FOTO DELLA CARTELLA `menu`, ed è la stessa che sta nel mosaico
+     * "Le nostre creazioni" (`menu.gallery` → `crudo-salmone-caviale`). Non è
+     * una svista: la cartella `public/images/hero` è stata cancellata insieme
+     * al suo unico file, e questa è la sostituta scelta.
+     *
+     * DOVE FINISCE, e perché la doppia comparsa non si vede:
+     *  - `image` del JSON-LD (app/[locale]/layout.tsx), che non è visuale;
+     *  - RIPIEGO dell'hero (HeroVideoMedia → `poster`), che compare SOLO nei
+     *    due casi in cui il video non arriva mai: `prefers-reduced-motion` e
+     *    video fallito. Nel caso normale l'hero non mostra nessuna immagine.
+     * Quindi la stessa foto due volte nella stessa pagina capita solo in quei
+     * due casi — non nella visita ordinaria.
+     *
+     * NB: `openGraph.images` NON passa di qui (usa /images/og/3no-og.png).
+     */
+    heroImage: '/images/menu/3no-menu-crudo-salmone-caviale.webp',
     // Richiesta dal tipo RestaurantAssets ma NON letta da 3No: la sezione
     // "La cucina" prende le sue foto da `story.feature`/`story.strip`. Puntata
     // alla verticale della sezione per non lasciare un percorso inesistente.
@@ -194,19 +211,25 @@ export const restaurantConfig: RestaurantConfig = {
     // della storia per non lasciare un percorso inesistente nel config.
     familyImage: '/images/story/3no-story-piatto-salmone-cucina.webp',
     /*
-     * Carosello "Lo chef" (Niccolò Treno). Tre scatti, in ordine di visione:
-     * prima Niccolò al banco coi pomodorini (_C6A8141), poi mentre impiatta il
-     * salmone (_C6A7649), infine le mani che puliscono il pesce col lime e il
-     * prezzemolo sul tagliere blu (_C6A8016). ImageCarousel mostra i controlli.
-     */
-    /*
      * Carosello "Lo chef" — 12 scatti dello shooting del 7 agosto 2026, in
      * ordine di racconto: la cucina prima, il servizio serale in fondo.
      *
+     * (Qui sopra stava un secondo commento che descriveva un carosello di TRE
+     * scatti di luglio, coi codici di scatto _C6A8141/_C6A7649/_C6A8016. Era
+     * rimasto da una versione precedente e descriveva un elenco che non esiste
+     * più: due commenti sullo stesso array che dicevano cose diverse.)
+     *
      * ⚠️ NON ci sono più i tre scatti di luglio (mani-lime-prezzemolo,
-     * niccolo-impiatta-salmone, niccolo-pomodorini). I loro .webp restano in
-     * public/images/chef: due li usa ancora la sezione "La cucina" (story), il
-     * terzo è orfano — vedi la nota in fondo al file.
+     * niccolo-impiatta-salmone, niccolo-pomodorini). NESSUNO DEI TRE è usato
+     * da qualche altra parte: "La cucina" (`story.gallery`) prende le sue foto
+     * da public/images/story, non da qui. Due dei .webp restano in
+     * public/images/chef come riserva — `niccolo-pomodorini` e
+     * `niccolo-impiatta-salmone` — mentre di `mani-lime-prezzemolo` il file
+     * non c'è più.
+     *
+     * (Il vecchio testo diceva che due li usava ancora "La cucina" e rimandava
+     * a "la nota in fondo al file": entrambe false, e la nota non è mai
+     * esistita. Verificato scandagliando tutti i riferimenti.)
      */
     chefImages: [
       // In cucina: preparazione e impiattamento.
@@ -254,10 +277,17 @@ export const restaurantConfig: RestaurantConfig = {
      *
      * Da nove a dodici: aggiunti quattro scatti dello shooting di agosto
      * (crudo-salmone-caviale, crudo-agrumi, spaghetti-pomodoro, tiramisu) e
-     * TOLTO `gamberi-rossi-acqua`, che era lo stesso identico scatto dell'hero
-     * (`assets.heroImage`, verificato per hash): la stessa foto due volte nella
-     * stessa pagina si legge come una svista, non come un richiamo. Il .webp
-     * resta in public/images/menu, non è più referenziato da qui.
+     * TOLTO `gamberi-rossi-acqua`, che era lo stesso scatto dell'hero di
+     * allora: la stessa foto due volte nella stessa pagina si legge come una
+     * svista, non come un richiamo. Il .webp resta in public/images/menu come
+     * riserva, non è più referenziato da qui.
+     *
+     * ⚠️ QUELL'HERO NON C'È PIÙ. La foto dei gamberi è stata cancellata con
+     * tutta la cartella public/images/hero, e `assets.heroImage` punta ora a
+     * `crudo-salmone-caviale`, cioè a una foto DI QUESTO ELENCO. La regola di
+     * sopra non è stata abbandonata: quella foto nell'hero compare solo nei due
+     * casi di ripiego (movimento ridotto, video fallito), mai nella visita
+     * ordinaria — vedi il commento su `heroImage`.
      *
      * Dodici e non tredici perché il mosaico è a 2 colonne su mobile e 3 da sm:
      * dodici chiude entrambe le griglie senza lasciare una colonna corta.
