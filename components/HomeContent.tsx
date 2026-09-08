@@ -7,6 +7,7 @@ import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {COCKTAILS} from '@/lib/cocktail-menu';
+import {groupByProducer, WINE_SECTIONS} from '@/lib/wine-list';
 import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {AboutSection} from '@/components/AboutSection';
 import {ContactSection} from '@/components/ContactSection';
@@ -115,6 +116,7 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
   const tCarousel = useTranslations('Carousel');
   const tSala = useTranslations('Sala');
   const tCocktail = useTranslations('Cocktail');
+  const tWine = useTranslations('Wine');
 
   const {assets, identity, address, map, hours, menu} = restaurantConfig;
 
@@ -275,6 +277,35 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
     }
   ];
 
+  /*
+   * CARTA DEI VINI — tre sezioni dal dato d'app, i vini raggruppati per
+   * PRODUTTORE dentro ciascuna. Il raggruppamento arriva già calcolato da
+   * `groupByProducer`: qui si appiattisce, marcando la PRIMA voce di ogni
+   * gruppo con `groupLabel`. È il componente a rendere l'intestazione quando
+   * cambia, così l'elenco resta piatto e l'ordine resta quello del dato.
+   *
+   * Due prezzi per riga: bottiglia e calice. Il calice può mancare — il Pinot
+   * Nero non si serve così — e in quel caso la riga non lo rende affatto.
+   * Il prefisso 'cal.' viene dall'i18n: due numeri nudi accanto non direbbero
+   * quale sia quale.
+   */
+  const wineCourses: MenuRevealCourse[] = WINE_SECTIONS.map((section) => ({
+    id: section.id,
+    label: tWine(`sections.${section.id}`),
+    dishes: groupByProducer(section.wines).flatMap((group) =>
+      group.wines.map((wine, index) => ({
+        id: wine.id,
+        name: wine.label ?? wine.producer,
+        groupLabel: index === 0 ? group.producer : undefined,
+        price: format.number(wine.bottle, {style: 'currency', currency: 'EUR'}),
+        secondaryPrice:
+          wine.glass == null
+            ? undefined
+            : `${tWine('glassPrefix')} ${format.number(wine.glass, {style: 'currency', currency: 'EUR'})}`
+      }))
+    )
+  }));
+
   // Mappa resa solo con un embed reale (https): finché il campo è assente non
   // si renderizza nulla.
   //
@@ -361,16 +392,32 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
           eyebrow={tAbout('eyebrow')}
           title={tAbout('title')}
           paragraphs={tAbout.raw('body') as string[]}
-          /* Il menù è l'unico invito all'azione della fascia. Prima qui c'era
-             un CTA "Prenota un tavolo" verso '#prenota': tolto, perché
-             "Prenota" sta già nell'header e nell'hero. */
+          /* DUE CARTE, due pulsanti affiancati, due pannelli indipendenti: il
+             cibo e i vini. Restano gli unici inviti all'azione della fascia —
+             prima qui c'era un CTA "Prenota un tavolo" verso '#prenota',
+             tolto perché "Prenota" sta già nell'header e nell'hero.
+             Il vino sta qui e non nella sezione Cocktail: si sceglie insieme
+             a cosa si mangia, non al bancone. */
           disclosure={
             <MenuReveal
-              panelLabel={tMenuFood('eyebrow')}
-              footnote={tMenuFood('provisional')}
-              courses={foodCourses}
-              openLabel={tMenuFood('openLabel')}
-              closeLabel={tMenuFood('closeLabel')}
+              panels={[
+                {
+                  id: 'cibo',
+                  panelLabel: tMenuFood('eyebrow'),
+                  footnote: tMenuFood('provisional'),
+                  courses: foodCourses,
+                  openLabel: tMenuFood('openLabel'),
+                  closeLabel: tMenuFood('closeLabel')
+                },
+                {
+                  id: 'vini',
+                  panelLabel: tWine('panelLabel'),
+                  footnote: tWine('footnote'),
+                  courses: wineCourses,
+                  openLabel: tWine('openLabel'),
+                  closeLabel: tWine('closeLabel')
+                }
+              ]}
             />
           }
         />
@@ -452,11 +499,16 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
            */
           disclosure={
             <MenuReveal
-              panelLabel={tCocktail('panelLabel')}
-              footnote={tCocktail('allergens')}
-              courses={cocktailCourses}
-              openLabel={tCocktail('openLabel')}
-              closeLabel={tCocktail('closeLabel')}
+              panels={[
+                {
+                  id: 'cocktail',
+                  panelLabel: tCocktail('panelLabel'),
+                  footnote: tCocktail('allergens'),
+                  courses: cocktailCourses,
+                  openLabel: tCocktail('openLabel'),
+                  closeLabel: tCocktail('closeLabel')
+                }
+              ]}
             />
           }
         />

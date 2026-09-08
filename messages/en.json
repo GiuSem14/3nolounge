@@ -178,7 +178,7 @@
     "panelLabel": "The cocktail list",
     "openLabel": "See the cocktails",
     "closeLabel": "Hide the cocktails",
-    "allergens": "For information on allergens and intolerances, please ask our bartender.",
+    "allergens": "For allergies and intolerances always ask the bartender, who is the person making the drink.",
     "portraits": {
       "barman-ritratto": {
         "alt": "The bartender at the counter, among the bottles"
@@ -338,6 +338,18 @@
       "alessandro-sofia": {
         "text": "Ottimi piatti, tradizionali e rivisitati. Competenza, attenzione ai dettagli e gentilezza del personale hanno reso la cena una esperienza piacevole e sorprendente. Ritorneremo sicuramente."
       }
+    }
+  },
+  "Wine": {
+    "panelLabel": "The wine list",
+    "openLabel": "See the wine list",
+    "closeLabel": "Hide the wine list",
+    "glassPrefix": "glass",
+    "footnote": "There are more labels on the list: just ask in the dining room.",
+    "sections": {
+      "metodo-classico": "Metodo Classico",
+      "bianchi": "White wines",
+      "rossi": "Red wines"
     }
   },
   "Contact": {

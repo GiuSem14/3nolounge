@@ -7,6 +7,28 @@ export interface MenuRevealDish {
   id: string;
   name: ReactNode;
   price: ReactNode;
+  /**
+   * SECONDO prezzo della riga, a destra del primo. OPZIONALE, e dove manca la
+   * riga non cambia di un pixel: il nodo non viene reso affatto, non viene reso
+   * vuoto.
+   *
+   * Esiste per la carta dei VINI, dove una bottiglia ha due prezzi — bottiglia
+   * e calice — e non è una forzatura: sono due modi di comprare la stessa cosa.
+   * Cibo e cocktail non lo passano e restano com'erano. Chi non si serve al
+   * calice (il Pinot Nero di Franz Haas) semplicemente non ce l'ha: assenza,
+   * non riga vuota.
+   */
+  secondaryPrice?: ReactNode;
+  /**
+   * Intestazione del sotto-gruppo a cui la voce appartiene — per i vini è il
+   * PRODUTTORE. Resa una sola volta, sopra la prima voce del gruppo, e poi solo
+   * quando cambia.
+   *
+   * È un terzo livello dentro l'elenco e non una nuova nidificazione di
+   * proposito: `dishes` resta piatto, l'ordine è quello dell'array, e chi non
+   * ne ha bisogno (cibo, cocktail) non passa niente e non vede niente.
+   */
+  groupLabel?: ReactNode;
 }
 /** Un gruppo di voci già pronto al rendering (una portata, una famiglia…). */
 export interface MenuRevealCourse {
@@ -22,7 +44,7 @@ export interface MenuRevealCourse {
   dishes: readonly MenuRevealDish[];
 }
 
-export interface MenuRevealProps {
+export interface MenuRevealPanel {
   /**
    * Nome del pannello — 'La carta'. È ciò che resta del vecchio occhiello di
    * sezione: non intitola più una fascia (non ce n'è più una sua), ma dà un
@@ -41,6 +63,27 @@ export interface MenuRevealProps {
   courses: readonly MenuRevealCourse[];
   openLabel: string;
   closeLabel: string;
+  /** Chiave stabile del pannello: `key` di React fra i pulsanti e i pannelli. */
+  id: string;
+}
+
+export interface MenuRevealProps {
+  /**
+   * Le carte dietro ai pulsanti. Una per pannello, nell'ordine in cui i
+   * pulsanti compaiono.
+   *
+   * ── PERCHÉ UN ELENCO E NON UN COMPONENTE PER CARTA ─────────────────────────
+   *
+   * Perché i PULSANTI vanno affiancati e i PANNELLI vanno sotto entrambi.
+   * Montando due componenti separati verrebbe pulsante-pannello-pulsante-
+   * pannello, col secondo pulsante spinto in fondo dal primo pannello aperto.
+   * Tenendoli insieme, i pulsanti stanno su una riga e ogni pannello si apre
+   * dove deve, indipendentemente dall'altro: si possono aprire tutti e due.
+   *
+   * Con UN pannello solo il risultato è identico a com'era prima (la sezione
+   * Cocktail lo usa così): un pulsante, il suo pannello sotto.
+   */
+  panels: readonly MenuRevealPanel[];
 }
 
 /*
@@ -70,91 +113,143 @@ export interface MenuRevealProps {
  * gruppi, voci, prezzi ed etichette già pronti, e la fascia in cui sta gli dà
  * i colori. Il nome è rimasto quello del primo uso.
  */
-export function MenuReveal({
-  panelLabel,
-  footnote,
-  courses,
-  openLabel,
-  closeLabel
-}: MenuRevealProps) {
-  const [open, setOpen] = useState(false);
+export function MenuReveal({panels}: MenuRevealProps) {
+  /*
+   * Uno stato per pannello, INDIPENDENTI: aprire la carta dei vini non chiude
+   * quella del cibo. Sono due documenti diversi e chi li confronta vuole
+   * vederli insieme.
+   */
+  const [open, setOpen] = useState<readonly boolean[]>(() => panels.map(() => false));
   /*
    * Gli id delle intestazioni arrivavano dall'`id` della sezione, che questo
    * componente non riceve più. `useId` li rende univoci comunque, e stabili
    * fra server e client (è la garanzia che React dà su questo hook).
    */
   const baseId = useId();
-  const panelId = `${baseId}-panel`;
-  const labelId = `${baseId}-label`;
+
+  const toggle = (index: number) =>
+    setOpen((current) => current.map((value, i) => (i === index ? !value : value)));
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={panelId}
-        className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center rounded-full px-8 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-      >
-        {open ? closeLabel : openLabel}
-      </button>
-
-      {/* Rivelazione morbida: grid-rows 0fr→1fr anima l'altezza fino ad auto,
-          con l'interno in overflow-hidden; opacità in dissolvenza. */}
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={labelId}
-        /* `w-full`: il pannello sta in contenitori `items-center` (qui e nella
-           sezione Cocktail), dove senza si stringerebbe sul contenuto invece di
-           prendere la colonna. Il pulsante sopra resta `inline-flex`, quindi
-           continua a centrarsi da sé. */
-        className={`grid w-full transition-all duration-500 ease-out ${
-          open ? 'mt-14 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
-      >
-        <div className="overflow-hidden">
-          {/* `max-w-2xl`: la sezione che ospita ha una gabbia più larga dei
-              paragrafi, e un menù largo quanto quella si legge male — le righe
-              nome/prezzo diventerebbero filetti lunghissimi. Questa è la stessa
-              larghezza dei paragrafi qui sopra. */}
-          <div
-            className="mx-auto flex max-w-2xl flex-col gap-14 sm:gap-16"
-            aria-hidden={!open}
+      {/* I PULSANTI, su una riga. Impilati sotto sm e a piena larghezza: a
+          375px "Vedi la carta dei vini" e "Vedi il menù" affiancati diventano
+          due pastiglie strette con l'etichetta a capo. Con un pannello solo il
+          contenitore ha un figlio e non cambia nulla di visibile. */}
+      <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
+        {panels.map((panel, index) => (
+          <button
+            key={panel.id}
+            type="button"
+            onClick={() => toggle(index)}
+            aria-expanded={open[index]}
+            aria-controls={`${baseId}-${panel.id}-panel`}
+            className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center rounded-full px-8 text-center text-[13px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
-            <p
-              id={labelId}
-              className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm"
-            >
-              {panelLabel}
-            </p>
+            {open[index] ? panel.closeLabel : panel.openLabel}
+          </button>
+        ))}
+      </div>
 
-            {courses.map((course) => (
-              /* `aria-labelledby` SOLO se il gruppo ha un'intestazione:
-                 puntare a un id che non viene reso lascerebbe la regione senza
-                 nome accessibile invece che senza etichetta, che è peggio. */
-              <section
-                key={course.id}
-                {...(course.label != null ? {'aria-labelledby': `${baseId}-${course.id}`} : {})}
+      {panels.map((panel, index) => (
+        <RevealPanel
+          key={panel.id}
+          panel={panel}
+          open={open[index] === true}
+          baseId={`${baseId}-${panel.id}`}
+        />
+      ))}
+    </>
+  );
+}
+
+function RevealPanel({
+  panel,
+  open,
+  baseId
+}: {
+  panel: MenuRevealPanel;
+  open: boolean;
+  baseId: string;
+}) {
+  const {panelLabel, footnote, courses} = panel;
+  const panelId = `${baseId}-panel`;
+  const labelId = `${baseId}-label`;
+
+  // Rivelazione morbida: grid-rows 0fr→1fr anima l'altezza fino ad auto, con
+  // l'interno in overflow-hidden; opacità in dissolvenza.
+  return (
+    <div
+      id={panelId}
+      role="region"
+      aria-labelledby={labelId}
+      /* `w-full`: il pannello sta in contenitori `items-center` (qui e nella
+         sezione Cocktail), dove senza si stringerebbe sul contenuto invece di
+         prendere la colonna. Il pulsante sopra resta `inline-flex`, quindi
+         continua a centrarsi da sé. */
+      className={`grid w-full transition-all duration-500 ease-out ${
+        open ? 'mt-14 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+      }`}
+    >
+      <div className="overflow-hidden">
+        {/* `max-w-2xl`: la sezione che ospita ha una gabbia più larga dei
+            paragrafi, e un menù largo quanto quella si legge male — le righe
+            nome/prezzo diventerebbero filetti lunghissimi. Questa è la stessa
+            larghezza dei paragrafi qui sopra. */}
+        <div
+          className="mx-auto flex max-w-2xl flex-col gap-14 sm:gap-16"
+          aria-hidden={!open}
+        >
+          <p
+            id={labelId}
+            className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm"
+          >
+            {panelLabel}
+          </p>
+
+          {courses.map((course) => (
+            /* `aria-labelledby` SOLO se il gruppo ha un'intestazione:
+               puntare a un id che non viene reso lascerebbe la regione senza
+               nome accessibile invece che senza etichetta, che è peggio. */
+            <section
+              key={course.id}
+              {...(course.label != null ? {'aria-labelledby': `${baseId}-${course.id}`} : {})}
+            >
+              {course.label != null ? (
+                <div className="text-center">
+                  <h3
+                    id={`${baseId}-${course.id}`}
+                    className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm"
+                  >
+                    {course.label}
+                  </h3>
+                  <span className="bg-secondary mx-auto mt-4 block h-px w-10" aria-hidden="true" />
+                </div>
+              ) : null}
+              <ul
+                className={`flex list-none flex-col gap-7 p-0 ${course.label != null ? 'mt-8' : ''}`}
               >
-                {course.label != null ? (
-                  <div className="text-center">
-                    <h3
-                      id={`${baseId}-${course.id}`}
-                      className="text-primary font-ui text-xs font-semibold uppercase tracking-[0.28em] sm:text-sm"
-                    >
-                      {course.label}
-                    </h3>
-                    <span className="bg-secondary mx-auto mt-4 block h-px w-10" aria-hidden="true" />
-                  </div>
-                ) : null}
-                <ul
-                  className={`flex list-none flex-col gap-7 p-0 ${course.label != null ? 'mt-8' : ''}`}
-                >
-                  {course.dishes.map((dish) => (
-                    <li key={dish.id}>
+                {course.dishes.map((dish, index) => {
+                  /*
+                   * Intestazione di sotto-gruppo (il PRODUTTORE, per i vini):
+                   * si rende quando cambia rispetto alla voce precedente, e
+                   * mai per chi non la passa. `index > 0` distingue la prima
+                   * del gruppo — che non ha bisogno di stacco dall'alto —
+                   * dalle successive.
+                   */
+                  const previous = index > 0 ? course.dishes[index - 1] : undefined;
+                  const startsGroup =
+                    dish.groupLabel != null && dish.groupLabel !== previous?.groupLabel;
+
+                  return (
+                    <li key={dish.id} className={startsGroup && index > 0 ? 'mt-3' : undefined}>
+                      {startsGroup ? (
+                        <p className="font-ui text-foreground/85 mb-3 text-xs font-semibold uppercase tracking-[0.18em]">
+                          {dish.groupLabel}
+                        </p>
+                      ) : null}
                       <div className="flex items-baseline gap-3">
-                        <h4 className="font-display text-foreground text-xl font-medium leading-tight">
+                        <h4 className="font-display text-foreground min-w-0 break-words text-xl font-medium leading-tight">
                           {dish.name}
                         </h4>
                         <span
@@ -164,30 +259,35 @@ export function MenuReveal({
                         <span className="font-ui text-foreground shrink-0 text-sm font-medium tabular-nums">
                           {dish.price}
                         </span>
+                        {dish.secondaryPrice != null ? (
+                          <span className="font-ui text-foreground/85 shrink-0 text-sm tabular-nums">
+                            {dish.secondaryPrice}
+                          </span>
+                        ) : null}
                       </div>
                     </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
 
-            {/*
-              `text-foreground/75` e non `text-muted`: MISURATO, il muted di
-              pagina (#6b7d83 su #f7f9fa) sta a 4,07:1, sotto i 4,5:1 che AA
-              chiede a un testo di 14px. Qui sotto ci finisce la nota sugli
-              allergeni, che è un obbligo di legge: scriverla in un grigio che
-              non si legge è il modo di rispettarlo solo sulla carta. Ora 6,53.
-              (Il token globale resta com'è: cambiarlo tocca tutta l'app ed è
-              una decisione di sistema, non di questo pannello.)
-            */}
-            {footnote != null ? (
-              <p className="font-body text-foreground/75 mx-auto max-w-md text-center text-sm italic leading-relaxed">
-                {footnote}
-              </p>
-            ) : null}
-          </div>
+          {/*
+            `text-foreground/75` e non `text-muted`: MISURATO, il muted di
+            pagina (#6b7d83 su #f7f9fa) sta a 4,07:1, sotto i 4,5:1 che AA
+            chiede a un testo di 14px. Qui sotto ci finisce la nota sugli
+            allergeni, che è un obbligo di legge: scriverla in un grigio che
+            non si legge è il modo di rispettarlo solo sulla carta. Ora 6,53.
+            (Il token globale resta com'è: cambiarlo tocca tutta l'app ed è
+            una decisione di sistema, non di questo pannello.)
+          */}
+          {footnote != null ? (
+            <p className="font-body text-foreground/75 mx-auto max-w-md text-center text-sm italic leading-relaxed">
+              {footnote}
+            </p>
+          ) : null}
         </div>
       </div>
-    </>
+    </div>
   );
 }

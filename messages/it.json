@@ -178,7 +178,7 @@
     "panelLabel": "La carta dei cocktail",
     "openLabel": "Vedi i cocktail",
     "closeLabel": "Nascondi i cocktail",
-    "allergens": "Per informazioni su allergeni e intolleranze, rivolgersi al barman.",
+    "allergens": "Per allergie e intolleranze chiedete sempre al barman, che è chi prepara il drink.",
     "portraits": {
       "barman-ritratto": {
         "alt": "Il barman al bancone, fra le bottiglie"
@@ -338,6 +338,18 @@
       "alessandro-sofia": {
         "text": "Ottimi piatti, tradizionali e rivisitati. Competenza, attenzione ai dettagli e gentilezza del personale hanno reso la cena una esperienza piacevole e sorprendente. Ritorneremo sicuramente."
       }
+    }
+  },
+  "Wine": {
+    "panelLabel": "La carta dei vini",
+    "openLabel": "Vedi la carta dei vini",
+    "closeLabel": "Nascondi la carta dei vini",
+    "glassPrefix": "cal.",
+    "footnote": "In carta anche altre etichette: chiedete in sala.",
+    "sections": {
+      "metodo-classico": "Metodo Classico",
+      "bianchi": "Vini bianchi",
+      "rossi": "Vini rossi"
     }
   },
   "Contact": {
