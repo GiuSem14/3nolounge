@@ -308,14 +308,25 @@ export const restaurantConfig: RestaurantConfig = {
     ]
   },
   /*
-   * 3No NON ha cantina (vedi l'intestazione: niente sezione `wines`, a
-   * differenza di Al Fogher). `labelCount: 0` NON è un placeholder da riempire:
-   * è il valore corretto, e lo statement block della cantina non viene reso.
-   * Il campo esiste solo perché `CellarStat` è richiesto da `RestaurantConfig`.
+   * ⚠️ 3No UNA CARTA DEI VINI CE L'HA — da settembre 2026, in lib/wine-list.ts:
+   * tre sezioni e sedici etichette. Qui sopra c'era scritto "3No NON ha
+   * cantina", e non è più vero.
    *
-   * NB: qui c'era un TODO che chiedeva "il numero di etichette reale" —
-   * contraddiceva l'intestazione di questo file e faceva sembrare mancante un
-   * dato che non esiste. Rimosso.
+   * `labelCount` resta però 0, e NON è una svista né un placeholder da
+   * riempire. `CellarStat` è il numero dello STATEMENT BLOCK della cantina di
+   * Al Fogher ("450 etichette"), cioè un vanto sulla dimensione della cantina.
+   * Metterci 16 direbbe due cose false in una: che 3No fa quel vanto (lo
+   * statement block non è reso da nessuna parte, in 3No) e che la cantina è di
+   * sedici etichette — mentre la carta stessa dice che in sala ce ne sono
+   * altre. Un numero che non possiamo sostenere è peggio di nessun numero.
+   *
+   * Il campo esiste solo perché `CellarStat` è richiesto da `RestaurantConfig`.
+   * Se un giorno servirà il conteggio vero, lo dà il cliente: non si conta la
+   * lista qui accanto, che è parziale per sua ammissione.
+   *
+   * NB: la sezione `wines` continua a non stare in `sections` — la carta vini
+   * non è una sezione navigabile della home, è un pannello dentro un'altra
+   * sezione. Vedi il commento in cima a wine-list.ts.
    */
   cellar: {labelCount: 0},
   /*

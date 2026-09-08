@@ -35,6 +35,16 @@ export interface CocktailItem {
   name: string;
   /** Prezzo in euro. Formattato a schermo secondo la lingua. */
   price: number;
+  /**
+   * Codici allergene DICHIARATI DAL CLIENTE, nel suo ordine. Assente = il
+   * cliente non ne ha indicati per quella voce.
+   *
+   * ⚠️ NON SONO DEDOTTI, e non vanno dedotti. Assenza di codici NON significa
+   * "nessun allergene": significa "il cliente non ce l'ha detto". La differenza
+   * conta, perché qui l'informazione riguarda la salute di chi ordina — vedi il
+   * blocco ALLERGENI in fondo al file.
+   */
+  allergens?: readonly number[];
 }
 
 /*
@@ -62,83 +72,104 @@ export interface CocktailItem {
 export const COCKTAILS: readonly CocktailItem[] = [
   {id: 'vodka-red-bull', name: 'Vodka Red Bull', price: 6},
   {id: 'gin-tonic', name: 'Gin Tonic (base)', price: 7},
-  {id: 'spritz', name: 'Aperol / Campari Spritz', price: 7},
-  {id: 'negroni', name: 'Negroni', price: 8},
+  {id: 'spritz', name: 'Aperol / Campari Spritz', price: 7, allergens: [12]},
+  {id: 'negroni', name: 'Negroni', price: 8, allergens: [12]},
   {id: 'negroni-sbagliato', name: 'Negroni Sbagliato', price: 8},
-  {id: 'americano', name: 'Americano', price: 8},
-  {id: 'long-island', name: 'Long Island', price: 8},
-  {id: 'cosmopolitan', name: 'Cosmopolitan', price: 10},
+  {id: 'americano', name: 'Americano', price: 8, allergens: [12]},
+  {id: 'long-island', name: 'Long Island', price: 8, allergens: [12]},
+  {id: 'cosmopolitan', name: 'Cosmopolitan', price: 10, allergens: [12]},
   {id: 'mojito', name: 'Mojito', price: 10},
-  {id: 'mexican-mojito', name: 'Mexican Mojito', price: 10},
+  {id: 'mexican-mojito', name: 'Mexican Mojito', price: 10, allergens: [10, 15, 16, 17]},
   {id: 'bajito', name: 'Bajito', price: 10},
   {id: 'moscow-mule', name: 'Moscow Mule', price: 10},
   {id: 'london-mule', name: 'London Mule', price: 10},
-  {id: 'caipirinha', name: 'Caipirinha', price: 10},
   {id: 'caipiroska', name: 'Caipiroska', price: 10},
   {id: 'pina-colada', name: 'Piña Colada', price: 10},
   {id: 'daiquiri', name: 'Daiquiri / Frozen', price: 10},
   {id: 'tequila-sunrise', name: 'Tequila Sunrise', price: 10},
   {id: 'rum-cooler', name: 'Rum Cooler', price: 10},
   {id: 'paloma', name: 'Paloma', price: 10},
-  {id: 'vodka-sour', name: 'Vodka Sour', price: 10},
   {id: 'vodka-gimlet', name: 'Vodka Gimlet / on the rocks', price: 10},
-  {id: 'margarita', name: 'Margarita', price: 12},
-  {id: 'pornstar-martini', name: 'Pornstar Martini', price: 12},
+  // I due Russian sono le voci NUOVE della lista di settembre 2026.
+  {id: 'white-russian', name: 'White Russian', price: 10, allergens: [7]},
+  {id: 'black-russian', name: 'Black Russian', price: 10},
+  {id: 'margarita', name: 'Margarita', price: 12, allergens: [12]},
+  {id: 'pornstar-martini', name: 'Pornstar Martini', price: 12, allergens: [12]},
   /*
-   * 'St-Germain' con il trattino e senza la 'e' finale: è il nome del liquore
-   * di fiori di sambuco. Sul menù stampato del locale è scritto 'St Germaine',
-   * che è un refuso — un marchio registrato scritto male, e qui non si ricopia.
+   * 'St-Germain' è il nome del liquore di fiori di sambuco: col TRATTINO, e
+   * senza la 'e' finale. Sulla carta stampata del locale sta scritto
+   * 'St Germain', senza trattino. È un marchio registrato e qui si scrive
+   * giusto: al prossimo confronto con la carta la differenza si nota, ed è
+   * voluta.
    */
-  {id: 'hugo-spritz', name: 'Hugo Spritz (St-Germain)', price: 12},
-  {id: 'whiskey-sour', name: 'Whiskey Sour', price: 12},
+  {id: 'hugo-spritz', name: 'Hugo Spritz (St-Germain)', price: 12, allergens: [12]},
+  {id: 'whiskey-sour', name: 'Whiskey Sour', price: 12, allergens: [3]},
+  // Caipirinha e Vodka Sour sono passati da 10 a 12 con la lista di settembre.
+  {id: 'caipirinha', name: 'Caipirinha', price: 12},
+  {id: 'vodka-sour', name: 'Vodka Sour', price: 12, allergens: [3]},
   {id: 'espresso-martini', name: 'Espresso Martini', price: 15},
-  {id: 'cocktail-martini', name: 'Cocktail Martini', price: 15}
+  // 'Pornstar Martini' è la grafia corretta del cocktail: il cliente lo ha
+  // scritto 'Pornostar', che non è il nome della ricetta.
+  {id: 'cocktail-martini', name: 'Cocktail Martini', price: 15, allergens: [12]}
 ];
 
 /*
- * ⚠️ ALLERGENI: NON CI SONO, ED È UN DEBITO APERTO.
+ * ⚠️ ALLERGENI: CI SONO, MA NON SONO COMPLETI.
  *
- * Il Reg. UE 1169/2011 vale anche per le BEVANDE, non solo per i piatti: la
- * carta cocktail del locale non indica niente, e in queste ricette gli
- * allergeni ci sono davvero — SOLFITI negli spritz e in tutto ciò che passa
- * dai vermouth (Negroni, Americano, Cocktail Martini), ALBUME nei sour montati,
- * LATTE nella Piña Colada fatta con la crema di cocco. Ce ne sono altri a
- * seconda di come il barman li prepara: la lista qui sopra è un esempio, non
- * un censimento.
+ * Il Reg. UE 1169/2011 vale anche per le BEVANDE, non solo per i piatti. Da
+ * settembre 2026 il cliente ha indicato dei codici allergene per 13 delle 30
+ * voci: sono quelli in `allergens`, ricopiati alla lettera.
  *
- * Quello che il sito fa oggi è l'unica cosa onesta possibile senza il dato:
- * rimanda a chi lo sa (i18n `Cocktail.allergens`). È la nota di Al Fogher, ma
- * indirizzata al BARMAN e non al personale di sala: su un drink è lui che sa
- * cosa c'è dentro, e mandare qualcuno a chiederlo in sala vorrebbe dire
- * mandarlo a chiederlo a chi non l'ha preparato. La nota della carta cibo resta
- * alla sala, dov'è corretta. Non è la conformità piena: è il segnaposto che la
- * rende raggiungibile.
+ * ⛔ NON SI AGGIUNGONO, NON SI CORREGGONO, NON SI DEDUCONO. Nemmeno dove
+ * sembra ovvio, e i casi che sembrano ovvi sono parecchi: la Piña Colada fatta
+ * con la crema di cocco ha il LATTE e qui non ha codici, i sour montati
+ * all'albume sono segnati in due casi su tre. Non è una svista da riparare: è
+ * quello che il cliente ha dichiarato, e la sua ricetta la conosce lui. Tre
+ * casi dubbi sono in verifica e si sistemano con la sua risposta.
  *
- * PER CHIUDERLO davvero servono gli allergeni PER BEVANDA, e vanno chiesti al
- * BARMAN, non dedotti dal nome del cocktail: due Mojito fatti in due posti
- * diversi non hanno gli stessi ingredienti, e dedurli qui vorrebbe dire
- * scrivere un'informazione sanitaria inventata. Quando arrivano, ogni voce
- * prende il suo elenco e la nota generica resta come rinvio, non come sostituto.
+ * ASSENZA DI CODICI NON VUOL DIRE "NESSUN ALLERGENE": vuol dire che per quella
+ * voce non ci è stato detto niente. È la ragione per cui la nota di rinvio
+ * resta e non viene sostituita dai numeri.
+ *
+ * ⛔ I NUMERI NON SI MOSTRANO A SCHERMO, E NON È PROVVISORIO PER PIGRIZIA.
+ *
+ * La scala del locale È PIÙ LUNGA di quella di legge. L'allegato II del Reg. UE
+ * 1169/2011 elenca QUATTORDICI categorie; qui il Mexican Mojito porta 15, 16 e
+ * 17, che nella tabella del cliente sono ACETO, AGLIO e CIPOLLA. Nessuno dei
+ * tre è un allergene dell'allegato — l'aceto non ci sta nemmeno come
+ * ingrediente derivato.
+ *
+ * La conseguenza è la parte che conta: SE HANNO ESTESO LA SCALA, ANCHE I PRIMI
+ * QUATTORDICI NON SI POSSONO DARE PER SCONTATI. Chi aggiunge tre voci in fondo
+ * può aver spostato o rinumerato quelle sopra, e "12 = solfiti" sarebbe una
+ * nostra deduzione dal regolamento, non un dato loro. Su un'informazione
+ * sanitaria la differenza fra le due cose è tutta.
+ *
+ * ⚠️ E LA TABELLA CHE ABBIAMO VISTO È INTESTATA AD AL FOGHER: è lo stesso
+ * foglio riusato fra i due locali. Non c'è nessuna garanzia che 3No usi la
+ * stessa scala — solo che qualcuno ha fotocopiato la stessa pagina.
+ *
+ * Perciò i codici RESTANO NEL DATO, pronti ad accendersi, e a schermo non
+ * compaiono. La mappa numero→allergene va confermata da CHI PREPARA, non
+ * dedotta dal regolamento; e va confermata per 3No, non ereditata da Al Fogher.
+ * Quando arriva: si scrive la legenda, si accendono i numeri nelle righe, e la
+ * nota di rinvio qui sotto guadagna la frase che oggi non ha.
+ *
+ * LA NOTA DI RINVIO SI INTEGRA, NON SI SOSTITUISCE (i18n `Cocktail.allergens`).
+ * I codici coprono una parte della carta; per tutto il resto — le voci senza
+ * codici, le varianti di preparazione, le contaminazioni — la sola risposta
+ * vera resta chiedere al BARMAN, che è chi il drink lo prepara. La nota della
+ * carta cibo resta indirizzata alla sala, dov'è corretta.
  */
 
 /*
- * ── DOVE ANDRÀ LA CARTA DEI VINI ────────────────────────────────────────────
+ * ── LA CARTA DEI VINI STA IN wine-list.ts ─────────────────────────
  *
- * OGGI NON ESISTE, per nessuna delle due app, e non è stata nemmeno chiesta al
- * cliente. Nel tipo condiviso non c'è niente che la regga: `RestaurantConfig`
- * ha solo `cellar: CellarStat`, che è un CONTEGGIO di etichette per lo
- * statement block di Al Fogher (450), non un elenco. Il sito di Al Fogher parla
- * della cantina, ma non ha mai avuto la lista dei vini.
+ * Qui c'era la nota "oggi non esiste, ecco dove andrà". La carta è arrivata a
+ * settembre 2026 ed è nel file accanto, con la stessa forma di questo: dati
+ * d'app, prezzi come numeri, nessun testo tradotto.
  *
- * Quando arriverà, il posto è questo file — o meglio, il suo gemello
- * `wine-list.ts` accanto — con la stessa forma di `COCKTAILS`: nome, eventuale
- * annata, prezzo, ed eventualmente il flag "acquistabile online" che il
- * progetto prevede per la cantina di Al Fogher. Il pannello che la mostra è già
- * pronto e non va scritto: `MenuReveal` prende un elenco di gruppi (per i vini
- * sarebbero le tipologie — bianchi, rossi, bollicine) e li rende uguale.
- *
- * ⚠️ SE SERVIRÀ A ENTRAMBE LE APP, allora NON va qui: va nel config condiviso,
- * con un tipo `WineListConfig` in packages/ui — e quella è una modifica al
- * pacchetto che Al Fogher usa in produzione, quindi da concordare prima. Per
- * 3No soltanto, questo file è il posto giusto.
+ * Resta vero il vincolo di allora: se un domani servisse anche ad Al Fogher,
+ * NON basta spostarla — va nel config condiviso con un tipo suo in
+ * packages/ui, cioè una modifica a un pacchetto in produzione, da concordare.
  */
