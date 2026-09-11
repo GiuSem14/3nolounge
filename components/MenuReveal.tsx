@@ -54,12 +54,20 @@ export interface MenuRevealPanel {
    */
   panelLabel: ReactNode;
   /**
-   * Fine-stampa in fondo al pannello. Si chiamava `provisional` quando l'unico
-   * uso era la bozza della carta cibo; oggi la carta cocktail ci mette la nota
-   * sugli allergeni, che provvisoria non è — un obbligo di legge sotto un nome
-   * che dice "temporaneo" è un invito a cancellarlo.
+   * Fine-stampa in fondo al pannello, una riga per nota.
+   *
+   * Si chiamava `provisional` ed era UNA sola, quando l'unico uso era la bozza
+   * della carta cibo; poi è diventata `footnote` perché la carta cocktail ci
+   * mette la nota sugli allergeni, che provvisoria non è. Ora è un ELENCO
+   * perché la carta cibo di note ne ha quattro — sconto albergo, variabilità,
+   * allergeni, congelamento rapido — e infilarle in un nodo solo avrebbe
+   * voluto dire annidare <p> dentro <p>, che non è HTML valido.
+   *
+   * Con una nota sola il risultato è identico a prima: stesso <p>, stesse
+   * classi. È la stessa forma dei `footnotes` di `MenuList` in @repo/ui, che
+   * la carta di Al Fogher usa già così.
    */
-  footnote?: ReactNode;
+  footnotes?: readonly ReactNode[];
   courses: readonly MenuRevealCourse[];
   openLabel: string;
   closeLabel: string;
@@ -172,7 +180,7 @@ function RevealPanel({
   open: boolean;
   baseId: string;
 }) {
-  const {panelLabel, footnote, courses} = panel;
+  const {panelLabel, footnotes, courses} = panel;
   const panelId = `${baseId}-panel`;
   const labelId = `${baseId}-label`;
 
@@ -281,10 +289,17 @@ function RevealPanel({
             (Il token globale resta com'è: cambiarlo tocca tutta l'app ed è
             una decisione di sistema, non di questo pannello.)
           */}
-          {footnote != null ? (
-            <p className="font-body text-foreground/75 mx-auto max-w-md text-center text-sm italic leading-relaxed">
-              {footnote}
-            </p>
+          {footnotes != null && footnotes.length > 0 ? (
+            <div className="mx-auto max-w-md text-center">
+              {footnotes.map((note, index) => (
+                <p
+                  key={index}
+                  className="font-body text-foreground/75 text-sm italic leading-relaxed [&+p]:mt-2"
+                >
+                  {note}
+                </p>
+              ))}
+            </div>
           ) : null}
         </div>
       </div>

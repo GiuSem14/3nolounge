@@ -231,41 +231,48 @@
   },
   "MenuFood": {
     "eyebrow": "The menu",
-    "provisional": "Provisional draft, to be confirmed — the final menu will arrive with the opening.",
     "openLabel": "See the menu",
     "closeLabel": "Hide the menu",
-    "pricePlaceholder": "—",
+    "notes": {
+      "hotel": "10% discount for hotel guests.",
+      "availability": "The menu may change with the availability of fresh ingredients.",
+      "allergens": "For allergies and intolerances always ask our dining-room staff.",
+      "freezing": "Solely to guarantee the highest quality of the ingredients used, the rapid-freezing technique is applied to some preparations (Reg. CE 853/04)."
+    },
     "courses": {
-      "crudi": {
-        "label": "Raw",
+      "antipasti": {
+        "label": "Starters",
         "dishes": {
-          "c1": "Red prawn, olive oil and citrus",
-          "c2": "Tartare of the day's fish",
-          "c3": "Amberjack carpaccio and lemon"
+          "parmigiana": "Aubergine parmigiana",
+          "cocktail-gamberi": "Prawn cocktail, “1980s” style",
+          "carpaccio-salmone": "Dry-aged salmon carpaccio scented with dill, with burrata and a rice wafer",
+          "alici-marinate": "Marinated anchovies with orange and salted ricotta",
+          "insalata-filetto": "Beef fillet salad"
         }
       },
       "primi": {
         "label": "First courses",
         "dishes": {
-          "p1": "Spaghetti with sea urchin",
-          "p2": "Risotto with the day's catch",
-          "p3": "Fresh pasta with clams and bottarga"
+          "paccheri-stracciatella": "Paccheri with tomato, stracciatella and red prawn tartare with lime",
+          "tonnarelli-zafferano": "Saffron tonnarelli with clams and a hint of lemon",
+          "pasta-ncasciata": "Pasta ’ncasciata"
         }
       },
       "secondi": {
         "label": "Main courses",
         "dishes": {
-          "s1": "Grilled fish of the day",
-          "s2": "Fried small fish (paranza)",
-          "s3": "Fish and shellfish soup"
+          "ventresca-tonno": "Tuna belly with Sicilian salad",
+          "spada-mediterranea": "Swordfish alla Mediterranea",
+          "trasparenza-siciliana": "Trasparenza Siciliana",
+          "filetto-manzo": "Beef fillet with a creole of toasted peppercorns"
         }
       },
-      "dolci": {
+      "dessert": {
         "label": "Desserts",
         "dishes": {
-          "d1": "Deconstructed cannolo with citrus",
-          "d2": "Almond semifreddo",
-          "d3": "Seasonal granita"
+          "tiramisu": "Tiramisù",
+          "gelato-vaniglia-porto": "Vanilla ice cream with port and coffee",
+          "tagliata-frutta": "Sliced fresh fruit"
         }
       }
     }
@@ -278,8 +285,7 @@
       "In Donnalucata he brings the same idea of hospitality, made lighter: less formality, more sea, dishes that explain themselves.",
       "He works with local fishermen and with inland vegetable gardens: what gets cooked is decided in the morning, once you see what has come in."
     ],
-    "images": {
-    }
+    "images": {}
   },
   "Story": {
     "eyebrow": "The kitchen",

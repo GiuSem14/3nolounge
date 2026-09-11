@@ -261,10 +261,19 @@ export const restaurantConfig: RestaurantConfig = {
    * piatti fotografati sugli scogli. La sezione si accende da sola (il gate è
    * in lib/sections.ts). Gli alt vivono nell'i18n → Menu.gallery.<id>.alt.
    *
-   * `courses` resta VUOTO: la carta vera non esiste ancora (il ristorante non
-   * ha aperto). Sono due liste distinte di proposito — la vetrina è un assaggio
-   * visivo, il menù è il documento: si possono mostrare foto senza avere prezzi.
-   * NB: niente `isSample` da abbassare, perché nessun piatto è inventato.
+   * ⚠️ `courses` resta VUOTO, ma NON perché la carta non esista: da settembre
+   * 2026 c'è, ed è reale. Vive in lib/food-menu.ts e non qui perché `MenuDish`
+   * di @repo/ui è `{id, price, image?}` e non ha un campo ALLERGENI: metterla
+   * in questo campo vorrebbe dire buttarli via o tenere lo stesso piatto in due
+   * file. Il perché per esteso sta in cima a quel file.
+   *
+   * Di conseguenza `isSample` qui non serve e non servirebbe: il flag che
+   * blocca il go-live è `FOOD_MENU_PRICES_VERIFIED`, in food-menu.ts, e guarda
+   * la cosa giusta — i PREZZI, che vengono da una foto del 27/08 e non sono
+   * confermati. Piatti e allergeni invece lo sono, dall'11/09.
+   *
+   * `gallery` e la carta restano due liste distinte di proposito: la vetrina è
+   * un assaggio visivo, il menù è il documento.
    *
    * Quando ci sarà un menù vero, 3No può seguire Al Fogher: pagina dedicata con
    * `sections: [{id: 'menu', href: '/menu'}]` invece dell'ancora '#menu'.

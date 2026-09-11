@@ -1,4 +1,5 @@
 import {PRIVACY_POLICY_EXISTS} from './legal-pages';
+import {FOOD_MENU_PRICES_VERIFIED} from './food-menu';
 import {WINE_LIST_VERIFIED} from './wine-list';
 
 /**
@@ -62,6 +63,29 @@ export function extraConfigIssues(): ExtraConfigIssue[] {
       field: 'wineList',
       message:
         "la carta dei vini è trascritta da una foto e NON è stata riletta dal cliente: nomi, produttori e prezzi possono essere sbagliati. Fatela verificare a Niccolò — restano aperte anche due incongruenze note (due rosati sotto bianchi e rossi, e il produttore scritto 'Muruassicu' e 'Muruasiccu') — poi porta WINE_LIST_VERIFIED a true in lib/wine-list.ts."
+    });
+  }
+
+  /*
+   * I PREZZI DELLA CARTA CIBO VENGONO DA UNA FOTO DEL 27/08.
+   *
+   * Il cliente aveva detto che alcuni sarebbero cambiati e non li ha più
+   * mandati: non sappiamo quali siano ancora buoni. Un prezzo vecchio su un
+   * sito pubblico non è un refuso — è una cifra che qualcuno si aspetta di
+   * pagare, e che al tavolo diventa una discussione.
+   *
+   * È l'equivalente di `menu.isSample` per una carta che non sta nel config:
+   * quel flag guarda `restaurantConfig.menu`, che per 3No resta vuoto perché il
+   * tipo condiviso non ha un campo allergeni (vedi lib/food-menu.ts).
+   *
+   * NB: piatti e allergeni NON sono in dubbio — confermati dal cliente
+   * l'11/09. In dubbio ci sono solo i prezzi.
+   */
+  if (!FOOD_MENU_PRICES_VERIFIED) {
+    issues.push({
+      field: 'foodMenu.prices',
+      message:
+        'i prezzi della carta cibo vengono dalla foto del 27/08 e il cliente aveva annunciato dei ritocchi che non ha mai mandato. Fatteli confermare per iscritto, poi porta FOOD_MENU_PRICES_VERIFIED a true in lib/food-menu.ts. (Piatti e allergeni sono confermati: in dubbio ci sono solo i prezzi.)'
     });
   }
 

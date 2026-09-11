@@ -231,41 +231,48 @@
   },
   "MenuFood": {
     "eyebrow": "La carta",
-    "provisional": "Bozza provvisoria da confermare — la carta definitiva arriverà con l'apertura.",
     "openLabel": "Vedi il menu",
     "closeLabel": "Nascondi il menu",
-    "pricePlaceholder": "—",
+    "notes": {
+      "hotel": "Sconto del 10% per gli ospiti dell’albergo.",
+      "availability": "Il menù può variare in base alla disponibilità delle materie prime fresche.",
+      "allergens": "Per allergie e intolleranze chiedete sempre al personale di sala.",
+      "freezing": "Al solo fine di garantire la massima qualità delle materie prime impiegate, per alcune preparazioni viene utilizzata la tecnica del congelamento rapido (Reg. CE 853/04)."
+    },
     "courses": {
-      "crudi": {
-        "label": "Crudi",
+      "antipasti": {
+        "label": "Antipasti",
         "dishes": {
-          "c1": "Gambero rosso, olio e agrumi",
-          "c2": "Tartare di pesce del giorno",
-          "c3": "Carpaccio di ricciola e limone"
+          "parmigiana": "Parmigiana",
+          "cocktail-gamberi": "Cocktail di gamberi “Anni 80”",
+          "carpaccio-salmone": "Carpaccio di salmone A.Q al profumo di aneto con burrata e cialda di riso",
+          "alici-marinate": "Alici marinate con arancia e ricotta salata",
+          "insalata-filetto": "Insalata di filetto"
         }
       },
       "primi": {
-        "label": "Primi",
+        "label": "Primi piatti",
         "dishes": {
-          "p1": "Spaghetto ai ricci di mare",
-          "p2": "Risotto al pescato del giorno",
-          "p3": "Pasta fresca con vongole e bottarga"
+          "paccheri-stracciatella": "Paccheri al pomodoro con stracciatella e tartare di gambero rosso al lime",
+          "tonnarelli-zafferano": "Tonnarelli allo zafferano con vongole e profumo di limone",
+          "pasta-ncasciata": "Pasta N’casciata"
         }
       },
       "secondi": {
-        "label": "Secondi",
+        "label": "Secondi piatti",
         "dishes": {
-          "s1": "Pesce del giorno alla griglia",
-          "s2": "Frittura di paranza",
-          "s3": "Zuppa di pesce e crostacei"
+          "ventresca-tonno": "Ventresca di tonno con insalata siciliana",
+          "spada-mediterranea": "Spada alla Mediterranea",
+          "trasparenza-siciliana": "Trasparenza Siciliana",
+          "filetto-manzo": "Filetto di manzo con creola di pepi tostati"
         }
       },
-      "dolci": {
-        "label": "Dolci",
+      "dessert": {
+        "label": "Dessert",
         "dishes": {
-          "d1": "Cannolo scomposto agli agrumi",
-          "d2": "Semifreddo alla mandorla",
-          "d3": "Granita di stagione"
+          "tiramisu": "Tiramisù",
+          "gelato-vaniglia-porto": "Gelato vaniglia al porto e caffè",
+          "tagliata-frutta": "Tagliata di frutta"
         }
       }
     }
@@ -278,8 +285,7 @@
       "A Donnalucata porta la stessa idea di ospitalità, alleggerita: meno formalità, più mare, piatti che si spiegano da soli.",
       "Lavora con i pescatori del posto e con gli orti dell'entroterra: quello che si cucina si decide la mattina, quando si vede cosa è arrivato."
     ],
-    "images": {
-    }
+    "images": {}
   },
   "Story": {
     "eyebrow": "La cucina",

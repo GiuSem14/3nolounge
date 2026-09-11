@@ -7,6 +7,7 @@ import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {COCKTAILS} from '@/lib/cocktail-menu';
+import {FOOD_COURSES} from '@/lib/food-menu';
 import {groupByProducer, WINE_SECTIONS} from '@/lib/wine-list';
 import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {AboutSection} from '@/components/AboutSection';
@@ -145,21 +146,26 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
     alt: menuAlts[photo.id]?.alt ?? ''
   }));
 
-  // Menù: carta SEGNAPOSTO costruita da i18n (prezzi tutti '—', mai inventati).
-  // La struttura vive nell'i18n (MenuFood.courses), non nel config: sono dati
-  // provvisori da confermare con Niccolò, non il menù reale.
-  const foodCoursesRaw = tMenuFood.raw('courses') as Record<
+  /*
+   * CARTA CIBO REALE — struttura, prezzi e allergeni da lib/food-menu.ts, NOMI
+   * dall'i18n agganciati per id. Prima era tutta nell'i18n con i prezzi a '—',
+   * perché i piatti erano inventati; ora i piatti sono quelli del ristorante e
+   * i prezzi sono numeri veri, formattati dalla lingua come cocktail e vini.
+   *
+   * Gli ALLERGENI non entrano qui: il join mappa id, nome e prezzo e basta, e
+   * i codici restano nel dato finché non arriva la mappa numero → allergene.
+   */
+  const foodNames = tMenuFood.raw('courses') as Record<
     string,
     {label: string; dishes: Record<string, string>}
   >;
-  const pricePlaceholder = tMenuFood('pricePlaceholder');
-  const foodCourses: MenuRevealCourse[] = Object.entries(foodCoursesRaw).map(([courseId, course]) => ({
-    id: courseId,
-    label: course.label,
-    dishes: Object.entries(course.dishes).map(([dishId, name]) => ({
-      id: dishId,
-      name,
-      price: pricePlaceholder
+  const foodCourses: MenuRevealCourse[] = FOOD_COURSES.map((course) => ({
+    id: course.id,
+    label: foodNames[course.id]?.label ?? course.id,
+    dishes: course.dishes.map((dish) => ({
+      id: dish.id,
+      name: foodNames[course.id]?.dishes[dish.id] ?? '',
+      price: format.number(dish.price, {style: 'currency', currency: 'EUR'})
     }))
   }));
 
@@ -404,7 +410,22 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
                 {
                   id: 'cibo',
                   panelLabel: tMenuFood('eyebrow'),
-                  footnote: tMenuFood('provisional'),
+                  /*
+                   * QUATTRO NOTE, nell'ordine in cui servono a chi legge: lo
+                   * sconto è un'informazione utile subito, la variabilità
+                   * spiega perché un piatto può non esserci, e le ultime due
+                   * sono fine-stampa di legge. Le prime due e la quarta stanno
+                   * sul menù stampato del locale; la terza è il rinvio agli
+                   * allergeni, che serve finché i codici non vanno a schermo
+                   * — e qui rimanda alla SALA, non al barman: un piatto lo
+                   * prepara la cucina e lo serve la sala.
+                   */
+                  footnotes: [
+                    tMenuFood('notes.hotel'),
+                    tMenuFood('notes.availability'),
+                    tMenuFood('notes.allergens'),
+                    tMenuFood('notes.freezing')
+                  ],
                   courses: foodCourses,
                   openLabel: tMenuFood('openLabel'),
                   closeLabel: tMenuFood('closeLabel')
@@ -412,7 +433,7 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
                 {
                   id: 'vini',
                   panelLabel: tWine('panelLabel'),
-                  footnote: tWine('footnote'),
+                  footnotes: [tWine('footnote')],
                   courses: wineCourses,
                   openLabel: tWine('openLabel'),
                   closeLabel: tWine('closeLabel')
@@ -503,7 +524,7 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
                 {
                   id: 'cocktail',
                   panelLabel: tCocktail('panelLabel'),
-                  footnote: tCocktail('allergens'),
+                  footnotes: [tCocktail('allergens')],
                   courses: cocktailCourses,
                   openLabel: tCocktail('openLabel'),
                   closeLabel: tCocktail('closeLabel')
