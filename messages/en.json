@@ -178,6 +178,7 @@
     "panelLabel": "The cocktail list",
     "openLabel": "See the cocktails",
     "closeLabel": "Hide the cocktails",
+    "alcoholFree": "We also make alcohol-free cocktails: just ask.",
     "allergens": "For allergies and intolerances always ask the bartender, who is the person making the drink.",
     "portraits": {
       "barman-ritratto": {

@@ -204,6 +204,48 @@ body {
 }
 
 /*
+ * ─── LA CARTA COCKTAIL SU FONDO SCURO ──────────────────────────────────────
+ *
+ * Le tre carte del sito (cibo, vini, cocktail) sono lo stesso documento tre
+ * volte, e devono avere la stessa superficie. Cibo e vini ce l'hanno gratis:
+ * stanno nella fascia di presentazione, che è già `--color-sea`. La carta
+ * COCKTAIL no — la sua sezione è chiara — e da sola sarebbe l'unica su fondo
+ * chiaro.
+ *
+ * ⚠️ L'AGGANCIO È IL PANNELLO, NON LA SEZIONE, e le ragioni sono due, non una:
+ *
+ *  1. il PULSANTE "Vedi i cocktail" resta fuori. Sta sopra il pannello e sulla
+ *     fascia chiara, dove `--color-primary` è il teal #1b6e86 e misura 5,49:1
+ *     contro il fondo. Se la mappatura lo prendesse dentro, `primary`
+ *     diventerebbe la sabbia e il pulsante cambierebbe colore;
+ *  2. il CAROSELLO dei ritratti del barman resta fuori. `ImageCarousel` colora
+ *     le icone delle frecce con `text-background`, dando per scontato che sia
+ *     chiaro: dentro una banda scura diventerebbero teal su pastiglia teal —
+ *     misurato quando lo era, 1,39:1. È la trappola documentata nella regola
+ *     qui sopra, ed è il motivo per cui una banda attorno alla sezione non si
+ *     poteva fare. Attorno al solo pannello sì: dentro non c'è nessun
+ *     carosello.
+ *
+ * La mappatura è la STESSA delle fasce scure, e sta qui accanto di proposito:
+ * due elenchi di token in due file diversi divergono al primo ritocco.
+ *
+ * CONTRASTI MISURATI dentro il pannello, su #0d5c6b:
+ *   nome del cocktail e prezzo  7,20  AAA
+ *   etichetta e nota            4,83  AA
+ *   filetto punteggiato         7,20
+ */
+[data-menu-surface='dark'] {
+  background-color: var(--color-sea);
+
+  --color-background: var(--color-sea);
+  --color-foreground: #f7f9fa;
+  --color-muted: #c3d6db;
+  --color-border: #f7f9fa;
+  --color-primary: var(--color-secondary);
+  --color-primary-foreground: var(--color-secondary-foreground);
+}
+
+/*
  * ─── HERO: IL FERMO IMMAGINE STA DOVE STAREBBE IL VIDEO ────────────────
  *
  * All'apertura l'hero NON mostra nessuna immagine ferma: si vede il teal della

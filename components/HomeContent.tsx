@@ -523,8 +523,24 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
               panels={[
                 {
                   id: 'cocktail',
+                  /*
+                   * Fondo SCURO come le altre due carte, che stanno già sul
+                   * teal della fascia di presentazione. Qui la sezione è
+                   * chiara, quindi il fondo se lo porta il pannello: lo scope
+                   * è suo e non della sezione, così pulsante e carosello dei
+                   * ritratti restano fuori (vedi la prop `surface`).
+                   */
+                  surface: 'dark',
                   panelLabel: tCocktail('panelLabel'),
-                  footnotes: [tCocktail('allergens')],
+                  /*
+                   * L'analcolico PRIMA degli allergeni: è un'offerta, l'altra
+                   * è fine-stampa. Stesso ordine della carta cibo, dove lo
+                   * sconto viene prima del rinvio alla sala. E non è una voce
+                   * della carta: un analcolico senza nome né prezzo in mezzo ai
+                   * trenta cocktail sarebbe una riga che promette un drink che
+                   * non c'è.
+                   */
+                  footnotes: [tCocktail('alcoholFree'), tCocktail('allergens')],
                   courses: cocktailCourses,
                   openLabel: tCocktail('openLabel'),
                   closeLabel: tCocktail('closeLabel')

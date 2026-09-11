@@ -73,6 +73,26 @@ export interface MenuRevealPanel {
   closeLabel: string;
   /** Chiave stabile del pannello: `key` di React fra i pulsanti e i pannelli. */
   id: string;
+  /**
+   * Superficie del pannello. Assente = eredita il fondo della fascia che lo
+   * ospita, ed è il caso di cibo e vini: stanno già sul teal della fascia di
+   * presentazione e non devono cambiare di una riga.
+   *
+   * `'dark'` dipinge il pannello di `--color-sea` e rimappa i token di colore
+   * al suo interno, come fanno le fasce scure. Serve alla carta COCKTAIL, che
+   * sta su una sezione CHIARA: senza, sarebbe l'unica delle tre carte su fondo
+   * chiaro.
+   *
+   * ⚠️ LO SCOPE È IL PANNELLO, NON LA SEZIONE, e non è un dettaglio. Una
+   * banda scura attorno all'intera sezione prenderebbe dentro anche il
+   * PULSANTE, e la mappatura delle fasce gira `--color-primary` sulla sabbia:
+   * il pulsante diventerebbe color sabbia invece che teal. E prenderebbe
+   * dentro il CAROSELLO dei ritratti del barman, che colora le sue frecce con
+   * `text-background` — il caso che globals.css documenta come trappola
+   * (misurato a suo tempo: 1,39:1, frecce invisibili). Restando sul pannello,
+   * né l'uno né l'altro vengono toccati.
+   */
+  surface?: 'dark';
 }
 
 export interface MenuRevealProps {
@@ -212,7 +232,8 @@ function RevealPanel({
   open: boolean;
   baseId: string;
 }) {
-  const {panelLabel, footnotes, courses} = panel;
+  const {panelLabel, footnotes, courses, surface} = panel;
+  const dark = surface === 'dark';
   const panelId = `${baseId}-panel`;
   const labelId = `${baseId}-label`;
 
@@ -227,9 +248,31 @@ function RevealPanel({
          sezione Cocktail), dove senza si stringerebbe sul contenuto invece di
          prendere la colonna. Il pulsante sopra resta `inline-flex`, quindi
          continua a centrarsi da sé. */
+      /*
+       * `data-menu-surface`: l'aggancio della mappatura token, che vive in
+       * globals.css accanto a quella delle fasce — stesso meccanismo, stesso
+       * posto, così le due non divergono.
+       *
+       * Il FONDO sta su questo contenitore e la SPAZIATURA su quello interno,
+       * e l'ordine conta: il pannello si apre animando `grid-rows` da 0fr a
+       * 1fr, e un padding qui resterebbe alto anche da chiuso, lasciando una
+       * striscia scura sotto il pulsante a pannello chiuso. Dentro
+       * `overflow-hidden` invece si apre col resto.
+       *
+       * Angoli tondi su tutti e quattro i lati: il pannello è un oggetto
+       * appoggiato sulla fascia, non una fascia a sua volta. A spigolo vivo su
+       * fondo chiaro si legge come una banda tagliata male.
+       *
+       * La spaziatura ORIZZONTALE è 16px sotto sm e 24px sopra, e i 16 non sono
+       * pigrizia: a 375px ogni pixel tolto alla riga manda a capo un nome in
+       * più. MISURATO sulla carta cocktail — con 24px i nomi a capo sono tre,
+       * con 16 sono due, con 12 restano due. Sedici è dove la curva si
+       * appiattisce.
+       */
+      {...(dark ? {'data-menu-surface': 'dark'} : {})}
       className={`grid w-full transition-all duration-500 ease-out ${
-        open ? 'mt-14 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-      }`}
+        dark ? 'rounded-2xl' : ''
+      } ${open ? 'mt-14 grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
     >
       <div className="overflow-hidden">
         {/* `max-w-2xl`: la sezione che ospita ha una gabbia più larga dei
@@ -237,7 +280,9 @@ function RevealPanel({
             nome/prezzo diventerebbero filetti lunghissimi. Questa è la stessa
             larghezza dei paragrafi qui sopra. */}
         <div
-          className="mx-auto flex max-w-2xl flex-col gap-14 sm:gap-16"
+          className={`mx-auto flex max-w-2xl flex-col gap-14 sm:gap-16 ${
+            dark ? 'px-4 py-12 sm:px-6 sm:py-14' : ''
+          }`}
           aria-hidden={!open}
         >
           <p
