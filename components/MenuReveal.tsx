@@ -1,6 +1,6 @@
 'use client';
 
-import {useId, useState, type ReactNode} from 'react';
+import {useId, useRef, useState, type ReactNode} from 'react';
 
 /** Una voce già pronta al rendering (nome + prezzo). */
 export interface MenuRevealDish {
@@ -85,8 +85,12 @@ export interface MenuRevealProps {
    * Perché i PULSANTI vanno affiancati e i PANNELLI vanno sotto entrambi.
    * Montando due componenti separati verrebbe pulsante-pannello-pulsante-
    * pannello, col secondo pulsante spinto in fondo dal primo pannello aperto.
-   * Tenendoli insieme, i pulsanti stanno su una riga e ogni pannello si apre
-   * dove deve, indipendentemente dall'altro: si possono aprire tutti e due.
+   * Tenendoli insieme, i pulsanti stanno su una riga e i pannelli sotto.
+   *
+   * È anche l'unico modo perché siano MUTUAMENTE ESCLUSIVI: due componenti
+   * separati non saprebbero l'uno dell'altro, e per chiudere il primo quando
+   * si apre il secondo servirebbe uno stato sollevato fuori da entrambi —
+   * cioè questo, scritto in un posto peggiore.
    *
    * Con UN pannello solo il risultato è identico a com'era prima (la sezione
    * Cocktail lo usa così): un pulsante, il suo pannello sotto.
@@ -123,20 +127,41 @@ export interface MenuRevealProps {
  */
 export function MenuReveal({panels}: MenuRevealProps) {
   /*
-   * Uno stato per pannello, INDIPENDENTI: aprire la carta dei vini non chiude
-   * quella del cibo. Sono due documenti diversi e chi li confronta vuole
-   * vederli insieme.
+   * UN SOLO PANNELLO APERTO PER VOLTA. Lo stato è l'id di quello aperto, o
+   * `null`: non un flag per pannello. La forma del dato è la regola — con due
+   * booleani indipendenti "aperti insieme" sarebbe sempre uno stato possibile,
+   * da escludere a mano a ogni click; con un id solo non è rappresentabile.
+   *
+   * Prima erano indipendenti e restavano aperti entrambi, con i vini in coda al
+   * cibo: due documenti lunghi uno sotto l'altro, e il secondo che cominciava
+   * dopo quindici piatti.
    */
-  const [open, setOpen] = useState<readonly boolean[]>(() => panels.map(() => false));
+  const [openId, setOpenId] = useState<string | null>(null);
   /*
    * Gli id delle intestazioni arrivavano dall'`id` della sezione, che questo
    * componente non riceve più. `useId` li rende univoci comunque, e stabili
    * fra server e client (è la garanzia che React dà su questo hook).
    */
   const baseId = useId();
+  const buttons = useRef(new Map<string, HTMLButtonElement>());
 
-  const toggle = (index: number) =>
-    setOpen((current) => current.map((value, i) => (i === index ? !value : value)));
+  const toggle = (id: string) => {
+    const apre = openId !== id;
+    setOpenId(apre ? id : null);
+    /*
+     * Il pulsante appena premuto resta in vista. NON serve quasi mai — i
+     * pulsanti stanno SOPRA i pannelli, quindi chiudere quello aperto accorcia
+     * la pagina solo sotto di loro e la fila non si muove di un pixel — ma
+     * copre il caso in cui il cambio avvenga mentre il pulsante è al limite
+     * dello schermo, dove il ricalcolo dell'altezza può portarselo via.
+     *
+     * `block: 'nearest'` non fa NIENTE se il pulsante è già visibile, ed è il
+     * motivo per cui è sicuro chiamarlo sempre. Nessuno `smooth`: uno scatto
+     * di scorrimento non richiesto è esattamente ciò che `prefers-reduced-
+     * motion` chiede di non fare, e qui non serve a capire niente.
+     */
+    if (apre) buttons.current.get(id)?.scrollIntoView({block: 'nearest'});
+  };
 
   return (
     <>
@@ -145,25 +170,32 @@ export function MenuReveal({panels}: MenuRevealProps) {
           due pastiglie strette con l'etichetta a capo. Con un pannello solo il
           contenitore ha un figlio e non cambia nulla di visibile. */}
       <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
-        {panels.map((panel, index) => (
+        {panels.map((panel) => (
           <button
             key={panel.id}
+            ref={(node) => {
+              if (node) buttons.current.set(panel.id, node);
+              else buttons.current.delete(panel.id);
+            }}
             type="button"
-            onClick={() => toggle(index)}
-            aria-expanded={open[index]}
+            onClick={() => toggle(panel.id)}
+            /* `aria-expanded` su ENTRAMBI, sempre: quando uno si apre l'altro
+               torna a false da sé, perché legge lo stesso `openId`. Con due
+               booleani separati era la cosa più facile da dimenticare. */
+            aria-expanded={openId === panel.id}
             aria-controls={`${baseId}-${panel.id}-panel`}
             className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center rounded-full px-8 text-center text-[13px] font-medium uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
-            {open[index] ? panel.closeLabel : panel.openLabel}
+            {openId === panel.id ? panel.closeLabel : panel.openLabel}
           </button>
         ))}
       </div>
 
-      {panels.map((panel, index) => (
+      {panels.map((panel) => (
         <RevealPanel
           key={panel.id}
           panel={panel}
-          open={open[index] === true}
+          open={openId === panel.id}
           baseId={`${baseId}-${panel.id}`}
         />
       ))}
@@ -257,7 +289,7 @@ function RevealPanel({
                         </p>
                       ) : null}
                       <div className="flex items-baseline gap-3">
-                        <h4 className="font-display text-foreground min-w-0 break-words text-xl font-medium leading-tight">
+                        <h4 className="font-display text-foreground min-w-0 break-words text-left text-xl font-medium leading-tight">
                           {dish.name}
                         </h4>
                         <span
