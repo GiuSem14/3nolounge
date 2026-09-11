@@ -74,16 +74,36 @@ export const COCKTAILS: readonly CocktailItem[] = [
   {id: 'gin-tonic', name: 'Gin Tonic (base)', price: 7},
   {id: 'spritz', name: 'Aperol / Campari Spritz', price: 7, allergens: [12]},
   {id: 'negroni', name: 'Negroni', price: 8, allergens: [12]},
-  {id: 'negroni-sbagliato', name: 'Negroni Sbagliato', price: 8},
+  /*
+   * 12 CONFERMATO DAL CLIENTE l'11/09/2026: il prosecco può presentare
+   * solfiti. Era uno dei tre casi in verifica — mancava, e mancava per
+   * errore, non perché il drink ne fosse privo.
+   */
+  {id: 'negroni-sbagliato', name: 'Negroni Sbagliato', price: 8, allergens: [12]},
   {id: 'americano', name: 'Americano', price: 8, allergens: [12]},
   {id: 'long-island', name: 'Long Island', price: 8, allergens: [12]},
   {id: 'cosmopolitan', name: 'Cosmopolitan', price: 10, allergens: [12]},
   {id: 'mojito', name: 'Mojito', price: 10},
+  /*
+   * ⚠️ I QUATTRO CODICI SONO CONFERMATI DAL CLIENTE l'11/09/2026, compresi i
+   * tre fuori dall'allegato UE (15 aceto, 16 aglio, 17 cipolla): dipendono
+   * dalle SPEZIE che possono essere aggiunte a questo drink. Non sono un
+   * errore di trascrizione, ed è la voce che ha fatto scoprire che la scala
+   * del locale è più lunga di quella di legge — vedi il blocco ALLERGENI in
+   * fondo al file.
+   */
   {id: 'mexican-mojito', name: 'Mexican Mojito', price: 10, allergens: [10, 15, 16, 17]},
   {id: 'bajito', name: 'Bajito', price: 10},
   {id: 'moscow-mule', name: 'Moscow Mule', price: 10},
   {id: 'london-mule', name: 'London Mule', price: 10},
   {id: 'caipiroska', name: 'Caipiroska', price: 10},
+  /*
+   * ⚠️ NIENTE 7 (latte), ED È CORRETTO — CONFERMATO DAL CLIENTE l'11/09/2026.
+   * Qui si usa la Batida de Coco, un liquore di cocco SENZA latte: non è la
+   * versione con la crema di cocco, che il latte ce l'ha. Sta scritto perché
+   * al prossimo confronto con la carta stampata l'assenza non sembri una
+   * dimenticanza nostra: è la ricetta di questo bar.
+   */
   {id: 'pina-colada', name: 'Piña Colada', price: 10},
   {id: 'daiquiri', name: 'Daiquiri / Frozen', price: 10},
   {id: 'tequila-sunrise', name: 'Tequila Sunrise', price: 10},
@@ -117,15 +137,25 @@ export const COCKTAILS: readonly CocktailItem[] = [
  * ⚠️ ALLERGENI: CI SONO, MA NON SONO COMPLETI.
  *
  * Il Reg. UE 1169/2011 vale anche per le BEVANDE, non solo per i piatti. Da
- * settembre 2026 il cliente ha indicato dei codici allergene per 13 delle 30
+ * settembre 2026 il cliente ha indicato dei codici allergene per 14 delle 30
  * voci: sono quelli in `allergens`, ricopiati alla lettera.
  *
  * ⛔ NON SI AGGIUNGONO, NON SI CORREGGONO, NON SI DEDUCONO. Nemmeno dove
- * sembra ovvio, e i casi che sembrano ovvi sono parecchi: la Piña Colada fatta
- * con la crema di cocco ha il LATTE e qui non ha codici, i sour montati
+ * sembra ovvio, e i casi che sembrano ovvi sono parecchi — i sour montati
  * all'albume sono segnati in due casi su tre. Non è una svista da riparare: è
- * quello che il cliente ha dichiarato, e la sua ricetta la conosce lui. Tre
- * casi dubbi sono in verifica e si sistemano con la sua risposta.
+ * quello che il cliente ha dichiarato, e la sua ricetta la conosce lui.
+ *
+ * ✓ I TRE CASI DUBBI SONO CHIUSI, confermati dal cliente l'11/09/2026 e non
+ * dedotti da noi. È la differenza che dà valore a questi numeri: li ha
+ * confermati chi prepara il drink, non chi legge il regolamento.
+ *   • Negroni Sbagliato → aggiunto il 12: il prosecco può presentare solfiti.
+ *     Mancava per errore.
+ *   • Piña Colada → RESTA SENZA il 7, ed è corretto: qui si usa la Batida de
+ *     Coco, liquore di cocco senza latte. Non è la versione con la crema.
+ *   • Mexican Mojito → i quattro codici sono giusti come stanno: dipendono
+ *     dalle spezie che possono essere aggiunte.
+ * Ognuna delle tre è annotata anche sulla riga a cui si riferisce, perché è
+ * lì che qualcuno la rimetterà in discussione.
  *
  * ASSENZA DI CODICI NON VUOL DIRE "NESSUN ALLERGENE": vuol dire che per quella
  * voce non ci è stato detto niente. È la ragione per cui la nota di rinvio
