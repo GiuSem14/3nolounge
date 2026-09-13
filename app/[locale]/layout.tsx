@@ -4,6 +4,7 @@ import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {buildRestaurantJsonLd} from '@repo/ui';
 import {routing} from '@/i18n/routing';
+import {hankenGrotesk} from '@/lib/fonts';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {buildRouteMetadata, OG_IMAGE_PATH} from '@/lib/seo';
 import {absoluteUrl} from '@/lib/site-url';
@@ -157,9 +158,17 @@ export default async function LocaleLayout({
      * in globals.css non ci si appendono più (il ramo scelto è l'unico rimasto,
      * quindi vale senza condizioni). Cambiarne il valore qui non cambia più
      * nulla a schermo — per tornare indietro va ripristinato anche il CSS.
+     *
+     * `className` invece porta qualcosa che CONTA: `hankenGrotesk.variable`
+     * definisce `--font-hanken`, da cui globals.css ricava `--font-display`.
+     * Sta sull'elemento radice e non sul <body> perché la 404 e la /qr hanno un
+     * <html> proprio e devono fare la stessa cosa nello stesso posto. Toglierla
+     * non rompe niente e non si vede: fa ripiegare i titoli sul font di
+     * sistema, che è esattamente com'erano prima. Vedi lib/fonts.ts.
      */
     <html
       lang={locale}
+      className={hankenGrotesk.variable}
       data-variant="onda"
       data-logo="lockup"
       data-hero="attuale"

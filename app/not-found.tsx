@@ -4,6 +4,7 @@ import {getTranslations, setRequestLocale} from 'next-intl/server';
 import {Container, Heading, Section} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {SiteChrome} from '@/components/SiteChrome';
+import {hankenGrotesk} from '@/lib/fonts';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import './globals.css';
 
@@ -111,7 +112,17 @@ export default async function GlobalNotFound() {
   );
 
   return (
-    <html lang={IT} data-variant="onda" data-logo="lockup" data-hero="attuale">
+    /* `hankenGrotesk.variable` come in app/[locale]/layout.tsx: questa pagina
+       ha un <html> tutto suo, quindi non eredita niente da lì — senza la classe
+       i titoli della 404 uscirebbero in un carattere diverso da quelli del
+       sito, che è il genere di scarto che si nota solo dopo il go-live. */
+    <html
+      lang={IT}
+      className={hankenGrotesk.variable}
+      data-variant="onda"
+      data-logo="lockup"
+      data-hero="attuale"
+    >
       <body className="bg-background text-foreground font-body antialiased">
         <NextIntlClientProvider>
           {isLive ? <SiteChrome locale={IT}>{content}</SiteChrome> : content}

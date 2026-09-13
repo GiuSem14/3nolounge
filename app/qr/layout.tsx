@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import {hankenGrotesk} from '@/lib/fonts';
 import './qr.css';
 
 /*
@@ -9,7 +10,11 @@ import './qr.css';
  */
 export default function QrLayout({children}: {children: ReactNode}) {
   return (
-    <html lang="it">
+    /* Il font SÌ, anche se tutto il resto della /qr è indipendente dal sito:
+       qr.css dichiara `--font-display: Hanken Grotesk` come globals.css, e il
+       wordmark "3No" in cima alla pagina è proprio quel carattere. È lo stesso
+       modulo, quindi è lo stesso file scaricato, non un secondo. */
+    <html lang="it" className={hankenGrotesk.variable}>
       <body className="bg-qr-bg text-qr-fg min-h-dvh antialiased">{children}</body>
     </html>
   );

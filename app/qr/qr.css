@@ -18,6 +18,9 @@
   --color-qr-teal-fg: #04231f; /* testo scuro sul teal: contrasto AA */
   --color-qr-border: #1e4652; /* bordo dei bottoni secondari */
 
-  --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  /* Stessa correzione di globals.css: la variabile di next/font, non il solo
+     nome della famiglia — che qui come là non caricava nulla. Il font è l'unica
+     cosa che questa pagina condivide col sito (vedi app/qr/layout.tsx). */
+  --font-display: var(--font-hanken), 'Segoe UI', system-ui, sans-serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }

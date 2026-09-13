@@ -74,7 +74,20 @@
    */
   --color-turquoise: #57c4d1;
 
-  --font-display: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+  /*
+   * `--font-hanken` è definita da next/font (lib/fonts.ts) sulla classe che
+   * <html> porta addosso. Prima qui c'era il solo nome 'Hanken Grotesk', che
+   * NON caricava niente: il browser cercava un font installato in locale, non
+   * lo trovava e ripiegava in silenzio su Segoe UI. I nomi dopo la variabile
+   * restano il ripiego vero — durante lo `swap`, e se la classe non arrivasse.
+   */
+  --font-display: var(--font-hanken), 'Segoe UI', system-ui, sans-serif;
+  /*
+   * Corpo e UI restano di SISTEMA, ed è una scelta: 3No ha un'identità
+   * grottesca e pulita, e il font di sistema di ogni piattaforma è la cosa più
+   * leggibile che esista a 16px, a costo zero. Il carattere caricato serve ai
+   * titoli, dove il disegno si vede.
+   */
   --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
