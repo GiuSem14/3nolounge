@@ -18,34 +18,42 @@ import {absoluteUrl, SITE_URL} from './site-url';
 /**
  * Route INDICIZZABILI del sito, senza prefisso di lingua. `''` = home.
  *
- * ⚠️ UNA SOLA VOCE, ed è corretto. Le rotte pubbliche di 3No oggi sono due, ma
- * solo la home entra qui:
- *  - `/` → la landing di pre-apertura, che è indicizzabile di proposito
+ * TRE VOCI: la home e le due pagine legali.
+ *  - `/` → la landing di pre-apertura, indicizzabile di proposito
  *    (app/[locale]/page.tsx dichiara `robots: {index: true}`);
- *  - `/qr` → link-in-bio dei QR al tavolo. Vive FUORI dall'albero [locale]
- *    (nessun prefisso di lingua, `RoutePath` non saprebbe rappresentarla) e si
- *    dichiara `noindex` da sé in app/qr/page.tsx. Non è una route di questo
- *    tipo e non deve diventarlo.
+ *  - `/privacy` e `/cookie-policy` → vedi la nota qui sotto.
  *
- * NIENTE `/menu`, `/privacy`, `/cookie-policy`: in 3No non esistono. Elencarle
- * qui produrrebbe hreflang e voci di sitemap verso URL che rispondono 404 —
- * peggio che non averle. Si aggiungono quando si aggiungono le pagine.
- */
-export type RoutePath = '';
-
-/**
- * Nessun `LegalPath` e nessun `buildLegalMetadata`, a differenza di al-fogher:
- * 3No non ha ancora /privacy né /cookie-policy. Un tipo senza membri e una
- * funzione senza chiamanti sarebbero codice morto che sembra infrastruttura.
+ * `/qr` resta FUORI, e non è una dimenticanza: è la link-in-bio dei QR al
+ * tavolo, vive fuori dall'albero [locale] (nessun prefisso di lingua, questo
+ * tipo non saprebbe rappresentarla) e si dichiara `noindex` da sé.
  *
- * ⚠️ Vanno aggiunti INSIEME alle pagine, ed è un blocco noto al go-live: il
- * modulo di prenotazione raccoglie nome, telefono e note sulle allergie senza
- * consenso né informativa (vedi il commento su `reservation` in
- * lib/restaurant-config.ts). Il modello da copiare è al-fogher/lib/seo.ts.
+ * NIENTE `/menu`: in 3No non esiste. Il menù è una fascia della home e un
+ * pannello nella /qr, non una pagina.
+ *
+ * ── PERCHÉ LE LEGALI SONO INDICIZZABILI, A DIFFERENZA DI AL FOGHER ────────
+ *
+ * Al Fogher tiene /privacy e /cookie-policy `noindex` e fuori dalla sitemap, in
+ * un tipo `LegalPath` separato. 3No fa il contrario, ed è una scelta:
+ * un'informativa serve a essere TROVATA da chi la cerca — anche da chi non
+ * passa dalla home, anche mesi dopo aver mangiato qui — e una pagina noindex
+ * non si trova. Non c'è nessuna ragione di legge per nasconderla, e nessun
+ * danno nel mostrarla: sono due pagine di testo che non competono con niente.
+ *
+ * Messe qui, sono coerenti su tutti e tre i fronti insieme: entrano in sitemap
+ * PERCHÉ sono `index: true`, e ricevono gli hreflang che una pagina bilingue
+ * deve avere. La regola che vale sempre, e che qui non è violata, è l'altra:
+ * non mettere in sitemap un URL `noindex` — chiedere e negare l'indicizzazione
+ * nello stesso deploy (vedi il commento in app/sitemap.ts, che spiega perché
+ * `/qr` è esclusa).
+ *
+ * ⚠️ Se un domani si decidesse di allinearsi ad Al Fogher e renderle noindex,
+ * vanno tolte DA QUI — non basta cambiare le direttive robots, o la sitemap
+ * continuerebbe a chiederne l'indicizzazione.
  */
+export type RoutePath = '' | '/privacy' | '/cookie-policy';
 
 /** Elenco delle route indicizzabili: la sitemap ci itera sopra. */
-export const ROUTES: readonly RoutePath[] = [''];
+export const ROUTES: readonly RoutePath[] = ['', '/privacy', '/cookie-policy'];
 
 /** Percorso di una route in una lingua — es. ('it', '') → '/it'. */
 export function localizedPath(locale: string, path: RoutePath): string {
@@ -116,8 +124,8 @@ const ROBOTS: Metadata['robots'] = isProductionDeploy
  * hreflang, Open Graph, Twitter e direttive robots.
  *
  * @param locale  lingua della pagina (già validata dal chiamante)
- * @param path    route senza prefisso di lingua (oggi solo `''`)
- * @param key     chiave dei testi nel namespace `Metadata` (oggi solo 'home')
+ * @param path    route senza prefisso di lingua
+ * @param key     chiave dei testi nel namespace `Metadata`
  * @param titleIsAbsolute se true il titolo NON riceve il suffisso `· 3No`
  *                        (serve alla home, il cui titolo contiene già il brand)
  */
@@ -129,7 +137,7 @@ export async function buildRouteMetadata({
 }: {
   locale: string;
   path: RoutePath;
-  key: 'home';
+  key: 'home' | 'privacy' | 'cookiePolicy';
   titleIsAbsolute?: boolean;
 }): Promise<Metadata> {
   const t = await getTranslations({locale, namespace: 'Metadata'});

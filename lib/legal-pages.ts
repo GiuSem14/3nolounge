@@ -37,12 +37,12 @@
  * divergere — ed è il caso previsto dal commento che stava proprio lì. Il
  * banner ora la importa da questo file.
  */
-export const PRIVACY_POLICY_EXISTS: boolean = false;
+export const PRIVACY_POLICY_EXISTS: boolean = true;
 
 /** Percorso dell'informativa, quando esisterà. Locale aggiunto dal Link i18n. */
 export const PRIVACY_POLICY_PATH = '/privacy';
 
-export const COOKIE_POLICY_EXISTS: boolean = false;
+export const COOKIE_POLICY_EXISTS: boolean = true;
 
 /** Percorso della cookie policy, quando esisterà. Locale dal Link i18n. */
 export const COOKIE_POLICY_PATH = '/cookie-policy';

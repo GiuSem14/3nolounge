@@ -44,3 +44,29 @@ export function useHomeHref(): string {
   const pathname = usePathname();
   return pathname.startsWith(ANTEPRIMA) ? ANTEPRIMA : '/';
 }
+
+/**
+ * Se la pagina che si sta guardando È la home — comunque ci si sia arrivati.
+ *
+ * ── PERCHÉ NON BASTA `pathname === '/'` ─────────────────────────────────────
+ *
+ * Perché in pre-apertura la home completa vive su `/anteprima`, e chi la guarda
+ * lì sta guardando la home: sopra c'è l'hero a tutto schermo, col video. Un
+ * header che si credesse "su una pagina interna" si dipingerebbe solido sopra
+ * quell'hero, cioè esattamente dove deve essere trasparente.
+ *
+ * Il difetto è nato con /privacy e /cookie-policy: sono le prime pagine interne
+ * di 3No, e per farle funzionare l'header ha dovuto imparare a distinguere la
+ * home dal resto (`transparent={isHome}` in components/header/Header.tsx).
+ * Senza questa funzione la distinzione sarebbe stata giusta per due pagine e
+ * sbagliata per l'anteprima.
+ *
+ * Sta QUI accanto a `useHomeHref` e non nell'header perché è la stessa
+ * conoscenza — "in anteprima la home è un'altra" — e due copie di quella
+ * conoscenza divergerebbero. Quando la rotta di anteprima verrà cancellata,
+ * questo file se ne va con lei e il compilatore elenca da solo chi lo usava.
+ */
+export function useIsHome(): boolean {
+  const pathname = usePathname();
+  return pathname === '/' || pathname.startsWith(ANTEPRIMA);
+}

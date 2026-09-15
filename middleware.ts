@@ -27,6 +27,29 @@ function isPreviewPath(pathname: string): boolean {
   );
 }
 
+/*
+ * Pagine LEGALI, raggiungibili anche in pre-apertura.
+ *
+ * ⛔ NON È UN'ECCEZIONE DI COMODO. In pre-apertura l'holding redirige alla home
+ * tutto ciò che non è la landing, e per queste due pagine sarebbe un errore: il
+ * modulo di prenotazione rimanda all'informativa privacy e il banner dei cookie
+ * rimanda alla cookie policy. Un rimando che viene rediretto altrove non rende
+ * informato nessuno — e un consenso raccolto rimandando a una pagina che non si
+ * apre non è un consenso informato, è una casella spuntata.
+ *
+ * Restano dentro l'albero [locale] (a differenza di /qr, che vive fuori), quindi
+ * qui si controllano con il prefisso di lingua. Il nome senza prefisso è
+ * compreso perché il middleware gira PRIMA che next-intl lo aggiunga.
+ */
+const LEGAL_PATHS = ['/privacy', '/cookie-policy'];
+
+function isLegalPath(pathname: string): boolean {
+  return LEGAL_PATHS.some(
+    (path) =>
+      pathname === path || routing.locales.some((locale) => pathname === `/${locale}${path}`)
+  );
+}
+
 export default function middleware(request: NextRequest): NextResponse {
   const {pathname} = request.nextUrl;
 
@@ -63,7 +86,7 @@ export default function middleware(request: NextRequest): NextResponse {
      */
     const isPreviewRoute =
       process.env.VERCEL_ENV !== 'production' && isPreviewPath(pathname);
-    if (!isHome && !isPreviewRoute) {
+    if (!isHome && !isPreviewRoute && !isLegalPath(pathname)) {
       return NextResponse.redirect(new URL('/', request.url), 307);
     }
   }

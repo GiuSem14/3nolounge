@@ -6,6 +6,14 @@
     "home": {
       "title": "3No — Ristorante di pesce a Donnalucata",
       "description": "Ristorante di pesce sul mare di Donnalucata, cucina siciliana marina"
+    },
+    "privacy": {
+      "title": "Informativa sulla privacy",
+      "description": "Quali dati personali passano dal sito di 3No, perché, dove finiscono e per quanto tempo restano."
+    },
+    "cookiePolicy": {
+      "title": "Cookie policy",
+      "description": "I cookie che il sito di 3No usa davvero, uno per uno, con finalità e durata."
     }
   },
   "HomePage": {
@@ -422,5 +430,257 @@
     "title": "Pagina non trovata",
     "description": "La pagina che cerchi non esiste o è stata spostata.",
     "backHome": "Torna alla home"
+  },
+  "Privacy": {
+    "title": "Informativa sulla privacy",
+    "updated": "Ultimo aggiornamento: 15 settembre 2026",
+    "intro": "Questa pagina spiega quali dati personali passano da questo sito, perché, dove finiscono e per quanto tempo restano. È l’informativa prevista dall’art. 13 del Regolamento (UE) 2016/679 (GDPR). È scritta per essere letta davvero: è corta perché il sito fa poche cose, non perché ne abbiamo omesse.",
+    "sections": [
+      {
+        "heading": "Chi tratta i tuoi dati",
+        "paragraphs": [
+          "Il titolare del trattamento — chi decide che cosa farne e risponde di come vengono trattati — è:"
+        ],
+        "list": [
+          "TRENO NICCOLÒ MARIA LORENZO",
+          "P.IVA 01342030861",
+          "Sede legale: Via Federico De Roberto 36, 94015 Piazza Armerina (EN), Italia",
+          "Email: 3nolounge@gmail.com",
+          "Telefono: +39 377 379 0834"
+        ]
+      },
+      {
+        "heading": "Due indirizzi diversi, e non è un errore",
+        "paragraphs": [
+          "La sede legale qui sopra è l’indirizzo dell’impresa, e non è il posto dove si mangia. Il ristorante 3No è in Via Luigi Pirandello 47, dentro lo Zafran Boutique Hotel, 97018 Donnalucata (RG).",
+          "Per tutto ciò che riguarda i tuoi dati — richieste, reclami, esercizio dei diritti — vale il primo indirizzo. Per prenotare un tavolo o venirci a trovare, il secondo."
+        ]
+      },
+      {
+        "heading": "Quali dati raccogliamo",
+        "paragraphs": [
+          "Il sito non ha un’area riservata e non chiede di registrarsi. Appena arrivi compare il banner dei cookie, che ti chiede una scelta: quella scelta non dice chi sei e non è un dato personale — viene scritta in un cookie sul tuo browser, e il dettaglio è nella cookie policy.",
+          "L’unico punto in cui inserisci dei dati tuoi è il modulo per chiedere un tavolo. I campi sono questi, e non ce ne sono di nascosti:"
+        ],
+        "list": [
+          "Nome — obbligatorio",
+          "Persone — obbligatorio",
+          "Telefono — obbligatorio",
+          "Data — obbligatorio",
+          "Ora — obbligatorio",
+          "Note — facoltativo, testo libero"
+        ]
+      },
+      {
+        "heading": "Il campo Note e le informazioni sulla salute",
+        "paragraphs": [
+          "Il campo Note è libero, e il testo grigio che ci trovi dentro invita a segnalare allergie o intolleranze. Un’allergia alimentare è un’informazione sulla tua salute, e il GDPR la protegge più delle altre (art. 9).",
+          "La trattiamo solo perché sei tu a scrivercela, e solo per servirti in sicurezza a tavola: la base giuridica è il tuo consenso esplicito (art. 9, par. 2, lett. a), quello che dai spuntando la casella prima di inviare. Quella casella non è mai spuntata in partenza e senza la tua spunta il messaggio non parte.",
+          "Scriverla resta una tua scelta. Puoi lasciare il campo vuoto e dircelo a voce quando arrivi, o al telefono: in cucina non cambia nulla, e in quel caso non ne resta traccia scritta da nessuna parte."
+        ]
+      },
+      {
+        "heading": "Perché li trattiamo, e con quale base giuridica",
+        "paragraphs": [
+          "Finalità: dare seguito alla tua richiesta di tavolo — vedere se c’è posto, confermarti, ricontattarti se qualcosa cambia. Nient’altro: non ti mandiamo pubblicità, non ti iscriviamo a niente.",
+          "Base giuridica: l’esecuzione di misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b). Per le eventuali informazioni sulla salute nelle note vale invece il consenso esplicito, come spiegato qui sopra.",
+          "Nessuno ti obbliga a usare il modulo: si può sempre telefonare. Ma se lo usi, senza nome, persone, telefono, data e ora il tavolo non lo possiamo tenere."
+        ]
+      },
+      {
+        "heading": "Dove finiscono i dati che scrivi",
+        "paragraphs": [
+          "Questo sito non ha un server applicativo né un database. I dati del modulo non ci arrivano attraverso di esso e non esiste, qui dentro, nessun archivio in cui finiscano.",
+          "Quando premi «Invia su WhatsApp», il modulo mette insieme quello che hai scritto in un messaggio già pronto e apre WhatsApp sul tuo dispositivo. A mandarlo sei tu, dal tuo account. Se cambi idea e non lo mandi, a noi non arriva niente.",
+          "C’è però una precisazione che va fatta, perché di solito non si legge e qui conta. I dati viaggiano dentro l’indirizzo internet che il modulo apre (wa.me), scritti nell’indirizzo stesso. A seconda del dispositivo quell’indirizzo viene gestito direttamente dall’applicazione WhatsApp oppure passa prima dai server di Meta: nel secondo caso Meta vede quei dati nel momento in cui il collegamento si apre, cioè prima ancora che tu prema invio.",
+          "Il messaggio arriva al numero WhatsApp del ristorante, +39 377 379 0834, che è lo stesso numero del telefono. Insieme al testo vediamo il tuo numero e il nome del tuo profilo WhatsApp: ce li mostra l’applicazione perché il messaggio arriva da te, anche se nel modulo non li hai scritti.",
+          "Se preferisci che da questo sito non passi nulla, usa il pulsante «Chiama» accanto al modulo: fa partire una telefonata e basta."
+        ]
+      },
+      {
+        "heading": "I dati che il server registra da sé",
+        "paragraphs": [
+          "Come ogni sito, quando apri una pagina il server che te la consegna annota la richiesta: indirizzo IP, data e ora, pagina richiesta, tipo di browser. Sono dati tecnici, servono a consegnare le pagine e ad accorgersi di guasti o di attacchi, e non li usiamo per capire chi sei.",
+          "Il sito è ospitato da Vercel Inc. (Stati Uniti), che agisce come responsabile del trattamento per nostro conto e conserva quei registri secondo le proprie condizioni. La base giuridica è il nostro legittimo interesse a tenere il sito in piedi e al sicuro (art. 6, par. 1, lett. f).",
+          "Questi dati non li incrociamo con quelli del modulo, e da un indirizzo IP non abbiamo modo di risalire a una prenotazione."
+        ]
+      },
+      {
+        "heading": "A chi comunichiamo i dati",
+        "paragraphs": [
+          "A nessuno, oltre a chi serve per farti sedere a tavola. Non vendiamo, non cediamo e non comunichiamo i tuoi dati a terzi per finalità commerciali, e non riceviamo denaro da nessuno per averli.",
+          "Gli unici soggetti coinvolti sono questi:"
+        ],
+        "list": [
+          "Le persone del ristorante che gestiscono le prenotazioni.",
+          "Meta Platforms Ireland Ltd., che fornisce WhatsApp: il messaggio passa dalla sua infrastruttura ed è trattato anche secondo le sue regole.",
+          "Vercel Inc., che ospita il sito: tratta i dati tecnici di navigazione descritti sopra, non quelli del modulo."
+        ],
+        "links": [
+          {
+            "label": "Informativa privacy di WhatsApp",
+            "href": "https://www.whatsapp.com/legal/privacy-policy-eea"
+          },
+          {
+            "label": "Informativa privacy di Vercel",
+            "href": "https://vercel.com/legal/privacy-policy"
+          }
+        ]
+      },
+      {
+        "heading": "Per quanto tempo li conserviamo",
+        "paragraphs": [
+          "I messaggi restano nella chat WhatsApp del ristorante per un mese dalla ricezione, poi vengono cancellati.",
+          "Non ne teniamo altre copie: le prenotazioni non vengono ricopiate su agende, registri o gestionali. Quello che c’è, è nella chat; cancellata quella, è cancellato tutto."
+        ]
+      },
+      {
+        "heading": "Trasferimenti fuori dall’Unione Europea",
+        "paragraphs": [
+          "Il ristorante non trasferisce i tuoi dati fuori dall’Unione Europea.",
+          "Lo fanno però i due fornitori qui sopra, entrambi con società madre negli Stati Uniti. Meta e Vercel dichiarano di trasferire i dati sulla base delle clausole contrattuali tipo approvate dalla Commissione europea (art. 46, par. 2, lett. c) e, per i trasferimenti verso gli Stati Uniti, del Data Privacy Framework UE-USA. Le garanzie applicate le descrivono nelle proprie informative, che trovi linkate nella sezione «A chi comunichiamo i dati»."
+        ]
+      },
+      {
+        "heading": "Decisioni automatizzate e profilazione",
+        "paragraphs": [
+          "Non ne facciamo. Nessuna decisione che ti riguarda viene presa da un sistema automatico, non costruiamo profili e non abbiamo strumenti per farlo: come leggi nella cookie policy, su questo sito non c’è nessuno strumento di statistiche."
+        ]
+      },
+      {
+        "heading": "I tuoi diritti",
+        "paragraphs": [
+          "Puoi esercitare in ogni momento i diritti previsti dagli articoli 15-22 del GDPR:"
+        ],
+        "list": [
+          "Accesso — sapere quali tuoi dati abbiamo e ottenerne copia.",
+          "Rettifica — farli correggere se sono sbagliati o incompleti.",
+          "Cancellazione — chiederne l’eliminazione.",
+          "Limitazione — chiedere che vengano soltanto conservati, senza essere usati.",
+          "Opposizione — opporti al trattamento.",
+          "Portabilità — riceverli in un formato leggibile da un computer.",
+          "Revoca del consenso — dove il trattamento si basa sul consenso, ritirarlo quando vuoi, senza che questo tolga validità a quanto fatto prima."
+        ]
+      },
+      {
+        "heading": "Come esercitarli, e a chi rivolgersi",
+        "paragraphs": [
+          "Scrivi a 3nolounge@gmail.com oppure chiama il +39 377 379 0834. Rispondiamo entro un mese.",
+          "Se ritieni che il trattamento dei tuoi dati violi il GDPR puoi proporre reclamo al Garante per la protezione dei dati personali, oppure rivolgerti all’autorità giudiziaria."
+        ],
+        "links": [
+          {
+            "label": "Garante per la protezione dei dati personali",
+            "href": "https://www.garanteprivacy.it"
+          }
+        ]
+      },
+      {
+        "heading": "Cookie",
+        "paragraphs": [
+          "Il sito usa due cookie propri e nessuno di profilazione. L’unica cosa che carica da un server esterno è la mappa di Google nella sezione Contatti, e solo dopo che hai acconsentito. Nomi, finalità e durate sono nella cookie policy, linkata in fondo a ogni pagina."
+        ]
+      },
+      {
+        "heading": "Modifiche a questa informativa",
+        "paragraphs": [
+          "Se cambierà il modo in cui trattiamo i dati aggiorneremo questa pagina, insieme alla data di ultimo aggiornamento che leggi in alto. Le modifiche valgono da quando sono pubblicate."
+        ]
+      }
+    ]
+  },
+  "CookiePolicy": {
+    "title": "Cookie policy",
+    "updated": "Ultimo aggiornamento: 15 settembre 2026",
+    "intro": "Questa pagina elenca i cookie che il sito usa davvero, uno per uno, con la finalità e la durata vere. Sono due, più quelli che può scrivere Google se scegli di caricare la mappa.",
+    "sections": [
+      {
+        "heading": "Cosa sono i cookie",
+        "paragraphs": [
+          "I cookie sono piccoli file di testo che un sito salva nel tuo browser per ricordare qualcosa da una pagina all’altra — per esempio la lingua che stai leggendo. Alcuni li scrive il sito che stai visitando (prima parte), altri i servizi esterni incorporati nelle sue pagine (terze parti)."
+        ]
+      },
+      {
+        "heading": "Cookie tecnici — non serve il tuo consenso",
+        "paragraphs": [
+          "Fanno funzionare il sito o ricordano una tua preferenza. Non ti profilano e, ai sensi dell’art. 122 del Codice privacy, non richiedono consenso. Sono due, entrambi di prima parte:"
+        ],
+        "list": [
+          "NEXT_LOCALE — ricorda in quale lingua stai leggendo, così le pagine successive restano nella stessa. È un cookie di sessione: non ha una scadenza impostata, il browser lo cancella quando lo chiudi.",
+          "3no-consenso-cookie — ricorda la scelta che fai sul banner, accettata o rifiutata, così non te la chiediamo a ogni pagina. Durata: 6 mesi."
+        ]
+      },
+      {
+        "heading": "La mappa di Google — qui il consenso serve",
+        "paragraphs": [
+          "Nella sezione Contatti c’è una mappa fornita da Google Maps. Incorporarla significa caricare risorse dai server di Google, che a quel punto può scrivere i propri cookie sul tuo browser e raccogliere dati sulla tua visita. Per questo te lo chiediamo prima.",
+          "Finché non acconsenti la mappa non viene caricata: al suo posto trovi un riquadro con un pulsante. E non è la mappa nascosta con un trucco grafico — l’elemento che la caricherebbe non esiste proprio nella pagina, quindi verso Google non parte nessuna richiesta e nessun cookie viene scritto.",
+          "Se acconsenti, la mappa compare e Google può scrivere i suoi cookie. Quali siano e quanto durino lo decide Google, non noi: li descrive nelle proprie pagine, qui sotto.",
+          "Il pulsante «Come arrivare», invece, è un collegamento normale: non carica niente finché non ci clicchi sopra, e a quel punto ti porta su Google Maps, dove valgono le regole di Google."
+        ],
+        "links": [
+          {
+            "label": "Informativa privacy di Google",
+            "href": "https://policies.google.com/privacy"
+          },
+          {
+            "label": "Come Google usa i cookie",
+            "href": "https://policies.google.com/technologies/cookies"
+          }
+        ]
+      },
+      {
+        "heading": "Cosa questo sito NON fa",
+        "paragraphs": [
+          "Vale la pena elencarlo, perché è raro e perché è verificabile guardando la pagina mentre si carica:"
+        ],
+        "list": [
+          "Nessuno strumento di statistiche o analytics, di nessun fornitore.",
+          "Nessun cookie di profilazione o pubblicitario, di nessuno.",
+          "Nessun pulsante social che carichi risorse esterne: i rimandi ai nostri profili sono link normali.",
+          "Nessun carattere tipografico chiesto a un server esterno: il font dei titoli, Hanken Grotesk, viene scaricato quando il sito viene costruito e poi servito dal nostro dominio come le immagini. Verso Google Fonts non parte nessuna richiesta.",
+          "Nessuna newsletter, nessun sistema di pagamento, nessun modulo che invii dati a un server.",
+          "Nessun servizio di terze parti caricato senza il tuo consenso: l’unico è la mappa, e aspetta che tu dica di sì."
+        ]
+      },
+      {
+        "heading": "La pagina del codice QR",
+        "paragraphs": [
+          "I codici QR sui tavoli portano a una pagina di soli collegamenti, con il menù, il telefono e le indicazioni. Quella pagina non scrive nessun cookie — nemmeno quello della lingua — e non carica niente da server esterni: il menù che si apre è già dentro la pagina.",
+          "Non ricorda nemmeno quale scheda del menù avevi aperto: chiusa la pagina, non resta niente né sul tuo telefono né da noi."
+        ]
+      },
+      {
+        "heading": "Come cambiare idea",
+        "paragraphs": [
+          "Puoi modificare la tua scelta quando vuoi, con il riquadro qui sotto o con «Preferenze cookie» in fondo a ogni pagina.",
+          "Se rifiuti dopo aver accettato, la mappa smette di essere caricata da subito. I cookie che Google ha già scritto restano però nel tuo browser finché non li cancelli tu: come farlo è spiegato qui sotto."
+        ]
+      },
+      {
+        "heading": "Gestire i cookie dal browser",
+        "paragraphs": [
+          "Ogni browser permette di vedere, bloccare e cancellare i cookie dalle proprie impostazioni, di solito alla voce «Cookie» o «Privacy e sicurezza». Attenzione: bloccare tutti i cookie può impedire il funzionamento corretto di alcune parti del sito, compresa quella che ricorda la scelta che hai appena fatto."
+        ],
+        "links": [
+          {
+            "label": "Google Chrome",
+            "href": "https://support.google.com/chrome/answer/95647"
+          },
+          {
+            "label": "Mozilla Firefox",
+            "href": "https://support.mozilla.org/kb/protezione-antitracciamento-avanzata-firefox-desktop"
+          },
+          {
+            "label": "Safari",
+            "href": "https://support.apple.com/it-it/guide/safari/sfri11471/mac"
+          },
+          {
+            "label": "Microsoft Edge",
+            "href": "https://support.microsoft.com/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
+          }
+        ]
+      }
+    ]
   }
 }

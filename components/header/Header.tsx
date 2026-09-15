@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import {Header as SharedHeader} from '@repo/ui/client';
 import {Link} from '@/i18n/navigation';
+import {useIsHome} from '@/lib/home-href';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {anchorOf} from '@/lib/sections';
 import {Logo} from './Logo';
@@ -16,12 +17,17 @@ import {useNavItems} from './use-nav-items';
  * brand o dal routing — logo, voci di nav, etichette localizzate, selettori di
  * lingua, footer Instagram, ancora "Prenota" — passati come props/slot.
  *
- * `transparent`: 3No monta l'header SOLO su pagine che aprono con l'hero a
- * tutto schermo (vedi SiteChrome), quindi è sempre trasparente in cima e
- * diventa solido allo scroll. Se un giorno arriveranno pagine interne senza
- * hero (una /menu, come in Al Fogher), qui va replicato il check `isHome` di
- * Al Fogher: su fondo chiaro senza foto sotto, un header trasparente non si
- * legge.
+ * `transparent`: SOLO sulla home, dove sotto c'è l'hero a tutto schermo. Qui
+ * c'era scritto che 3No non aveva pagine interne e che il giorno in cui ne
+ * fossero arrivate andava replicato il check `isHome` di Al Fogher, «perché su
+ * fondo chiaro senza foto sotto un header trasparente non si legge». Quel
+ * giorno è arrivato con /privacy e /cookie-policy, e il check è qui sotto: su
+ * quelle pagine l'header nasce solido, e i suoi testi — che da trasparente sono
+ * `text-background`, cioè chiari — non finiscono bianchi su bianco.
+ *
+ * Insieme al colore cambia anche DOVE PORTANO le voci: le ancore della home
+ * (#menu, #chef…) da una pagina interna non puntano a niente. Le rende assolute
+ * `use-nav-items.ts`; la CTA "Prenota", che non passa di lì, è gestita qui.
  *
  * ── MENU MOBILE: variante 'panel', vestita di scuro ─────────────────────────
  *
@@ -48,8 +54,32 @@ export function Header() {
   const t = useTranslations('Header');
   const tCta = useTranslations('Cta');
   const navItems = useNavItems();
+  const locale = useLocale();
   const {identity, social} = restaurantConfig;
   const phone = restaurantConfig.reservation.location.phone;
+
+  /*
+   * `useIsHome` (lib/home-href.ts) e non un confronto scritto qui: in
+   * pre-apertura la home completa vive su /anteprima, e lì l'header deve
+   * restare TRASPARENTE perché sotto c'è l'hero. Quel "dove sta la home oggi"
+   * è già scritto una volta in quel file, insieme al link del marchio.
+   *
+   * Si risolve durante il render lato server di questo componente client, non
+   * dopo l'idratazione: l'header esce già solido nell'HTML delle pagine legali,
+   * senza un lampo di testo chiaro su fondo chiaro a ogni apertura.
+   */
+  const isHome = useIsHome();
+
+  /*
+   * "Prenota" è l'ancora sentinella '#prenota', che il ReservationModal
+   * intercetta. Da una pagina interna quel click non trova nessun listener
+   * montato su quella pagina... anzi lo trova, perché il listener è delegato sul
+   * document e SiteChrome c'è anche qui: il form si apre lo stesso. Resta però
+   * l'href, che senza prefisso punterebbe a '#prenota' della pagina corrente:
+   * senza JavaScript non porterebbe da nessuna parte. Con il locale davanti,
+   * degrada su "torna alla home e vai al form".
+   */
+  const reserveHref = isHome ? anchorOf('reserve') : `/${locale}${anchorOf('reserve')}`;
 
   /* Instagram: reso solo se il config lo dichiara — stesso gate di prima. */
   const instagramLink = social.instagram ? (
@@ -79,11 +109,11 @@ export function Header() {
 
   return (
     <SharedHeader
-      transparent
+      transparent={isHome}
       link={Link}
       logo={<Logo />}
       navItems={navItems}
-      reserveCta={{href: anchorOf('reserve'), label: tCta('reserve')}}
+      reserveCta={{href: reserveHref, label: tCta('reserve')}}
       labels={{openMenu: t('openMenu'), closeMenu: t('closeMenu'), mainNav: t('mainNav')}}
       languageSwitcher={<LanguageSwitcher />}
       /* ----- Menu mobile "a pannello", scuro (vedi la nota in cima) ----- */
@@ -111,7 +141,7 @@ export function Header() {
            la regola su #mobile-menu rimappa primary su secondary, esattamente
            come fanno le fasce scure. Qui non si scrive un colore a mano. */
         <a
-          href={anchorOf('reserve')}
+          href={reserveHref}
           className="bg-primary text-primary-foreground font-ui hover:bg-primary/90 focus-visible:ring-accent focus-visible:ring-offset-background flex min-h-[52px] w-full items-center justify-center rounded-full px-6 text-[13px] font-medium uppercase tracking-[0.12em] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           {tCta('reserveTable')}

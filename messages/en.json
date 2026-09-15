@@ -6,6 +6,14 @@
     "home": {
       "title": "3No — Seafood restaurant in Donnalucata",
       "description": "Seafood restaurant on the sea of Donnalucata, Sicilian coastal cuisine"
+    },
+    "privacy": {
+      "title": "Privacy notice",
+      "description": "What personal data passes through the 3No website, why, where it ends up and how long it stays."
+    },
+    "cookiePolicy": {
+      "title": "Cookie policy",
+      "description": "The cookies the 3No website actually uses, one by one, with purpose and duration."
     }
   },
   "HomePage": {
@@ -422,5 +430,257 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has been moved.",
     "backHome": "Back to home"
+  },
+  "Privacy": {
+    "title": "Privacy notice",
+    "updated": "Last updated: 15 September 2026",
+    "intro": "This page explains what personal data passes through this website, why, where it ends up and how long it stays there. It is the information notice required by Article 13 of Regulation (EU) 2016/679 (GDPR). It is short because the site does very little — not because anything has been left out.",
+    "sections": [
+      {
+        "heading": "Who processes your data",
+        "paragraphs": [
+          "The data controller — the person who decides what happens to your data and answers for it — is:"
+        ],
+        "list": [
+          "TRENO NICCOLÒ MARIA LORENZO",
+          "VAT no. 01342030861",
+          "Registered office: Via Federico De Roberto 36, 94015 Piazza Armerina (EN), Italy",
+          "Email: 3nolounge@gmail.com",
+          "Phone: +39 377 379 0834"
+        ]
+      },
+      {
+        "heading": "Two different addresses, and that is not a mistake",
+        "paragraphs": [
+          "The registered office above is the business address, and it is not where you eat. The restaurant, 3No, is at Via Luigi Pirandello 47, inside the Zafran Boutique Hotel, 97018 Donnalucata (RG), Italy.",
+          "For anything to do with your data — requests, complaints, exercising your rights — use the first address. To book a table or come and find us, the second."
+        ]
+      },
+      {
+        "heading": "What data we collect",
+        "paragraphs": [
+          "The site has no login area and asks you to register for nothing. As soon as you arrive the cookie banner appears and asks you to make a choice: that choice says nothing about who you are and is not personal data — it is written to a cookie in your browser, and the details are in the cookie policy.",
+          "The only place where you enter data of your own is the form used to request a table. These are the fields, and there are no hidden ones:"
+        ],
+        "list": [
+          "Name — required",
+          "Number of people — required",
+          "Phone — required",
+          "Date — required",
+          "Time — required",
+          "Notes — optional, free text"
+        ]
+      },
+      {
+        "heading": "The Notes field and data concerning health",
+        "paragraphs": [
+          "The Notes field is free text, and the grey hint inside it invites you to tell us about allergies or intolerances. A food allergy is information about your health, which the GDPR protects more strictly than the rest (Article 9).",
+          "We process it only because you chose to tell us, and only so that we can serve you safely at the table: the legal basis is your explicit consent (Article 9(2)(a)), which you give by ticking the box before sending. That box is never pre-ticked, and without your tick the message does not go anywhere.",
+          "Writing it down remains your choice. You can leave the field empty and tell us in person when you arrive, or over the phone: it makes no difference in the kitchen, and in that case nothing is written down anywhere."
+        ]
+      },
+      {
+        "heading": "Why we process it, and on what legal basis",
+        "paragraphs": [
+          "Purpose: to act on your request for a table — check whether there is room, confirm it, get back to you if something changes. Nothing else: we send you no advertising and sign you up to nothing.",
+          "Legal basis: steps taken at your request prior to entering into a contract (Article 6(1)(b)). For any health information in the notes, the basis is instead your explicit consent, as explained above.",
+          "Nobody obliges you to use the form — you can always call. But if you do use it, without a name, number of people, phone, date and time we cannot hold the table."
+        ]
+      },
+      {
+        "heading": "Where the data you type ends up",
+        "paragraphs": [
+          "This site has no application server and no database. Form data does not reach us through it, and there is no archive inside this site for it to land in.",
+          "When you press “Send on WhatsApp”, the form assembles what you have written into a ready-made message and opens WhatsApp on your device. You are the one who sends it, from your own account. If you change your mind and do not send it, nothing reaches us.",
+          "There is one point worth spelling out, because it is rarely mentioned and it matters here. The data travels inside the web address the form opens (wa.me), written into the address itself. Depending on your device, that address is either handled directly by the WhatsApp app or goes through Meta’s servers first: in the second case Meta sees that data the moment the link opens — that is, before you press send.",
+          "The message arrives at the restaurant’s WhatsApp number, +39 377 379 0834, which is the same as the phone number. Along with the text we also see your number and your WhatsApp profile name: the app shows them to us because the message comes from you, even if you did not type them into the form.",
+          "If you would rather nothing passed through this site at all, use the “Call” button next to the form: it places a phone call and nothing else."
+        ]
+      },
+      {
+        "heading": "The data the server records by itself",
+        "paragraphs": [
+          "As with any website, when you open a page the server delivering it records the request: IP address, date and time, page requested, browser type. This is technical data; it exists so that pages can be delivered and so that faults or attacks can be noticed, and we do not use it to work out who you are.",
+          "The site is hosted by Vercel Inc. (United States), which acts as a processor on our behalf and keeps those logs under its own terms. The legal basis is our legitimate interests in keeping the site running and secure (Article 6(1)(f)).",
+          "We do not cross-reference this data with the form data, and there is no way for us to get from an IP address to a booking."
+        ]
+      },
+      {
+        "heading": "Who we share your data with",
+        "paragraphs": [
+          "Nobody beyond those needed to seat you. We do not sell, trade or disclose your data to third parties for commercial purposes, and nobody pays us for it.",
+          "The only parties involved are these:"
+        ],
+        "list": [
+          "The people at the restaurant who handle bookings.",
+          "Meta Platforms Ireland Ltd., which provides WhatsApp: the message travels through its infrastructure and is also processed under its own rules.",
+          "Vercel Inc., which hosts the site: it processes the technical browsing data described above, not the form data."
+        ],
+        "links": [
+          {
+            "label": "WhatsApp privacy policy",
+            "href": "https://www.whatsapp.com/legal/privacy-policy-eea"
+          },
+          {
+            "label": "Vercel privacy policy",
+            "href": "https://vercel.com/legal/privacy-policy"
+          }
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "Messages stay in the restaurant’s WhatsApp chat for one month from the day they arrive, and are then deleted.",
+          "We keep no other copies: bookings are not copied into diaries, registers or booking software. What exists is in the chat; delete that, and it is all gone."
+        ]
+      },
+      {
+        "heading": "Transfers outside the European Union",
+        "paragraphs": [
+          "The restaurant does not transfer your data outside the European Union.",
+          "The two providers above do, as both have a United States parent company. Meta and Vercel state that they transfer data on the basis of the standard contractual clauses approved by the European Commission (Article 46(2)(c)) and, for transfers to the United States, of the EU-US Data Privacy Framework. The safeguards they apply are described in their own notices, linked in the “Who we share your data with” section."
+        ]
+      },
+      {
+        "heading": "Automated decision-making and profiling",
+        "paragraphs": [
+          "We do none. No decision concerning you is taken by an automated system, we build no profiles and we have no tools to do so: as the cookie policy explains, this site carries no analytics of any kind."
+        ]
+      },
+      {
+        "heading": "Your rights",
+        "paragraphs": [
+          "You may exercise the rights set out in Articles 15 to 22 of the GDPR at any time:"
+        ],
+        "list": [
+          "Access — find out what data of yours we hold and obtain a copy.",
+          "Rectification — have it corrected if it is wrong or incomplete.",
+          "Erasure — ask for it to be deleted.",
+          "Restriction — ask that it only be stored and not used.",
+          "Objection — object to the processing.",
+          "Portability — receive it in a machine-readable format.",
+          "Withdrawal of consent — where processing is based on consent, withdraw it whenever you like, without affecting the lawfulness of processing carried out beforehand."
+        ]
+      },
+      {
+        "heading": "How to exercise them, and who to turn to",
+        "paragraphs": [
+          "Write to 3nolounge@gmail.com or call +39 377 379 0834. We reply within one month.",
+          "If you believe the processing of your data infringes the GDPR you may lodge a complaint with the Garante per la protezione dei dati personali, the Italian supervisory authority, or seek a judicial remedy."
+        ],
+        "links": [
+          {
+            "label": "Garante per la protezione dei dati personali (Italian supervisory authority)",
+            "href": "https://www.garanteprivacy.it"
+          }
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "paragraphs": [
+          "The site uses two of its own cookies and none for profiling. The only thing it loads from an outside server is the Google map in the Contact section, and only once you have consented. Names, purposes and durations are in the cookie policy, linked at the bottom of every page."
+        ]
+      },
+      {
+        "heading": "Changes to this notice",
+        "paragraphs": [
+          "If the way we handle data changes, we will update this page along with the last-updated date at the top. Changes take effect when they are published."
+        ]
+      }
+    ]
+  },
+  "CookiePolicy": {
+    "title": "Cookie policy",
+    "updated": "Last updated: 15 September 2026",
+    "intro": "This page lists the cookies the site actually uses, one by one, with their real purpose and duration. There are two, plus whatever Google may write if you choose to load the map.",
+    "sections": [
+      {
+        "heading": "What cookies are",
+        "paragraphs": [
+          "Cookies are small text files a site saves in your browser to remember something from one page to the next — the language you are reading in, for instance. Some are written by the site you are visiting (first party), others by external services embedded in its pages (third party)."
+        ]
+      },
+      {
+        "heading": "Technical cookies — no consent needed",
+        "paragraphs": [
+          "These make the site work or remember a preference of yours. They do not profile you and, under Article 122 of the Italian Privacy Code — the provision that implements the ePrivacy Directive in Italy — they require no consent. There are two, both first party:"
+        ],
+        "list": [
+          "NEXT_LOCALE — remembers which language you are reading in, so the next pages stay in the same one. It is a session cookie: it has no expiry set, and your browser deletes it when you close it.",
+          "3no-consenso-cookie — remembers the choice you make on the banner, accepted or refused, so we do not ask again on every page. Duration: 6 months."
+        ]
+      },
+      {
+        "heading": "The Google map — this is where consent is needed",
+        "paragraphs": [
+          "The Contact section carries a map provided by Google Maps. Embedding it means loading resources from Google’s servers, which can then write their own cookies in your browser and collect data about your visit. That is why we ask you first.",
+          "Until you consent, the map is not loaded: in its place you find a panel with a button. And it is not the map hidden by a graphical trick — the element that would load it does not exist in the page at all, so no request goes out to Google and no cookie is written.",
+          "If you consent, the map appears and Google may write its cookies. Which ones, and for how long, is Google’s decision rather than ours: they are described on Google’s own pages, linked below.",
+          "The “Directions” button is an ordinary link: it loads nothing until you click it, and at that point it takes you to Google Maps, where Google’s rules apply."
+        ],
+        "links": [
+          {
+            "label": "Google privacy policy",
+            "href": "https://policies.google.com/privacy"
+          },
+          {
+            "label": "How Google uses cookies",
+            "href": "https://policies.google.com/technologies/cookies"
+          }
+        ]
+      },
+      {
+        "heading": "What this site does NOT do",
+        "paragraphs": [
+          "Worth listing, because it is rare and because you can check it yourself while the page loads:"
+        ],
+        "list": [
+          "No statistics or analytics tool, from any provider.",
+          "No profiling or advertising cookies, from anyone.",
+          "No social buttons that load external resources: the links to our profiles are ordinary links.",
+          "No typeface requested from an outside server: the heading font, Hanken Grotesk, is downloaded when the site is built and then served from our own domain, like the images. No request goes out to Google Fonts.",
+          "No newsletter, no payment system, no form that sends data to a server.",
+          "No third-party service loaded without your consent: the only one is the map, and it waits for you to say yes."
+        ]
+      },
+      {
+        "heading": "The QR code page",
+        "paragraphs": [
+          "The QR codes on the tables lead to a page of links only, with the menu, the phone number and directions. That page writes no cookies at all — not even the language one — and loads nothing from external servers: the menu it opens is already inside the page.",
+          "It does not even remember which menu tab you had open: close the page and nothing is left, neither on your phone nor with us."
+        ]
+      },
+      {
+        "heading": "Changing your mind",
+        "paragraphs": [
+          "You can change your choice whenever you like, using the panel below or “Cookie preferences” at the bottom of every page.",
+          "If you refuse after having accepted, the map stops being loaded immediately. Cookies Google has already written stay in your browser until you delete them yourself: how to do that is explained below."
+        ]
+      },
+      {
+        "heading": "Managing cookies from your browser",
+        "paragraphs": [
+          "Every browser lets you view, block and delete cookies from its own settings, usually under “Cookies” or “Privacy and security”. Be aware that blocking all cookies can stop parts of the site from working properly, including the part that remembers the choice you have just made."
+        ],
+        "links": [
+          {
+            "label": "Google Chrome",
+            "href": "https://support.google.com/chrome/answer/95647"
+          },
+          {
+            "label": "Mozilla Firefox",
+            "href": "https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop"
+          },
+          {
+            "label": "Safari",
+            "href": "https://support.apple.com/guide/safari/sfri11471/mac"
+          },
+          {
+            "label": "Microsoft Edge",
+            "href": "https://support.microsoft.com/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09"
+          }
+        ]
+      }
+    ]
   }
 }

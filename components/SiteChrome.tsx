@@ -44,9 +44,11 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
    * ['phone']) e nessuna guard poteva intercettarlo, perché
    * `collectConfigIssues` ispeziona l'oggetto config, non i componenti.
    *
-   * Oggi il campo è vuoto ⇒ `whatsappNumber` resta undefined ⇒ ReservationModal
-   * NON rende affatto la via WhatsApp e lascia solo il "Chiama" (tel:).
-   * È voluto: meglio nessun canale che un canale che scrive a un estraneo.
+   * Dal 15/09/2026 il campo è VALORIZZATO (WhatsApp Business attivo sullo
+   * stesso numero del telefono), quindi `whatsappNumber` c'è e ReservationModal
+   * rende il form completo. Prima era vuoto e restava il solo "Chiama" (tel:) —
+   * questo commento diceva ancora così, ed è stato corretto insieme
+   * all'informativa privacy, che quel flusso ora lo descrive per intero.
    */
   const whatsappNumber = reservationConfig.location.whatsappPhone.trim() || undefined;
 

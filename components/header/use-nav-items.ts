@@ -1,7 +1,7 @@
 'use client';
 
-import {useTranslations} from 'next-intl';
-import {getNavSections, type NavItem} from '@repo/ui';
+import {useLocale, useTranslations} from 'next-intl';
+import {getNavSections, isRouteHref, type NavItem} from '@repo/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {isSectionLive} from '@/lib/sections';
 
@@ -18,11 +18,27 @@ import {isSectionLive} from '@/lib/sections';
  */
 export function useNavItems(): readonly NavItem[] {
   const t = useTranslations('Nav');
+  const locale = useLocale();
   return getNavSections(restaurantConfig)
     .filter((section) => isSectionLive(section.id))
     .map((section) => ({
       id: section.id,
-      href: section.href,
+      /*
+       * ANCORE ASSOLUTE E CON IL LOCALE: '#menu' diventa '/it#menu'.
+       *
+       * Finché l'header viveva solo sulla home, '#menu' bastava: era uno scroll
+       * nella pagina che si stava già leggendo. Dalle pagine legali no —
+       * '#menu' su /it/privacy cerca una sezione che lì non esiste, e il click
+       * non fa niente. Con il prefisso torna alla home e scrolla, che è quello
+       * che la voce promette.
+       *
+       * Sulla home il comportamento non cambia: il browser riconosce che
+       * l'indirizzo è la pagina corrente e fa lo stesso scroll di prima.
+       * `isRouteHref` lascia stare le voci che sono già rotte (oggi nessuna):
+       * a quelle il prefisso di lingua lo mette il Link i18n dentro NavLinks,
+       * e metterlo due volte darebbe '/it/it/...'.
+       */
+      href: isRouteHref(section.href) ? section.href : `/${locale}${section.href}`,
       label: t(section.id)
     }));
 }

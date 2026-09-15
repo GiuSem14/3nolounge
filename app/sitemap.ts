@@ -11,9 +11,12 @@ import {absoluteUrl} from '@/lib/site-url';
  * mappa arriva da `languageAlternates()`, la stessa che alimenta gli hreflang
  * nel <head>. Una sola fonte, così sitemap e pagine non possono divergere.
  *
- * ── OGGI: 2 URL (1 route × 2 lingue) ────────────────────────────────────────
- * Solo `/it` e `/en`. È QUI che si vede lo stato di pre-apertura: finché il
- * sito è in holding l'unica pagina con contenuto è la landing.
+ * ── OGGI: 6 URL (3 route × 2 lingue) ─────────────────────────────
+ * La landing (`/it`, `/en`) e le due pagine legali, in entrambe le lingue. Si
+ * vede ancora lo stato di pre-apertura: finché il sito è in holding l'unica
+ * pagina di CONTENUTO è la landing — le altre due sono documenti, che però
+ * devono essere raggiungibili e trovabili già adesso, perché il modulo di
+ * prenotazione e il banner dei cookie ci rimandano.
  *
  * `/qr` resta FUORI, di proposito. Non è una dimenticanza:
  *  - la pagina si dichiara `noindex` da sé (app/qr/page.tsx), e una sitemap è
@@ -27,7 +30,7 @@ import {absoluteUrl} from '@/lib/site-url';
  *    hreflang: non entrerebbe comunque in questa struttura.
  *
  * Aggiungendo una route basta aggiungerla a `ROUTES` in lib/seo.ts: qui non si
- * tocca niente.
+ * tocca niente — ed è esattamente com'è andata con le due legali.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.flatMap((path) =>
@@ -38,7 +41,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       // pubblicato è cambiato.
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
-      // Una sola route: la home vale 1. Le due lingue sono pari fra loro.
+      /*
+       * La home vale 1, le legali 0,8. Non è un ordine di importanza per chi
+       * legge: `priority` è un suggerimento al crawler su cosa riscansionare
+       * più spesso, e la landing cambia mentre un'informativa no. Google lo
+       * ignora da anni, ma dichiararlo coerente costa zero. Le due lingue
+       * restano pari fra loro.
+       */
       priority: path === '' ? 1 : 0.8,
       alternates: {
         languages: Object.fromEntries(
