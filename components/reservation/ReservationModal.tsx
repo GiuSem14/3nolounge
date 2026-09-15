@@ -44,10 +44,18 @@ import {PRIVACY_POLICY_EXISTS, PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
  * all'informativa. Il modello è `ReservationFormModal` di @repo/ui, che Al
  * Fogher usa già: stesse chiavi, stesso testo che cita le allergie per nome.
  *
- * ⛔ L'INFORMATIVA DI 3No NON ESISTE ANCORA. Finché `PRIVACY_POLICY_EXISTS` è
- * false il link non viene reso (un rimando a una pagina che risponde 404 è
- * peggio di nessun rimando) e la guard FA FALLIRE check-config e il build di
- * produzione — vedi lib/config-checks.ts. Non è una nota: è un blocco.
+ * ✓ L'INFORMATIVA ORA C'È, e `PRIVACY_POLICY_EXISTS` è true: la casella rende
+ * il rimando a /privacy in scheda nuova. Qui c'era scritto il contrario, con la
+ * guard che bloccava il build finché la pagina mancava — blocco caduto col
+ * commit dell'informativa.
+ *
+ * ⛔ IL TESTO DELLA CASELLA E L'INFORMATIVA DEVONO DIRE LA STESSA COSA. Oggi
+ * combaciano su tre punti, e sono i tre che contano: cita le allergie per nome,
+ * qualifica la spunta come CONSENSO ESPLICITO e nomina l'art. 9. Sono le stesse
+ * parole della §4 dell'informativa («la base giuridica è il tuo consenso
+ * esplicito, art. 9 par. 2 lett. a, quello che dai spuntando la casella»). Se
+ * un domani divergono, non è una questione di stile: uno dei due documenti sta
+ * descrivendo un trattamento che non avviene.
  */
 
 /** Digits-only per wa.me. */
@@ -115,11 +123,14 @@ export interface ReservationModalProps {
    * prenotazione, da `reservation.location.whatsappPhone` del config.
    *
    * ASSENTE = il ristorante non offre WhatsApp: il pannello non rende né il
-   * form né il bottone "Invia su WhatsApp", e resta il solo "Chiama" (tel:). È
-   * il caso di 3No oggi. Un form senza destinazione sarebbe peggio di nessun
-   * form: inviterebbe a compilare campi che non arrivano da nessuna parte —
-   * e, da quando c'è la checkbox, a dare un consenso per un invio che non
-   * avviene.
+   * form né il bottone "Invia su WhatsApp", e resta il solo "Chiama" (tel:).
+   * Un form senza destinazione sarebbe peggio di nessun form: inviterebbe a
+   * compilare campi che non arrivano da nessuna parte e, da quando c'è la
+   * checkbox, a dare un consenso per un invio che non avviene.
+   *
+   * NON è più il caso di 3No: WhatsApp Business è attivo dal 15/09/2026 e il
+   * numero c'è in config, quindi il form si rende per intero. Questa riga
+   * diceva ancora il contrario.
    */
   whatsappNumber?: string;
   /** Href del pulsante "Chiama" (es. 'tel:+393773790834'). */
@@ -332,15 +343,32 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
   const consentId = 'rf-consent';
   const consentErrorId = 'rf-consent-error';
   const dataNoteId = 'rf-data-note';
+  /*
+   * ⚠️ `border-foreground/50` e NON `border-border`.
+   *
+   * Il token `--color-border` su questo fondo fa 1,25:1 — misurato — contro i
+   * 3:1 che WCAG 1.4.11 chiede al contorno di un controllo. Su questo bottone e
+   * sui campi qui sotto il bordo È il controllo: il fondo è lo stesso del
+   * pannello, quindi senza contorno visibile non si vede dove finisce il
+   * bersaglio da toccare. `foreground/50` fa 3,07:1, il valore neutro più
+   * leggero che supera la soglia (le alternative misurate: foreground/45 2,69,
+   * primary/70 3,06 ma virato di colore, muted 4,07 troppo marcato).
+   *
+   * Il token globale resta com'è: lo usano card, filetti e separatori di tutto
+   * il sito, dove è decorazione e 1.4.11 non si applica. Cambiarlo lì per
+   * sistemare un form vorrebbe dire ridisegnare il sito per un bottone.
+   */
   const callButtonClass =
-    'border-border text-foreground font-ui hover:bg-foreground/5 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
+    'border-foreground/50 text-foreground font-ui hover:bg-foreground/5 focus-visible:ring-primary focus-visible:ring-offset-background inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border px-6 text-[13px] font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2';
   const callIcon = (
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.5-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.2 2.3z" />
     </svg>
   );
+  // Stesso ragionamento del bordo qui sopra: un campo il cui contorno non si
+  // vede è un campo che non si vede.
   const fieldClass =
-    'border-border bg-background text-foreground focus:border-primary focus:ring-primary/30 mt-1.5 w-full rounded-lg border px-3 py-2.5 text-base outline-none focus:ring-2';
+    'border-foreground/50 bg-background text-foreground focus:border-primary focus:ring-primary/30 mt-1.5 w-full rounded-lg border px-3 py-2.5 text-base outline-none focus:ring-2';
   const labelClass = 'font-ui text-foreground/80 text-sm font-medium';
 
   return (
@@ -471,13 +499,51 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
               >
                 {/* Il link compare SOLO se l'informativa esiste: rimandare a un
                     404 non renderebbe il consenso più informato, lo renderebbe
-                    falso. Stessa tecnica di COOKIE_POLICY_EXISTS nel banner. */}
+                    falso. Stessa tecnica di COOKIE_POLICY_EXISTS nel banner.
+                    Dal commit dell'informativa il flag è `true`, quindi oggi si
+                    rende sempre questo ramo — l'altro resta vivo per TypeScript
+                    e come rete se un domani la pagina sparisse. */}
                 {PRIVACY_POLICY_EXISTS ? (
                   <>
                     {f('consentBefore')}
                     <Link
                       href={PRIVACY_POLICY_PATH}
                       target="_blank"
+                      /*
+                       * `rel` esplicito come ovunque nel repo. I browser
+                       * moderni implicano `noopener` su target="_blank", ma
+                       * "implicito nei browser aggiornati" non è una garanzia
+                       * che si scrive in un form che raccoglie dati sulla
+                       * salute.
+                       */
+                      rel="noopener noreferrer"
+                      /*
+                       * SECONDA RETE, e va detto che oggi è inerte.
+                       *
+                       * Questo link vive dentro la `<label>` della casella di
+                       * consenso, e la domanda è: cliccandolo si spunta anche
+                       * la casella? Sarebbe grave — un consenso dato da chi
+                       * voleva solo leggere l'informativa non è inequivocabile
+                       * (art. 4(11) GDPR).
+                       *
+                       * MISURATO, non dedotto: riprodotta la stessa struttura
+                       * con un href che non naviga, il click sul link NON
+                       * cambia la casella — né con questo `stopPropagation` né
+                       * senza. La protezione vera è la specifica HTML, che
+                       * esclude l'attivazione della label quando il bersaglio
+                       * del click è contenuto interattivo, e un `<a href>` lo
+                       * è. (Controprova nello stesso test: il click sul TESTO
+                       * della label spunta, come deve.)
+                       *
+                       * La riga resta lo stesso, ed è una scelta: costa un
+                       * carattere, e l'unico scenario in cui servirebbe è un
+                       * browser che sbaglia — dove il danno sarebbe un consenso
+                       * raccolto per errore su dati sulla salute. È lo stesso
+                       * criterio delle altre doppie reti del progetto
+                       * (`dynamicParams` + `hasLocale`, il redirect del
+                       * middleware + `notFound()`).
+                       */
+                      onClick={(event) => event.stopPropagation()}
                       className="text-primary focus-visible:ring-primary rounded-sm font-medium underline underline-offset-2 outline-none focus-visible:ring-2"
                     >
                       {f('consentLink')}

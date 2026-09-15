@@ -401,10 +401,10 @@
       "required": "Compila nome, persone, data, ora e telefono.",
       "consentBefore": "Ho letto l’",
       "consentLink": "informativa privacy",
-      "consentAfter": " e acconsento al trattamento dei miei dati — comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — per gestire questa richiesta.",
-      "consentNoPolicy": "Acconsento al trattamento dei miei dati — comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — per gestire questa richiesta.",
+      "consentAfter": " e do il mio consenso esplicito al trattamento dei dati per gestire questa richiesta, comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — che sono dati sulla salute (art. 9 GDPR).",
+      "consentNoPolicy": "Do il mio consenso esplicito al trattamento dei dati per gestire questa richiesta, comprese le eventuali informazioni su allergie o intolleranze che scrivo nelle note — che sono dati sulla salute (art. 9 GDPR).",
       "consentRequired": "Per inviare la richiesta devi prima accettare l’informativa privacy.",
-      "dataNote": "I dati che scrivi qui servono solo a comporre il messaggio WhatsApp che invii tu dal tuo telefono: non passano da nessun server di questo sito."
+      "dataNote": "Quello che scrivi non passa da nessun server di questo sito: serve a comporre il messaggio WhatsApp, che invii tu dal tuo telefono. Viaggia però dentro l’indirizzo che apriamo, quindi Meta può vederlo già quando il collegamento si apre — prima che tu prema invio. Il dettaglio è nell’informativa."
     }
   },
   "Consent": {

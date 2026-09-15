@@ -401,10 +401,10 @@
       "required": "Please fill in name, guests, date, time and phone.",
       "consentBefore": "I have read the ",
       "consentLink": "privacy policy",
-      "consentAfter": " and I consent to my data being processed — including any allergy or intolerance information I write in the notes — to handle this request.",
-      "consentNoPolicy": "I consent to my data being processed — including any allergy or intolerance information I write in the notes — to handle this request.",
+      "consentAfter": " and I give my explicit consent to my data being processed to handle this request, including any allergy or intolerance information I write in the notes — which is data concerning health (Article 9 GDPR).",
+      "consentNoPolicy": "I give my explicit consent to my data being processed to handle this request, including any allergy or intolerance information I write in the notes — which is data concerning health (Article 9 GDPR).",
       "consentRequired": "To send the request you must first accept the privacy policy.",
-      "dataNote": "What you write here is only used to compose the WhatsApp message you send yourself from your phone: it does not pass through any server of this site."
+      "dataNote": "What you write does not pass through any server of this site: it is used to compose the WhatsApp message, which you send yourself from your phone. It does travel inside the address we open, though, so Meta may see it as soon as the link opens — before you press send. The detail is in the privacy notice."
     }
   },
   "Consent": {
