@@ -113,23 +113,6 @@
     "title": "Our creations",
     "intro": "A few dishes from our counter: raw, first and main courses that change with the day's catch."
   },
-  "Anteprima": {
-    "switcher": {
-      "question": "Which version do you prefer?",
-      "hint": "Your choice is kept when you reload. It only applies here in the preview: the public site has just one."
-    },
-    "creazioni": {
-      "mosaico": {
-        "label": "Mosaic",
-        "description": "All the photos still, side by side: you see them at once, but the page is heavier to load."
-      },
-      "spirale": {
-        "label": "Spiral",
-        "description": "The photos turn slowly in a helix: the page is far lighter, but the images take a moment to appear."
-      },
-      "spiralLabel": "Our dishes, in a spiral"
-    }
-  },
   "Sala": {
     "eyebrow": "The spaces",
     "title": "The terrace",

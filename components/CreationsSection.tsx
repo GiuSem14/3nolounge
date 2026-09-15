@@ -12,9 +12,10 @@ export interface CreationsSectionProps {
    * La galleria, iniettata come SLOT. Obbligatoria: la sezione è la cornice
    * (titolo, occhiello, filetto), il contenuto lo mette chi la monta.
    *
-   * Oggi arrivano due cose diverse: dal sito pubblico `CreationsMosaic`, dalla
-   * rotta di anteprima il commutatore che mette mosaico e spirale a confronto.
-   * La sezione non conosce né l'uno né l'altro — è la stessa regola di
+   * Oggi arriva una cosa sola, `CreationsMosaic`: la spirale e il commutatore
+   * che la metteva a confronto col mosaico sono stati rimossi quando il cliente
+   * ha scelto (15/09/2026). Lo slot resta comunque uno slot — la sezione non ha
+   * mai saputo cosa ci passa dentro, ed è la stessa regola di
    * `CocktailSection.grid`.
    */
   grid: ReactNode;
@@ -28,8 +29,9 @@ export interface CreationsSectionProps {
  * LA GALLERIA È UNO SLOT, non un import. Questa sezione ha avuto tre contenuti
  * diversi — mosaico statico, griglia animata in GSAP, spirale — e finché li
  * teneva dentro, ogni cambio la riscriveva. Ora è solo la cornice: il mosaico
- * vive in `CreationsMosaic`, l'alternativa dove le pare, e questa sezione non
- * cambia né quando se ne aggiunge una né quando se ne toglie una.
+ * vive in `CreationsMosaic`, e questa sezione non cambia né quando se ne
+ * aggiunge una né quando se ne toglie una. La prova è che togliendo la spirale
+ * (15/09/2026) questo file è cambiato solo nei commenti.
  */
 export function CreationsSection({id, eyebrow, title, intro, grid}: CreationsSectionProps) {
   const headingId = `${id}-title`;

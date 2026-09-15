@@ -13,16 +13,23 @@ import type {RestaurantConfig} from '@repo/ui';
  * più marino e leggero.
  *
  * ⚠️ STATO DATI (in aggiornamento man mano che Niccolò conferma):
- *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, Instagram, ORARI,
- *    POSIZIONE (`geo` + `map.placeId` + embed), FOTO dello shooting di luglio
- *    2026, RECENSIONI reali dalla scheda Google (testi + `reviews.googleUrl`),
- *    DATI LEGALI, fascia di prezzo.
- *  ✗ ANCORA MANCANTI (vedi i TODO):
- *    - la carta vera: `menu.courses` è vuoto e la home mostra una bozza
- *      inventata che vive nell'i18n (namespace MenuFood) — vedi MenuReveal;
- *    - `email` di contatto (campo assente: footer e Contatti la saltano);
- *    - il numero WhatsApp reale (`reservation.location.whatsappPhone` è vuoto:
- *      il canale WhatsApp NON viene reso, resta solo il telefono).
+ *  ✓ VERIFICATI: nome visualizzato, indirizzo, telefono, EMAIL, WHATSAPP,
+ *    Instagram, ORARI, POSIZIONE (`geo` + `map.placeId` + embed), FOTO dello
+ *    shooting di luglio 2026, RECENSIONI reali dalla scheda Google (testi +
+ *    `reviews.googleUrl`), DATI LEGALI, fascia di prezzo, CARTA CIBO (piatti e
+ *    allergeni dall'11/09, prezzi dal 15/09 — vedi lib/food-menu.ts).
+ *  ✗ ANCORA MANCANTI:
+ *    - l'INFORMATIVA PRIVACY: `/privacy` non esiste e il form di prenotazione
+ *      chiede le allergie. È l'ultimo blocco vero (lib/config-checks.ts);
+ *    - la CARTA DEI VINI, trascritta da una foto e non ancora riletta dal
+ *      cliente (`WINE_LIST_VERIFIED` in lib/wine-list.ts).
+ *
+ * (Questo elenco diceva ancora che mancavano email e numero WhatsApp e che
+ * «la home mostra una bozza inventata» del menù. Nessuna delle tre era più
+ * vera: la carta reale vive in lib/food-menu.ts dal commit del menù, e gli
+ * altri due campi sono arrivati il 15/09. La riga sul WhatsApp contraddiceva
+ * per giunta il commento accanto al campo, che lo dava per scelta definitiva.)
+ *
  * Con `preLaunch: true` il sito resta in holding (solo /qr + landing): i dati
  * non pronti NON sono esposti e la guard di build sospende il blocco
  * anti-placeholder. All'apertura, completati i campi sopra: preLaunch: false +
@@ -548,6 +555,17 @@ export const restaurantConfig: RestaurantConfig = {
     ]
   },
   /*
+   * Email di contatto reale, creata dal cliente il 15/09/2026. Tutta minuscola
+   * come ce l'ha passata: la parte locale di un indirizzo è formalmente
+   * case-sensitive, e non è compito nostro "abbellirla" con una maiuscola.
+   *
+   * Il campo è OPZIONALE nel tipo condiviso, e i due punti in cui si vede la
+   * rendono solo se c'è: la scheda COME dei Contatti (HomeContent → la prop
+   * `how.email` di ContactSection) e la riga contatti del footer (SiteChrome →
+   * SiteFooter). Nessuno dei due è stato toccato: compare da sé, come mailto:.
+   */
+  email: '3nolounge@gmail.com',
+  /*
    * Dati legali dell'impresa, mostrati in piccolo nel footer (obbligo di legge:
    * ragione sociale e P.IVA quando l'attività è a schermo).
    *
@@ -596,20 +614,39 @@ export const restaurantConfig: RestaurantConfig = {
    *
    * Il canale WhatsApp dipende da `location.whatsappPhone` qui sotto: vuoto ⇒
    * SiteChrome non passa alcun numero e la via WhatsApp non viene resa affatto.
+   * Dal 15/09/2026 il numero c'è, quindi il form si rende: sei campi, checkbox
+   * di consenso, messaggio precompilato su wa.me. Fino a quel giorno la modale
+   * mostrava il solo bottone "Chiama", e quel ramo di codice non era mai andato
+   * in pagina su `main`.
    */
   reservation: {
     location: {
       id: 'donnalucata',
       name: '3No',
-      // 3No NON usa WhatsApp Business: numero vuoto e canale disattivato (channels).
-      whatsappPhone: '',
+      /*
+       * WhatsApp Business ATTIVO dal 15/09/2026, sullo STESSO numero del
+       * telefono. Non è un secondo recapito: è la stessa utenza raggiunta in
+       * due modi, ed è il motivo per cui le cifre qui sotto e in `phone.e164`
+       * coincidono — se un giorno divergono, uno dei due è sbagliato.
+       *
+       * Formato: solo cifre, prefisso internazionale, senza '+' (lo vuole
+       * wa.me). Il '+39...' con gli spazi sta in `phone`, che è quello che si
+       * legge a schermo.
+       *
+       * (Qui prima c'era scritto "3No NON usa WhatsApp Business: numero vuoto
+       * e canale disattivato". Era vero fino a ieri e contraddiceva già la nota
+       * in cima al file, che lo elencava fra i dati MANCANTI: due affermazioni
+       * diverse sullo stesso campo, e nessuna delle due più vera.)
+       */
+      whatsappPhone: '393773790834',
       phone: {
         // Numero di telefono reale.
         e164: '+393773790834',
         display: '377 379 0834'
       }
     },
-    // Solo telefono: WhatsApp non offerto (vedi whatsappPhone vuoto sopra).
-    channels: ['phone']
+    // WhatsApp PRIMO: è il canale che apre il form (nome, persone, data, ora,
+    // telefono, note). Il telefono resta il ripiego, ed è l'ordine di Al Fogher.
+    channels: ['whatsapp', 'phone']
   }
 };

@@ -1,11 +1,8 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
-import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {setRequestLocale} from 'next-intl/server';
 import {routing} from '@/i18n/routing';
-import {CreationsMosaic} from '@/components/CreationsMosaic';
-import {CreationsSpiral} from '@/components/CreationsSpiral';
 import {HomeContent} from '@/components/HomeContent';
-import {VariantSwitcher} from '@/components/anteprima/VariantSwitcher';
 
 /*
  * Anteprima della home completa: locale e deploy di PREVIEW, mai in produzione.
@@ -23,7 +20,25 @@ import {VariantSwitcher} from '@/components/anteprima/VariantSwitcher';
  * In produzione vera risponde 404 e non è indicizzabile (vedi anche il redirect
  * del middleware, che è la seconda rete). Quando il ristorante aprirà
  * (preLaunch: false) la home mostra lo stesso componente e questo file, con il
- * suo layout, può essere cancellato — commutatore delle varianti incluso.
+ * suo layout, può essere cancellato.
+ *
+ * ── LA SCELTA È STATA FATTA: MOSAICO ────────────────────────────────────────
+ *
+ * Questa pagina montava un commutatore fra due versioni di "Le nostre
+ * creazioni" — mosaico e spirale — per far scegliere il cliente. Ha scelto il
+ * mosaico il 15/09/2026, e con la scelta se ne sono andati il commutatore
+ * (`VariantSwitcher`), la spirale (`CreationsSpiral` + `InfiniteSpiral`), le
+ * chiavi i18n del namespace `Anteprima` e la prop `renderCreationsGrid` di
+ * HomeContent, che esisteva solo per essere usata da qui.
+ *
+ * Se ne è andato anche THIRD-PARTY-NOTICES.md: l'unico codice di terzi nel
+ * repository era `InfiniteSpiral`, adattato da React Bits (MIT + Commons
+ * Clause). Senza quel file non c'è più niente da attribuire — e se un domani
+ * si vendorizza altro codice di terzi, quel documento va ricreato, perché
+ * l'avviso di licenza è un obbligo, non una cortesia.
+ *
+ * Ora la pagina rende `HomeContent` e basta: è esattamente ciò che vedrà il
+ * sito pubblico, che è il senso di un'anteprima.
  */
 
 export function generateStaticParams() {
@@ -40,49 +55,5 @@ export default async function AnteprimaPage({params}: {params: Promise<{locale: 
   const {locale} = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations({locale, namespace: 'Anteprima'});
-  const tCreations = await getTranslations({locale, namespace: 'Creations'});
-
-  /*
-   * È QUESTO FILE l'unico punto del progetto che conosce entrambe le varianti di
-   * "Le nostre creazioni", ed è la ragione per cui la spirale non finisce nel
-   * sito pubblico: nessuna pagina pubblica importa questo modulo, quindi nessuna
-   * importa `CreationsSpiral` — né, a cascata, `InfiniteSpiral`, che è codice
-   * di terzi (MIT + Commons Clause, vedi THIRD-PARTY-NOTICES.md).
-   *
-   * Se un domani serve confrontare un'altra sezione, si aggiunge un altro
-   * `VariantSwitcher` con la sua `storageKey`: il commutatore non sa niente di
-   * cosa gli si passa dentro.
-   *
-   * Le foto NON si costruiscono qui: arrivano già risolte da HomeContent, che
-   * è dove vive il join fra config e i18n. Vedi `renderCreationsGrid`.
-   */
-  return (
-    <HomeContent
-      renderCreationsGrid={(photos) => (
-        <VariantSwitcher
-          storageKey="anteprima:creazioni"
-          title={tCreations('title')}
-          question={t('switcher.question')}
-          hint={t('switcher.hint')}
-          variants={[
-            {
-              id: 'mosaico',
-              label: t('creazioni.mosaico.label'),
-              description: t('creazioni.mosaico.description'),
-              content: <CreationsMosaic photos={photos} />
-            },
-            {
-              id: 'spirale',
-              label: t('creazioni.spirale.label'),
-              description: t('creazioni.spirale.description'),
-              content: (
-                <CreationsSpiral photos={photos} label={t('creazioni.spiralLabel')} />
-              )
-            }
-          ]}
-        />
-      )}
-    />
-  );
+  return <HomeContent />;
 }

@@ -13,15 +13,17 @@ import {
  * Componente SERVER, presentazionale, senza JS.
  *
  * ⚠️ QUESTO FILE È SOSTITUIBILE PER INTERO — stesso patto di `CocktailGrid`.
- * `CreationsSection` non lo importa: lo riceve come slot `grid`. È ciò che
- * permette al commutatore dell'anteprima di mettere questo mosaico e la
- * spirale una accanto all'altra, senza che la sezione sappia dell'esistenza né
- * dell'uno né dell'altra.
+ * `CreationsSection` non lo importa: lo riceve come slot `grid`, quindi
+ * sostituirlo non tocca la sezione.
  *
  * Viveva dentro `CreationsSection`: è stato estratto quando è servito passarlo
- * come variante, non prima. Il contratto è `CreationPhoto[]`, dichiarato in
- * creations-shared e condiviso con l'alternativa — chi la scrive riusa quello
- * invece di inventarne un altro.
+ * come variante accanto a una spirale, per far scegliere il cliente. Ha scelto
+ * questo (15/09/2026) e la spirale è stata rimossa — ma l'estrazione resta
+ * giusta, ed è quella che ha reso la rimozione una cancellazione di file invece
+ * che una riscrittura.
+ *
+ * Il contratto è `CreationPhoto[]`, dichiarato in creations-shared: chi scriverà
+ * la prossima alternativa riusa quello invece di inventarne un altro.
  */
 export function CreationsMosaic({photos}: {photos: readonly CreationPhoto[]}) {
   return (

@@ -1,4 +1,3 @@
-import type {ReactNode} from 'react';
 import Image from 'next/image';
 import {useFormatter, useLocale, useTranslations} from 'next-intl';
 import {type CarouselImageRef, SplitSection, type SplitSectionImage} from '@repo/ui';
@@ -58,10 +57,12 @@ import {anchorOf, domIdOf} from '@/lib/sections';
  * l'i18n porta testi; i componenti CLIENT (AnimateOnScroll, ImageCarousel) sono
  * INIETTATI come prop così questo resta un componente server.
  *
- * "Le nostre creazioni" rende il MOSAICO statico di CreationsSection. Ci sono
- * passati sopra due prototipi — la griglia GSAP con il suo commutatore in
- * anteprima, poi la spirale su branch — entrambi montati da uno slot che li
- * scavalcava. Nessuno dei due è rimasto: lo slot è stato tolto con il secondo.
+ * "Le nostre creazioni" rende il MOSAICO statico, e da ora è l'unica resa
+ * possibile. Ci sono passati sopra due prototipi — la griglia animata in GSAP,
+ * poi la spirale — montati da uno slot che scavalcava il mosaico. Il cliente ha
+ * scelto il mosaico il 15/09/2026: la spirale, il commutatore dell'anteprima e
+ * lo slot che li reggeva sono stati cancellati insieme, e `CreationsSection`
+ * riceve ora il mosaico direttamente.
  */
 
 /**
@@ -87,24 +88,20 @@ function isRealDirectionsUrl(url: string | undefined): url is string {
   return url != null && url !== '' && !/google\.[a-z.]+\/\?q=/i.test(url);
 }
 
-export interface HomeContentProps {
-  /**
-   * Sostituisce la galleria di "Le nostre creazioni". Assente ⇒ il mosaico,
-   * che è ciò che vede il sito pubblico.
-   *
-   * È una FUNZIONE e non un nodo già pronto perché le foto nascono qui: il
-   * config porta gli `src`, l'i18n gli alt, e il join dei due sta in questo
-   * file. Passando un nodo, chi lo costruisce dovrebbe rifare quel join per
-   * conto suo — cioè tenerne due copie, che è il modo in cui in questo repo si
-   * sono già rotti un paio di link. Così invece la fonte resta una e chi
-   * chiama dice solo cosa farne.
-   *
-   * Oggi la usa solo la rotta di anteprima, per il commutatore delle varianti.
-   */
-  renderCreationsGrid?: (photos: readonly CreationPhoto[]) => ReactNode;
-}
-
-export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
+/*
+ * Nessuna prop, e non è una dimenticanza: qui c'era `renderCreationsGrid`, un
+ * gancio per sostituire la galleria di "Le nostre creazioni". Esisteva per un
+ * solo chiamante — il commutatore mosaico/spirale della rotta di anteprima — e
+ * il 15/09/2026 il cliente ha scelto il mosaico. Sparito il commutatore, il
+ * gancio non aveva più nessuno che lo usasse: sarebbe rimasto un punto di
+ * estensione che sembra infrastruttura e non lo è più.
+ *
+ * Se un domani servirà di nuovo confrontare due versioni di una sezione, il
+ * pattern da rifare è quello: una FUNZIONE che riceve le foto già risolte, non
+ * un nodo pronto — il join fra config (gli `src`) e i18n (gli alt) vive qui, e
+ * chi passasse un nodo dovrebbe rifarlo per conto suo, cioè tenerne due copie.
+ */
+export function HomeContent() {
   const locale = useLocale();
   const format = useFormatter();
   const tHero = useTranslations('Hero');
@@ -362,7 +359,7 @@ export function HomeContent({renderCreationsGrid}: HomeContentProps = {}) {
         eyebrow={tCreations('eyebrow')}
         title={tCreations('title')}
         intro={tCreations('intro')}
-        grid={renderCreationsGrid?.(creationPhotos) ?? <CreationsMosaic photos={creationPhotos} />}
+        grid={<CreationsMosaic photos={creationPhotos} />}
       />
 
       {/* PRESENTAZIONE + MENÙ, una fascia sola. Fascia SCURA sul teal-mare: il

@@ -113,23 +113,6 @@
     "title": "Le nostre creazioni",
     "intro": "Qualche piatto dal nostro banco: crudi, primi e secondi che cambiano con il pescato del giorno."
   },
-  "Anteprima": {
-    "switcher": {
-      "question": "Quale versione preferisci?",
-      "hint": "La scelta resta anche se ricarichi la pagina. Vale solo qui in anteprima: il sito pubblico ne ha una sola."
-    },
-    "creazioni": {
-      "mosaico": {
-        "label": "Mosaico",
-        "description": "Tutte le foto ferme, una accanto all'altra: si vedono subito, ma la pagina è più pesante da caricare."
-      },
-      "spirale": {
-        "label": "Spirale",
-        "description": "Le foto girano lentamente in un'elica: la pagina è molto più leggera, ma le immagini compaiono dopo qualche istante."
-      },
-      "spiralLabel": "I nostri piatti, in spirale"
-    }
-  },
   "Sala": {
     "eyebrow": "Gli spazi",
     "title": "La terrazza",

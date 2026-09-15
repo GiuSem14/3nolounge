@@ -52,23 +52,29 @@ export interface FoodCourse {
 }
 
 /**
- * ⛔ I PREZZI NON SONO CONFERMATI. Portare a `true` solo quando il cliente li
- * ha rimandati per iscritto.
+ * ✓ PREZZI CONFERMATI DAL CLIENTE IL 15/09/2026.
  *
- * Vengono dalla carta FOTOGRAFATA IL 27/08/2026. Il cliente aveva detto che
- * alcuni sarebbero cambiati e non li ha mai mandati: quindi non sappiamo quali
- * siano ancora buoni e quali no, e un prezzo vecchio su un sito pubblico è un
- * prezzo che qualcuno si aspetta di pagare.
+ * Venivano dalla carta FOTOGRAFATA IL 27/08/2026, e il cliente aveva detto che
+ * alcuni sarebbero cambiati senza mai rimandarli: finché non lo ha fatto, il
+ * flag è rimasto `false` e ha bloccato il build di produzione.
  *
- * È l'equivalente di `menu.isSample` per una carta che non sta nel config, e
- * della stessa famiglia di `WINE_LIST_VERIFIED` e `PRIVACY_POLICY_EXISTS`:
- * finché è `false` la guard (lib/config-checks.ts) fa fallire `check-config` e
- * il build di produzione. Non è un promemoria, è un blocco.
+ * Ora la lista è arrivata, e conferma che la foto era buona su DODICI voci su
+ * quindici. Le tre che non lo erano, corrette qui:
+ *   paccheri-stracciatella       25 → 22
+ *   tiramisu                     10 →  8
+ *   gelato-vaniglia-porto        12 → 10
+ * Le altre dodici combaciano alla cifra, riverificate una per una.
  *
- * NB: i PIATTI e gli ALLERGENI non sono in dubbio — quelli il cliente li ha
- * confermati l'11/09. In dubbio ci sono solo i prezzi.
+ * ⚠️ LA CONFERMA VALE SOLO PER I PREZZI. Gli ALLERGENI restano quelli della
+ * lista dell'11/09 e NON si toccano: la carta fotografata ne porta di vecchi e
+ * sbagliati, e il cliente lo ha ribadito passando questi prezzi. Vedi il blocco
+ * ALLERGENI in fondo al file.
+ *
+ * Resta della famiglia di `WINE_LIST_VERIFIED` e `PRIVACY_POLICY_EXISTS`: se
+ * un domani la carta cambia, questo torna `false` e il blocco si riarma da sé
+ * (lib/config-checks.ts + next.config.ts).
  */
-export const FOOD_MENU_PRICES_VERIFIED: boolean = false;
+export const FOOD_MENU_PRICES_VERIFIED: boolean = true;
 
 export const FOOD_COURSES: readonly FoodCourse[] = [
   {
@@ -98,7 +104,7 @@ export const FOOD_COURSES: readonly FoodCourse[] = [
        * — che è crostaceo, il 2. La stampa aveva errori, segnalati ad agosto.
        * Vale la lista nuova, ed è il caso che spiega perché.
        */
-      {id: 'paccheri-stracciatella', price: 25, allergens: [1, 2, 7, 10, 17]},
+      {id: 'paccheri-stracciatella', price: 22, allergens: [1, 2, 7, 10, 17]},
       {id: 'tonnarelli-zafferano', price: 22, allergens: [1, 12, 14, 16]},
       {id: 'pasta-ncasciata', price: 20, allergens: [1, 7, 9, 12, 17]}
     ]
@@ -115,8 +121,8 @@ export const FOOD_COURSES: readonly FoodCourse[] = [
   {
     id: 'dessert',
     dishes: [
-      {id: 'tiramisu', price: 10, allergens: [1, 3, 7]},
-      {id: 'gelato-vaniglia-porto', price: 12, allergens: [3, 7, 12]},
+      {id: 'tiramisu', price: 8, allergens: [1, 3, 7]},
+      {id: 'gelato-vaniglia-porto', price: 10, allergens: [3, 7, 12]},
       // Senza codici: è l'unica voce della carta che non ne ha. Il cliente non
       // ne ha indicati, e "frutta tagliata" non autorizza a dedurne zero.
       {id: 'tagliata-frutta', price: 8}
