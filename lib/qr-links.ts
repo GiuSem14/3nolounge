@@ -83,7 +83,20 @@ export const qrLinks: readonly QrLink[] = [
     primary: true
   },
   /*
-   * "Visita il nostro sito" — era `href: null`, quindi il bottone non compariva.
+   * "Visita il nostro sito" — compare SOLO a sito aperto.
+   *
+   * ⛔ IN PRE-APERTURA NON SI RENDE, ed è il motivo del ternario. Con
+   * `preLaunch: true` la home è la landing di holding "Prossima apertura":
+   * mandarci chi ha appena inquadrato il QR **stando seduto a un tavolo del
+   * ristorante** è dirgli che il posto dove sta mangiando aprirà prossimamente.
+   * Il bottone non è rotto, è la destinazione a non essere quella promessa —
+   * e un bottone che mantiene male la sua promessa è peggio di un bottone che
+   * non c'è.
+   *
+   * `null` e non un flag nuovo: la pagina filtra già `href !== null`, ed è lo
+   * stesso meccanismo con cui questa voce è stata spenta finché il sito non
+   * esisteva. Al lancio (`preLaunch: false`) il bottone compare da sé, senza
+   * che nessuno debba ricordarsene.
    *
    * ⚠️ RELATIVO E NON 'https://3nolounge.it', di proposito. Sul deploy di
    * produzione questa pagina È SERVITA DA 3nolounge.it, quindi '/' porta
@@ -95,12 +108,18 @@ export const qrLinks: readonly QrLink[] = [
    *
    * Nemmeno `SITE_URL` di lib/site-url.ts: risolve all'origine del deploy
    * corrente ed è giusto, ma è un URL assoluto calcolato per una cosa che qui
-   * assoluta non deve essere. '/' è la stessa verità, più corta.
+   * assoluta non deve essere. '/' è la stessa verità, più corta. (Nella vCard
+   * invece serve assoluto, e infatti lì `SITE_URL` si usa: vedi
+   * app/qr/vcard/route.ts.)
    *
    * NB: '/' passa dal middleware i18n e atterra su '/it'. Non `external`: è il
    * nostro sito, non si apre in una scheda nuova.
    */
-  {id: 'website', label: 'Visita il nostro sito', href: '/'},
+  {
+    id: 'website',
+    label: 'Visita il nostro sito',
+    href: restaurantConfig.preLaunch === true ? null : '/'
+  },
   {
     id: 'instagram',
     label: 'Instagram',
