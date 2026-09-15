@@ -5,17 +5,22 @@ import {useCallback, useEffect, useId, useRef, useState} from 'react';
 import QrDishes, {type QrDishCourse} from './QrDishes';
 
 /*
- * IL PULSANTE "MENÙ" DELLA /qr, e le tre carte che apre.
+ * IL PULSANTE "MENÙ" DELLA /qr, e le carte che apre.
  *
  * Un solo bottone in pila con gli altri; toccandolo si apre QUI SOTTO un
- * pannello con tre schede — Cucina, Cocktail, Vini — invece di portare altrove.
- * Chi inquadra il QR è seduto al tavolo: mandarlo su un'altra pagina per
- * leggere la carta, e poi farlo tornare indietro per prenotare, è un giro in
- * più su una connessione che al mare non è mai buona.
+ * pannello a schede — Cucina, Cocktail, e Vini quando è pubblicabile — invece
+ * di portare altrove. Chi inquadra il QR è seduto al tavolo: mandarlo su
+ * un'altra pagina per leggere la carta, e poi farlo tornare indietro per
+ * prenotare, è un giro in più su una connessione che al mare non è mai buona.
  *
  * "CUCINA" E NON "MENÙ" per la prima scheda: il bottone si chiama già Menù, e
  * una scheda che ripete il nome del contenitore non dice a nessuno cosa
- * contiene. Le tre schede sono i tre pezzi del menù, non tre menù.
+ * contiene. Le schede sono i pezzi del menù, non tanti menù.
+ *
+ * ⛔ QUANTE SCHEDE CI SONO DIPENDE DAI DATI, NON DAL LAYOUT. Vini si rende solo
+ * con `WINE_LIST_VERIFIED === true` — vedi la prop `showWines`. Oggi il flag è
+ * `false` e le linguette a schermo sono DUE. Non è una svista di chi legge il
+ * codice aspettandosene tre.
  *
  * ── COSA SI CARICA, E QUANDO ────────────────────────────────────────────────
  *
@@ -64,7 +69,7 @@ const QrWines = dynamic(() => import('./QrWines'), {
 
 type TabId = 'cucina' | 'cocktail' | 'vini';
 
-const TABS: readonly {id: TabId; label: string}[] = [
+const ALL_TABS: readonly {id: TabId; label: string}[] = [
   {id: 'cucina', label: 'Cucina'},
   {id: 'cocktail', label: 'Cocktail'},
   {id: 'vini', label: 'Vini'}
@@ -81,6 +86,24 @@ export interface QrMenuProps {
   wineSectionLabels: Readonly<Record<string, string>>;
   /** Prefisso del prezzo al calice ('cal.'). */
   wineGlassPrefix: string;
+  /**
+   * Se mostrare la scheda VINI. `false` ⇒ la linguetta non esiste proprio, e
+   * il pannello ne ha due.
+   *
+   * ⛔ NON è una preferenza di layout: è `WINE_LIST_VERIFIED`, calcolato dalla
+   * pagina (server) e passato qui come booleano. La carta dei vini è trascritta
+   * da una foto e il cliente non l'ha ancora riletta, e la /qr è pubblica ORA —
+   * il middleware la lascia passare anche con `preLaunch: true`. Pubblicare
+   * quei prezzi su un URL stampato sui tavoli vuol dire che qualcuno si aspetta
+   * di pagarli.
+   *
+   * ⚠️ IL FLAG ARRIVA COME PROP, E NON SI IMPORTA QUI. Importare
+   * `WINE_LIST_VERIFIED` in questo file tirerebbe `lib/wine-list.ts` — e con
+   * lui le sedici etichette — dentro il chunk iniziale, esattamente ciò che
+   * `next/dynamic` serve a evitare. Un booleano costa quattro byte nel payload;
+   * l'import costerebbe la carta intera a chi non la apre.
+   */
+  showWines: boolean;
   /** Classi del bottone, così la pila resta identica agli altri (page.tsx). */
   buttonClassName: string;
 }
@@ -91,10 +114,20 @@ export function QrMenu({
   notes,
   wineSectionLabels,
   wineGlassPrefix,
+  showWines,
   buttonClassName
 }: QrMenuProps) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<TabId>('cucina');
+
+  /*
+   * Le schede EFFETTIVE. Tutta la navigazione (frecce, giro, Home/End, roving
+   * tabindex) legge questa lista e non `ALL_TABS`: togliendo una linguetta il
+   * giro delle frecce si accorcia da sé, invece di passare per una scheda che
+   * non c'è. `active` non può valere 'vini' quando è nascosta — parte da
+   * 'cucina' e cambia solo per selezione di una linguetta resa.
+   */
+  const tabs = showWines ? ALL_TABS : ALL_TABS.filter((tab) => tab.id !== 'vini');
 
   const baseId = useId();
   const panelId = `${baseId}-panel`;
@@ -117,18 +150,18 @@ export function QrMenu({
 
   const onTabKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLButtonElement>) => {
-      const i = TABS.findIndex((tab) => tab.id === active);
+      const i = tabs.findIndex((tab) => tab.id === active);
       let next: number | null = null;
-      if (event.key === 'ArrowRight') next = (i + 1) % TABS.length;
-      else if (event.key === 'ArrowLeft') next = (i - 1 + TABS.length) % TABS.length;
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
       else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = TABS.length - 1;
+      else if (event.key === 'End') next = tabs.length - 1;
       if (next == null) return;
       event.preventDefault();
-      const tab = TABS[next];
+      const tab = tabs[next];
       if (tab != null) selectTab(tab.id);
     },
-    [active, selectTab]
+    [active, selectTab, tabs]
   );
 
   /*
@@ -181,7 +214,7 @@ export function QrMenu({
           className="bg-qr-panel border-qr-panel-rule -mt-1 rounded-xl border p-4"
         >
           <div role="tablist" aria-label={labels.tablist} className="flex gap-1">
-            {TABS.map((tab) => {
+            {tabs.map((tab) => {
               const isActive = tab.id === active;
               return (
                 <button
@@ -236,7 +269,12 @@ export function QrMenu({
               <QrDishes courses={dishCourses} notes={notes.cucina} />
             ) : null}
             {active === 'cocktail' ? <QrCocktails notes={notes.cocktail} /> : null}
-            {active === 'vini' ? (
+            {/* `showWines &&`: seconda rete. `active` non può valere 'vini'
+                senza la linguetta, ma questo ramo è ciò che monta davvero il
+                componente — e quindi ciò che scarica il chunk con i prezzi.
+                Metterci la condizione qui significa che, comunque ci si
+                arrivasse, la carta non verrebbe resa. */}
+            {showWines && active === 'vini' ? (
               <QrWines
                 sectionLabels={wineSectionLabels}
                 glassPrefix={wineGlassPrefix}

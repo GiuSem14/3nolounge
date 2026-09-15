@@ -36,22 +36,24 @@ import {
  * della carta trascritta, ed è voluto che si vedano invece di essere sanate a
  * mano: vanno chieste al cliente, non indovinate.
  *
- * ⛔ ATTENZIONE, ED È LA COSA PIÙ IMPORTANTE DI QUESTO FILE.
+ * ⛔ OGGI QUESTO FILE NON VA IN PAGINA, ED È VOLUTO.
  *
- * `WINE_LIST_VERIFIED` è ancora `false`: nomi, produttori e prezzi sono
- * trascritti da una foto storta e il cliente NON li ha riletti. Finora non era
- * un problema pratico perché l'unica carta a schermo stava nella home, che in
- * pre-apertura non è montata. LA /qr INVECE È RAGGIUNGIBILE ORA: il middleware
- * la lascia passare anche con `preLaunch: true` (è in STANDALONE_PATHS), quindi
- * questa scheda pubblica prezzi non verificati su un URL vivo, stampato su un
- * QR che sta sui tavoli.
+ * `WINE_LIST_VERIFIED` è `false`: nomi, produttori e prezzi sono trascritti da
+ * una foto storta e il cliente NON li ha riletti. Finché resta `false` la
+ * linguetta "Vini" non viene resa e questo chunk non viene mai scaricato —
+ * il gate sta in app/qr/page.tsx (`showWines`) e, come seconda rete, nel ramo
+ * che monta il componente in QrMenu.
  *
- * La guard continua a bloccare il BUILD di produzione solo quando `preLaunch`
- * scende (vedi next.config.ts), quindi qui NON scatta. Se la cosa non va bene,
- * la riga da scrivere è una: rendere questa scheda solo se
- * `WINE_LIST_VERIFIED === true`, e togliere "Vini" dalle schede altrimenti.
- * Non è stato fatto di iniziativa perché le tre schede sono state chieste tutte
- * e tre, e far sparire una scheda è una decisione di prodotto, non un fix.
+ * Perché serviva un gate QUI e non bastava la guard di build: la guard blocca
+ * il deploy di produzione solo quando `preLaunch` scende, perché in pre-apertura
+ * la home non è montata e le carte non le vede nessuno. La /qr è l'eccezione —
+ * sta in STANDALONE_PATHS e risponde ANCHE ADESSO, su un URL stampato sui QR
+ * dei tavoli. Senza questo gate, la prima carta di 3No visibile al pubblico
+ * sarebbe stata l'unica che il repo dichiara inattendibile.
+ *
+ * Il file resta qui, completo e compilato, non commentato via: quando Niccolò
+ * rilegge la carta si porta il flag a `true` in lib/wine-list.ts e la scheda
+ * ricompare. Non c'è altro da rimettere.
  */
 export interface QrWinesProps {
   /** Titoli delle sezioni per id ('metodo-classico' → 'Metodo Classico'), da i18n. */

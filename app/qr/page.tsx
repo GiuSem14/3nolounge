@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import {getTranslations} from 'next-intl/server';
 import {FOOD_COURSES} from '@/lib/food-menu';
 import {qrLinks} from '@/lib/qr-links';
+import {WINE_LIST_VERIFIED} from '@/lib/wine-list';
 import {QrMenu} from '@/components/qr/QrMenu';
 import type {QrDishCourse} from '@/components/qr/QrDishes';
 
@@ -166,6 +167,25 @@ export default async function QrPage() {
           notes={notes}
           wineSectionLabels={tWine.raw('sections') as Record<string, string>}
           wineGlassPrefix={tWine('glassPrefix')}
+          /*
+           * ⛔ LA SCHEDA VINI ESISTE SOLO SE LA CARTA È VERIFICATA.
+           *
+           * `WINE_LIST_VERIFIED` è la stessa costante che fa fallire
+           * `check-config` e il build di produzione (lib/config-checks.ts): lì
+           * però il blocco è sospeso finché `preLaunch` è alzato, perché in
+           * pre-apertura la home non è montata e quei prezzi non li vede
+           * nessuno. LA /qr È L'ECCEZIONE: sta in STANDALONE_PATHS e risponde
+           * anche adesso, su un URL stampato sui QR dei tavoli. Il flag va
+           * quindi letto ANCHE qui, dove la guard non arriva.
+           *
+           * Letto sul SERVER e passato come booleano: importarlo nel componente
+           * client tirerebbe `lib/wine-list.ts` nel chunk iniziale insieme alle
+           * sedici etichette, disfacendo il caricamento differito.
+           *
+           * Quando Niccolò rilegge la carta e il flag passa a `true`, la
+           * linguetta ricompare da sé: niente altro da toccare.
+           */
+          showWines={WINE_LIST_VERIFIED}
           buttonClassName={BUTTON_PRIMARY}
         />
 

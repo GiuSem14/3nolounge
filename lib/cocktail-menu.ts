@@ -16,11 +16,16 @@
  *
  * ── PERCHÉ NON NELL'i18n ────────────────────────────────────────────────────
  *
- * La carta cibo vive nell'i18n (namespace `MenuFood`) perché è una BOZZA
- * INVENTATA: piatti e prezzi segnaposto, testo che si riscrive. Questi no:
- * sono nomi propri di cocktail — 'Negroni' è 'Negroni' anche in inglese — e
- * prezzi veri. Tradurli non avrebbe senso e duplicarli in due file di lingua
+ * Della carta cibo vivono nell'i18n (namespace `MenuFood`) i NOMI, perché sono
+ * descrizioni da tradurre: "Alici marinate con arancia e ricotta salata" un
+ * inglese ha il diritto di capirla. Questi no: sono nomi propri di cocktail —
+ * 'Negroni' è 'Negroni' anche in inglese — e duplicarli in due file di lingua
  * sarebbe solo un modo di farli divergere.
+ *
+ * (Qui c'era scritto che la carta cibo era "una BOZZA INVENTATA, piatti e
+ * prezzi segnaposto". Vero fino al commit del menù reale: da allora i piatti
+ * sono quelli del ristorante, vivono in lib/food-menu.ts con prezzi e allergeni
+ * e nell'i18n restano i soli nomi.)
  *
  * I prezzi sono NUMERI e non stringhe già formattate: il simbolo e il
  * separatore decimale li mette `useFormatter().number(…, {style: 'currency'})`
