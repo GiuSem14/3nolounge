@@ -16,7 +16,34 @@
   --color-qr-muted: #8fb0b3; /* testo attenuato */
   --color-qr-teal: #2dd4bf; /* accento teal (CTA primaria) */
   --color-qr-teal-fg: #04231f; /* testo scuro sul teal: contrasto AA */
-  --color-qr-border: #1e4652; /* bordo dei bottoni secondari */
+  /*
+   * Bordo dei bottoni secondari. Era #1e4652 e su `qr-bg` faceva 1,71:1 —
+   * misurato, non stimato — contro i 3:1 che WCAG 1.4.11 chiede al contorno di
+   * un controllo. Su quei cinque bottoni il bordo è l'unica cosa che ne dice il
+   * perimetro (il fondo è quasi identico alla pagina), quindi non era un
+   * dettaglio: era il confine del bersaglio da toccare, invisibile.
+   * #55707a fa 3,31:1 e resta discreto.
+   */
+  --color-qr-border: #55707a;
+
+  /*
+   * ── IL PANNELLO DEL MENÙ ──────────────────────────────────────────────────
+   *
+   * La pagina resta BLU NOTTE (`qr-bg`), il pannello che si apre è TEAL: così
+   * si legge come un contenuto dentro la pagina e non come un'altra sezione
+   * della stessa pila. È lo stesso `#0d5c6b` di `--color-sea` in globals.css,
+   * cioè il teal delle fasce scure del sito: la /qr ha una palette sua e
+   * namespaced (`qr-*`) e non può importare quel token — ma il colore del
+   * marchio è uno, e scriverlo diverso qui farebbe due teal leggermente
+   * diversi sullo stesso telefono, uno dopo l'altro.
+   */
+  --color-qr-panel: #0d5c6b; /* fondo del pannello delle carte */
+  --color-qr-panel-fg: #f2fbfb; /* nomi e prezzi sul pannello */
+  --color-qr-panel-note: #cfe6e8; /* note in fondo alle carte */
+  --color-qr-panel-accent: #9fe7dd; /* titoli di portata e di sezione */
+  --color-qr-panel-rule: #3f8391; /* filetti punteggiati e bordi dentro il pannello */
+  --color-qr-panel-tab: #f2fbfb; /* fondo della scheda attiva */
+  --color-qr-panel-tab-fg: #0a3d47; /* testo della scheda attiva */
 
   /* Stessa correzione di globals.css: la variabile di next/font, non il solo
      nome della famiglia — che qui come là non caricava nulla. Il font è l'unica

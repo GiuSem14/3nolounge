@@ -53,6 +53,22 @@ export interface QrLink {
   external?: boolean;
 }
 
+/*
+ * ORDINE DEI BOTTONI = ordine di questo elenco, e non è estetica: è la sequenza
+ * in cui servono a chi ha appena inquadrato il QR **stando seduto al tavolo**.
+ *
+ *   [Menù]      ← NON è qui dentro: non è un link, è un pannello che si apre
+ *   Prenota        nella pagina stessa. Lo rende `QrMenu`, prima di questa lista.
+ *   Visita il nostro sito
+ *   Instagram
+ *   Come arrivare
+ *   Lascia una recensione su Google
+ *   Salva contatto
+ *
+ * `primary` resta solo su "Prenota": insieme al pannello Menù sono le due cose
+ * per cui uno scansiona il codice, e sono le sole due piene. Le altre cinque
+ * hanno bordo sottile e fondo attenuato — vedi BUTTON_SECONDARY in page.tsx.
+ */
 export const qrLinks: readonly QrLink[] = [
   /*
    * ⚠️ FUORI DAL PERIMETRO CHIESTO, stessa classe di bug: questo `tel:` era una
@@ -66,7 +82,25 @@ export const qrLinks: readonly QrLink[] = [
     href: `tel:${restaurantConfig.reservation.location.phone.e164}`,
     primary: true
   },
-  {id: 'menu', label: 'Menù', href: null},
+  /*
+   * "Visita il nostro sito" — era `href: null`, quindi il bottone non compariva.
+   *
+   * ⚠️ RELATIVO E NON 'https://3nolounge.it', di proposito. Sul deploy di
+   * produzione questa pagina È SERVITA DA 3nolounge.it, quindi '/' porta
+   * esattamente lì: stessa destinazione, scritta in un modo che non può puntare
+   * all'host sbagliato. Un URL assoluto scritto a mano sarebbe una TERZA copia
+   * del dominio (le altre due: `NEXT_PUBLIC_SITE_URL` su Vercel e il commento
+   * in lib/site-url.ts) e, in un deploy di anteprima, manderebbe chi prova la
+   * pagina sul sito vero invece che sull'anteprima che sta provando.
+   *
+   * Nemmeno `SITE_URL` di lib/site-url.ts: risolve all'origine del deploy
+   * corrente ed è giusto, ma è un URL assoluto calcolato per una cosa che qui
+   * assoluta non deve essere. '/' è la stessa verità, più corta.
+   *
+   * NB: '/' passa dal middleware i18n e atterra su '/it'. Non `external`: è il
+   * nostro sito, non si apre in una scheda nuova.
+   */
+  {id: 'website', label: 'Visita il nostro sito', href: '/'},
   {
     id: 'instagram',
     label: 'Instagram',
@@ -92,6 +126,5 @@ export const qrLinks: readonly QrLink[] = [
     href: GOOGLE_REVIEW_WRITE_URL,
     external: true
   },
-  {id: 'vcard', label: 'Salva contatto', href: '/qr/vcard'},
-  {id: 'website', label: 'Sito', href: null}
+  {id: 'vcard', label: 'Salva contatto', href: '/qr/vcard'}
 ];
