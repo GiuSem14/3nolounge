@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {SiteChrome} from '@/components/SiteChrome';
+import {restaurantConfig} from '@/lib/restaurant-config';
 
 /*
  * Layout annidato della rotta di anteprima: monta header e footer che il layout
@@ -12,8 +13,23 @@ import {SiteChrome} from '@/components/SiteChrome';
  * ha preso un'altra strada e quel commutatore era l'unica cosa che teneva GSAP
  * nel progetto.
  *
- * Quando la rotta di anteprima verrà rimossa (all'apertura, con preLaunch a
- * false, la home mostra lo stesso componente) questo file cade con lei.
+ * ── PERCHÉ LA CONDIZIONE ────────────────────────────────────────────────────
+ *
+ * Perché `SiteChrome` lo monta anche il layout di [locale], ma solo quando
+ * `preLaunch` è false. Senza il controllo qui sotto, il giorno in cui il flag
+ * scende questa pagina esce con DUE header e DUE footer, annidati.
+ *
+ * Non è un'ipotesi: misurato sull'HTML costruito abbassando i flag in locale —
+ * `/it` e le due pagine legali davano header:1 footer:1, `/it/anteprima` dava
+ * header:2 footer:2. Il gruppo `(legali)` aveva già questa condizione e infatti
+ * era l'unica delle tre a non sdoppiarsi; qui mancava.
+ *
+ * In produzione il danno sarebbe nullo — con `VERCEL_ENV=production` questa
+ * rotta risponde 404 — ma si romperebbe in locale e in anteprima, cioè
+ * ESATTAMENTE dove serve: il giorno del lancio, per confrontare prima e dopo.
+ *
+ * Quando la rotta di anteprima verrà rimossa (all'apertura la home mostra lo
+ * stesso componente) questo file cade con lei, condizione compresa.
  */
 export default async function AnteprimaLayout({
   children,
@@ -23,6 +39,9 @@ export default async function AnteprimaLayout({
   params: Promise<{locale: string}>;
 }) {
   const {locale} = await params;
+
+  // A sito aperto la cornice la mette già il layout di [locale]: qui niente.
+  if (restaurantConfig.preLaunch !== true) return <>{children}</>;
 
   return <SiteChrome locale={locale}>{children}</SiteChrome>;
 }

@@ -1,9 +1,16 @@
 import type {RestaurantConfig} from '@repo/ui';
 
 /*
- * Contratto dati per-ristorante di 3No (Donnalucata) — PREDISPOSTO MA NON
- * MONTATO. Il ristorante non è ancora aperto: nessun componente consuma ancora
- * questa config, e il modulo prenotazione resta non renderizzato (vedi sotto).
+ * Contratto dati per-ristorante di 3No (Donnalucata), e IN USO DA TUTTO IL
+ * SITO: la home ci legge sezioni, ancore, orari, foto e recensioni, l'header e
+ * il footer la navigazione e l'anagrafica, il modulo di prenotazione i numeri,
+ * la /qr i link e la vCard i recapiti. Cambiare un campo qui si vede in tutti
+ * quei posti insieme — che è il motivo per cui questo file esiste.
+ *
+ * (Qui c'era scritto «PREDISPOSTO MA NON MONTATO: nessun componente consuma
+ * ancora questa config, e il modulo prenotazione resta non renderizzato». Era
+ * vero quando il file è nato ed è diventato falso su ogni clausola, una alla
+ * volta, senza che nessuno se ne accorgesse.)
  *
  * Fonte di verità unica: il blocco `reservation` è ri-esportato da
  * lib/reservation-config.ts (composizione RestaurantConfig ⊃ ReservationConfig).
@@ -18,22 +25,28 @@ import type {RestaurantConfig} from '@repo/ui';
  *    shooting di luglio 2026, RECENSIONI reali dalla scheda Google (testi +
  *    `reviews.googleUrl`), DATI LEGALI, fascia di prezzo, CARTA CIBO (piatti e
  *    allergeni dall'11/09, prezzi dal 15/09 — vedi lib/food-menu.ts).
- *  ✗ ANCORA MANCANTI:
- *    - l'INFORMATIVA PRIVACY: `/privacy` non esiste e il form di prenotazione
- *      chiede le allergie. È l'ultimo blocco vero (lib/config-checks.ts);
- *    - la CARTA DEI VINI, trascritta da una foto e non ancora riletta dal
- *      cliente (`WINE_LIST_VERIFIED` in lib/wine-list.ts).
+ *    Dal commit dell'informativa: anche le PAGINE LEGALI, /privacy e
+ *    /cookie-policy, in italiano e in inglese (lib/legal-pages.ts).
+ *  ⛔ UNICO BLOCCO RIMASTO — la CARTA DEI VINI: trascritta da una foto e non
+ *    ancora riletta dal cliente, con due incongruenze note (due rosati sotto
+ *    bianchi e rossi, il produttore scritto 'Muruassicu' e 'Muruasiccu').
+ *    `WINE_LIST_VERIFIED` in lib/wine-list.ts è `false`, e quel flag FA
+ *    FALLIRE IL BUILD DI PRODUZIONE nel momento in cui `preLaunch` scende —
+ *    verificato simulando il lancio in locale, non dedotto. Sulla /qr la
+ *    scheda Vini è già nascosta dallo stesso flag; in home la carta si vede.
  *
- * (Questo elenco diceva ancora che mancavano email e numero WhatsApp e che
- * «la home mostra una bozza inventata» del menù. Nessuna delle tre era più
- * vera: la carta reale vive in lib/food-menu.ts dal commit del menù, e gli
- * altri due campi sono arrivati il 15/09. La riga sul WhatsApp contraddiceva
- * per giunta il commento accanto al campo, che lo dava per scelta definitiva.)
+ * (Questo elenco elencava fra i mancanti anche l'INFORMATIVA PRIVACY, dandola
+ * per «l'ultimo blocco vero». Lo era fino al commit 4bea210, che l'ha scritta:
+ * ora i blocchi sono `isDraft` e la carta vini, e l'ultimo vero è la seconda.
+ * Prima ancora diceva che mancavano email e WhatsApp e che «la home mostra una
+ * bozza inventata» del menù — tre affermazioni diventate false una alla volta.
+ * Questo elenco invecchia più in fretta del codice che descrive: se lo leggi e
+ * non torna, credi al codice.)
  *
- * Con `preLaunch: true` il sito resta in holding (solo /qr + landing): i dati
- * non pronti NON sono esposti e la guard di build sospende il blocco
- * anti-placeholder. All'apertura, completati i campi sopra: preLaunch: false +
- * isDraft: false.
+ * Con `preLaunch: true` il sito resta in holding (solo /qr, landing e pagine
+ * legali): i dati non pronti NON sono esposti e la guard di build sospende il
+ * blocco anti-placeholder. All'apertura, sbloccata la carta vini:
+ * preLaunch: false + isDraft: false.
  */
 export const restaurantConfig: RestaurantConfig = {
   // 3No non è ancora aperto: diversi dati sono ancora placeholder. Vedi @repo/ui/guard.
