@@ -50,11 +50,11 @@ import type {RestaurantConfig} from '@repo/ui';
  */
 export const restaurantConfig: RestaurantConfig = {
   // 3No non è ancora aperto: diversi dati sono ancora placeholder. Vedi @repo/ui/guard.
-  isDraft: true,
+  isDraft: false,
   // Pre-apertura: sito in holding (solo /qr + landing "prossima apertura").
   // La guard sospende il blocco anti-placeholder; check-config continua a
   // elencare i todo. All'apertura: preLaunch: false + isDraft: false.
-  preLaunch: true,
+  preLaunch: false,
   identity: {
     // Nome visualizzato confermato: '3No' (mai '3No Lounge' — 'lounge' vive
     // solo in dominio e handle Instagram, non nel brand a schermo).
