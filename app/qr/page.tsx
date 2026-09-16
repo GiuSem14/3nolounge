@@ -182,8 +182,9 @@ export default async function QrPage() {
            * client tirerebbe `lib/wine-list.ts` nel chunk iniziale insieme alle
            * sedici etichette, disfacendo il caricamento differito.
            *
-           * Quando Niccolò rilegge la carta e il flag passa a `true`, la
-           * linguetta ricompare da sé: niente altro da toccare.
+           * Il flag è passato a `true` quando il cliente ha fornito la
+           * carta, e la linguetta è ricomparsa da sé: non è stato toccato
+           * altro. Vale anche al contrario — abbassarlo la fa sparire.
            */
           showWines={WINE_LIST_VERIFIED}
           buttonClassName={BUTTON_PRIMARY}

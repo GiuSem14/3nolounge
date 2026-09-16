@@ -32,28 +32,24 @@ import {
  * ── I PRODUTTORI RAGGRUPPANO, E LA GRAFIA CONTA ─────────────────────────────
  *
  * `groupByProducer` raggruppa sulla STRINGA del produttore, quindi 'Muruassicu'
- * e 'Muruasiccu' fanno due gruppi distinti. È una delle due incongruenze note
- * della carta trascritta, ed è voluto che si vedano invece di essere sanate a
- * mano: vanno chieste al cliente, non indovinate.
+ * e 'Muruasiccu' fanno due gruppi distinti. È una delle due domande ancora
+ * aperte col cliente (vedi la testata di lib/wine-list.ts), ed è voluto che si
+ * veda invece di essere sanata a mano: va chiesta, non indovinata.
  *
- * ⛔ OGGI QUESTO FILE NON VA IN PAGINA, ED È VOLUTO.
+ * ── IL GATE C'È ANCORA, ANCHE SE ORA È APERTO ───────────────────────────────
  *
- * `WINE_LIST_VERIFIED` è `false`: nomi, produttori e prezzi sono trascritti da
- * una foto storta e il cliente NON li ha riletti. Finché resta `false` la
- * linguetta "Vini" non viene resa e questo chunk non viene mai scaricato —
- * il gate sta in app/qr/page.tsx (`showWines`) e, come seconda rete, nel ramo
- * che monta il componente in QrMenu.
+ * `WINE_LIST_VERIFIED` è `true` da quando il cliente ha fornito la carta, e la
+ * linguetta "Vini" viene resa. Il gate però non è stato tolto: sta in
+ * app/qr/page.tsx (`showWines`) e, come seconda rete, nel ramo che monta il
+ * componente in QrMenu. Abbassare il flag rimette tutto com'era, chunk
+ * compreso, senza toccare una riga di markup.
  *
- * Perché serviva un gate QUI e non bastava la guard di build: la guard blocca
- * il deploy di produzione solo quando `preLaunch` scende, perché in pre-apertura
- * la home non è montata e le carte non le vede nessuno. La /qr è l'eccezione —
- * sta in STANDALONE_PATHS e risponde ANCHE ADESSO, su un URL stampato sui QR
- * dei tavoli. Senza questo gate, la prima carta di 3No visibile al pubblico
- * sarebbe stata l'unica che il repo dichiara inattendibile.
- *
- * Il file resta qui, completo e compilato, non commentato via: quando Niccolò
- * rilegge la carta si porta il flag a `true` in lib/wine-list.ts e la scheda
- * ricompare. Non c'è altro da rimettere.
+ * Perché il gate qui e non solo la guard di build: la guard blocca il deploy di
+ * produzione solo quando `preLaunch` scende, perché in pre-apertura la home non
+ * è montata e le carte non le vede nessuno. La /qr è l'eccezione — sta in
+ * STANDALONE_PATHS e risponde ANCHE ADESSO, su un URL stampato sui QR dei
+ * tavoli. Quando la carta non era confermata, questo gate era l'unica cosa che
+ * teneva fuori dal pubblico la sola carta che il repo dichiarava inattendibile.
  */
 export interface QrWinesProps {
   /** Titoli delle sezioni per id ('metodo-classico' → 'Metodo Classico'), da i18n. */

@@ -2,32 +2,40 @@
  * Carta dei vini di 3No: tre sezioni, vini raggruppati per produttore, prezzo
  * alla bottiglia e al calice.
  *
- * ── ⛔ NON È CONFERMATA DAL CLIENTE ─────────────────────────────────────────
+ * ── LA CARTA È QUELLA DATA DAL CLIENTE ──────────────────────────────────────
  *
- * Questa trascrizione viene da una FOTO STORTA della carta stampata. Nomi,
- * produttori e prezzi sono stati letti da lì e NON sono ancora stati verificati
- * da Niccolò. Su una carta vini un errore di lettura non è un refuso: è un
- * prezzo sbagliato a un cliente che ordina.
+ * La trascrizione nasceva da una foto storta della carta stampata. Il cliente
+ * ha poi fornito la carta e ne ha autorizzato la pubblicazione: `WINE_LIST_
+ * VERIFIED` è `true` e la guard non blocca più niente.
  *
- * Perciò `WINE_LIST_VERIFIED` qui sotto è `false`, e finché lo è la guard
- * (lib/config-checks.ts) fa fallire `check-config` e il build di produzione.
- * Non è una nota da ricordarsi: è un blocco, per lo stesso motivo per cui lo
- * sono `PRIVACY_POLICY_EXISTS` e `menu.isSample`.
+ * Restano vere due cose. La prima è che su una carta vini un errore di lettura
+ * non è un refuso: è un prezzo sbagliato a un cliente che ordina, quindi ogni
+ * modifica qui sotto va riletta sulla carta vera e non a memoria. La seconda
+ * sta nel paragrafo che segue.
  *
- * ── DUE INCONGRUENZE NOTE, LASCIATE COM'ERANO ───────────────────────────────
+ * ── ⚠️ DUE DOMANDE APERTE AL CLIENTE, SENZA RISPOSTA ────────────────────────
+ *
+ * Non sono errori da correggere qui: sono due cose che il cliente deve dire.
+ * Finché non risponde restano com'erano sulla carta. NON risolverle
+ * indovinando — è già stato deciso di non farlo.
  *
  * 1. DUE ROSATI SOTTO SEZIONI CHE NON SONO LA LORO: 'OSA (Rosato)' sta nei
- *    bianchi ed 'Etna Rosato' sta nei rossi. Sulla carta stampata è così. Non
- *    li ho spostati né ho creato una sezione "Rosati": sarebbe stato riscrivere
- *    la struttura del cliente, e la struttura è una sua scelta finché non dice
- *    il contrario. Da chiedergli insieme al resto.
+ *    bianchi ed 'Etna Rosato' sta nei rossi. Sulla carta stampata è così.
+ *    Spostarli o aprire una sezione "Rosati" vorrebbe dire riscrivere la
+ *    struttura del cliente, e la struttura è una sua scelta finché non dice il
+ *    contrario. DOMANDA: li vuole dove stanno, o in una sezione loro?
  *
  * 2. LO STESSO PRODUTTORE SCRITTO IN DUE MODI: 'Muruassicu' fra i bianchi,
  *    'Muruasiccu' fra i rossi. Una delle due è sbagliata — quasi certamente
  *    una sola lettera invertita — ma indovinare QUALE vuol dire scrivere male
  *    il nome di un'azienda vera. Ricopiate entrambe come stanno, e per questo
  *    il raggruppamento per produttore le tratta come due produttori diversi:
- *    è la conseguenza visibile dell'incertezza, e va bene che si veda.
+ *    è la conseguenza visibile dell'incertezza, e a schermo si vede. DOMANDA:
+ *    qual è la grafia giusta? Una volta saputo, va corretta nelle due voci e
+ *    i due gruppi tornano uno.
+ *
+ * ⚠️ Queste due note vanno tolte solo quando il cliente ha risposto, non
+ * quando qualcuno decide che la risposta è ovvia.
  *
  * ── PERCHÉ QUI E NON NEL CONFIG ─────────────────────────────────────────────
  *
@@ -46,7 +54,7 @@ export interface Wine {
   id: string;
   /**
    * Produttore, ricopiato dalla carta. È anche la chiave del raggruppamento:
-   * due grafie diverse fanno due gruppi diversi (vedi l'incongruenza 2).
+   * due grafie diverse fanno due gruppi diversi (vedi la domanda aperta 2).
    */
   producer: string;
   /**
@@ -73,15 +81,20 @@ export interface WineSection {
 }
 
 /**
- * ⛔ Portare a `true` SOLO dopo che Niccolò ha riletto nomi, produttori e
- * prezzi sulla carta vera. Finché è `false` il go-live è bloccato.
+ * `true` da quando il cliente ha fornito la carta e ne ha autorizzato la
+ * pubblicazione. Da qui in poi la scheda Vini compare nella /qr e la guard non
+ * blocca più il build.
  *
- * Tipizzata `boolean` e non lasciata al letterale `false` di proposito: così il
- * ramo che rende la carta resta codice vivo per TypeScript e per il linter,
- * invece di diventare un ramo morto che il prossimo passaggio cancella. Stessa
- * forma di `PRIVACY_POLICY_EXISTS`.
+ * Riportarlo a `false` è la via rapida se salta fuori un prezzo sbagliato: la
+ * carta sparisce dalla /qr e il deploy di produzione si ferma, senza dover
+ * togliere niente a mano.
+ *
+ * Tipizzata `boolean` e non lasciata al letterale di proposito: così ENTRAMBI i
+ * rami restano codice vivo per TypeScript e per il linter, invece che uno
+ * diventi morto e il prossimo passaggio lo cancelli. Stessa forma di
+ * `PRIVACY_POLICY_EXISTS`.
  */
-export const WINE_LIST_VERIFIED: boolean = false;
+export const WINE_LIST_VERIFIED: boolean = true;
 
 export const WINE_SECTIONS: readonly WineSection[] = [
   {
@@ -123,7 +136,8 @@ export const WINE_SECTIONS: readonly WineSection[] = [
         bottle: 25,
         glass: 6
       },
-      // ⚠️ ROSATO fra i bianchi: è così sulla carta. Vedi l'incongruenza 1.
+      // ⚠️ ROSATO fra i bianchi: è così sulla carta. Domanda aperta 1 in testa
+      // al file — non spostarlo finché il cliente non risponde.
       {
         id: 'caruso-osa-rosato',
         producer: 'Caruso Minnini',
@@ -133,8 +147,8 @@ export const WINE_SECTIONS: readonly WineSection[] = [
       },
       {id: 'cali-blues-grillo', producer: 'Paolo Calì', label: 'Blues Grillo', bottle: 25, glass: 6},
       // ⚠️ 'Muruassicu' con due S: fra i rossi lo stesso produttore è scritto
-      // 'Muruasiccu'. Vedi l'incongruenza 2 — nessuna delle due è "corretta"
-      // finché non lo dice il cliente.
+      // 'Muruasiccu'. Domanda aperta 2 in testa al file — nessuna delle due è
+      // "corretta" finché non lo dice il cliente, quindi non uniformarle.
       {
         id: 'muruassicu-carricante-catarratto',
         producer: 'Muruassicu',
@@ -155,7 +169,8 @@ export const WINE_SECTIONS: readonly WineSection[] = [
     id: 'rossi',
     wines: [
       {id: 'muruasiccu-etna-rosso', producer: 'Muruasiccu', label: 'Etna Rosso', bottle: 40, glass: 10},
-      // ⚠️ ROSATO fra i rossi: è così sulla carta. Vedi l'incongruenza 1.
+      // ⚠️ ROSATO fra i rossi: è così sulla carta. Domanda aperta 1 in testa
+      // al file — non spostarlo finché il cliente non risponde.
       {
         id: 'muruasiccu-etna-rosato',
         producer: 'Muruasiccu',
@@ -183,7 +198,7 @@ export const WINE_SECTIONS: readonly WineSection[] = [
  * significherebbe tenere due volte l'informazione "di chi è questo vino".
  *
  * ⚠️ La chiave è la STRINGA del produttore, quindi 'Muruassicu' e 'Muruasiccu'
- * finiscono in due gruppi distinti. È voluto: vedi l'incongruenza 2.
+ * finiscono in due gruppi distinti. È voluto: vedi la domanda aperta 2.
  */
 export function groupByProducer(
   wines: readonly Wine[]

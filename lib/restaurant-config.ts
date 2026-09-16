@@ -27,13 +27,13 @@ import type {RestaurantConfig} from '@repo/ui';
  *    allergeni dall'11/09, prezzi dal 15/09 — vedi lib/food-menu.ts).
  *    Dal commit dell'informativa: anche le PAGINE LEGALI, /privacy e
  *    /cookie-policy, in italiano e in inglese (lib/legal-pages.ts).
- *  ⛔ UNICO BLOCCO RIMASTO — la CARTA DEI VINI: trascritta da una foto e non
- *    ancora riletta dal cliente, con due incongruenze note (due rosati sotto
- *    bianchi e rossi, il produttore scritto 'Muruassicu' e 'Muruasiccu').
- *    `WINE_LIST_VERIFIED` in lib/wine-list.ts è `false`, e quel flag FA
- *    FALLIRE IL BUILD DI PRODUZIONE nel momento in cui `preLaunch` scende —
- *    verificato simulando il lancio in locale, non dedotto. Sulla /qr la
- *    scheda Vini è già nascosta dallo stesso flag; in home la carta si vede.
+ *    Dal commit della carta vini: anche la CARTA DEI VINI, fornita dal
+ *    cliente e autorizzata (`WINE_LIST_VERIFIED` a true in lib/wine-list.ts).
+ *    Restano due DOMANDE aperte su di essa — due rosati sotto bianchi e rossi,
+ *    e il produttore scritto 'Muruassicu' e 'Muruasiccu' — annotate in testa a
+ *    quel file. Non bloccano niente: vanno solo chieste, non indovinate.
+ *  ⛔ UNICO BLOCCO RIMASTO — `isDraft`: abbassarlo a false solo quando TUTTI i
+ *    dati sono reali e verificati. È l'ultima voce di `pnpm check-config`.
  *
  * (Questo elenco elencava fra i mancanti anche l'INFORMATIVA PRIVACY, dandola
  * per «l'ultimo blocco vero». Lo era fino al commit 4bea210, che l'ha scritta:
