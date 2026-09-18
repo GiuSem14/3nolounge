@@ -359,8 +359,12 @@ export const restaurantConfig: RestaurantConfig = {
    */
   cellar: {labelCount: 0},
   /*
+   * ⚠️ DATI CHE NESSUNO LEGGE. La sezione è stata tolta dalla home il 25 luglio
+   * (09ba0ec) e `MosaicSplitSection`, l'unico componente che leggeva `story`, è
+   * stato rimosso a settembre 2026. Il blocco resta per riuso, come deciso allora.
+   *
    * Sezione "La cucina" (#storia) — MOSAICO affiancato a una colonna breve
-   * (MosaicSplitSection). È la scelta che distingue 3No da Al Fogher: là le due
+   * (era MosaicSplitSection). È la scelta che distingue 3No da Al Fogher: là le due
    * sezioni narrative sono entrambe testo-a-un-lato / foto-all'altro e in fila
    * si somigliano. Qui la seconda ribalta la proporzione — comandano le
    * immagini, il testo è una didascalia stretta.
