@@ -1,35 +1,26 @@
 /**
- * `true` solo nei deploy di ANTEPRIMA su Vercel (branch diversi da produzione).
+ * `true` solo nei deploy di PRODUZIONE su Vercel.
  *
  * Legge `VERCEL_ENV`, che Vercel valorizza da sé: 'production' | 'preview' |
- * 'development'. Quindi:
- *  - deploy di produzione → false (il banner non deve MAI apparire al pubblico);
- *  - deploy di preview     → true;
- *  - `next dev` in locale  → false (variabile assente).
+ * 'development'. Un `next build` in locale non ha la variabile, quindi è false
+ * come un'anteprima: la produzione è l'UNICA indicizzabile.
+ *
+ * Discrimina l'indicizzazione (vedi lib/seo.ts e app/robots.ts). Il middleware
+ * legge lo stesso `VERCEL_ENV` per conto suo, su runtime edge.
+ *
+ * ⚠️ Toccare questa riga significa toccare l'indicizzazione del sito in
+ * produzione, e un errore qui NON rompe il build: il sito si dichiarerebbe
+ * noindex e sparirebbe da Google in silenzio. Dopo ogni modifica va controllato
+ * robots.txt sul dominio vero.
  *
  * ⚠️ Variabile SERVER-ONLY: non è `NEXT_PUBLIC_*`, quindi non esiste nel bundle
- * client. Va letta in un componente server e passata giù come prop. Leggerla da
- * un client component darebbe sempre false.
+ * client. Va letta in un componente server, o nel middleware. Il valore è
+ * calcolato al BUILD: ogni deploy ha il suo, coerente per tutte le pagine
+ * statiche.
  *
- * Il valore è calcolato al BUILD: ogni deploy ha il suo, coerente per tutte le
- * pagine statiche.
- *
- * NB: `isPreview` non ha ancora consumatori in 3No — la barra di anteprima di
- * al-fogher non è stata portata. Sta qui perché è la coppia di
- * `isProductionDeploy`, che invece serve subito a robots e a lib/seo.ts, e
- * separarle vorrebbe dire due moduli per due righe.
- */
-export const isPreview = process.env.VERCEL_ENV === 'preview';
-
-/**
- * `true` solo nei deploy di PRODUZIONE su Vercel. Complementare a `isPreview`,
- * e non il suo contrario: un `next build` in locale non è né l'uno né l'altro.
- *
- * Discrimina l'indicizzazione (vedi lib/seo.ts e app/robots.ts): la produzione
- * è indicizzabile, anteprime e build locali no.
- *
- * ⚠️ Server-only come `isPreview`, per lo stesso motivo. Vive qui — modulo senza
- * dipendenze — anche perché il middleware legge lo stesso `VERCEL_ENV` e gira
- * su runtime edge.
+ * Qui accanto stava `isPreview`, per la barra «Anteprima» dei deploy di
+ * preview. La barra è stata rimossa a settembre 2026 — era smontata da tempo, e
+ * avvisava di un menù di esempio che non esiste più — e con lei il flag, che non
+ * aveva altri consumatori.
  */
 export const isProductionDeploy = process.env.VERCEL_ENV === 'production';
