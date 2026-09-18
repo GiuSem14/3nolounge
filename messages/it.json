@@ -380,7 +380,6 @@
     "description": "Scrivici su WhatsApp o chiamaci: ti rispondiamo noi, di persona.",
     "whatsappCta": "Prenota su WhatsApp",
     "phoneCta": "Chiama {phone}",
-    "floatingLabel": "Prenota un tavolo su WhatsApp",
     "whatsappMessage": "Ciao 3No! Vorrei prenotare un tavolo.\n\nNome:\nPersone:\nData:\nOrario:\nNote:",
     "hoursNote": "Ti rispondiamo negli orari di apertura.",
     "form": {
