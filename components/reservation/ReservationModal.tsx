@@ -350,9 +350,23 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
    * 3:1 che WCAG 1.4.11 chiede al contorno di un controllo. Su questo bottone e
    * sui campi qui sotto il bordo È il controllo: il fondo è lo stesso del
    * pannello, quindi senza contorno visibile non si vede dove finisce il
-   * bersaglio da toccare. `foreground/50` fa 3,07:1, il valore neutro più
-   * leggero che supera la soglia (le alternative misurate: foreground/45 2,69,
-   * primary/70 3,06 ma virato di colore, muted 4,07 troppo marcato).
+   * bersaglio da toccare.
+   *
+   * MISURATO su 3nolounge.it il 18 settembre 2026, sul bordo di un campo del
+   * form (fondo rgb(247,249,250), alpha composto):
+   *
+   *   border-border   1,25      foreground/50   3,91   ← in uso
+   *   foreground/45   3,32      muted           4,07
+   *   primary/70      8,29
+   *
+   * ⚠️ Fino al 18 settembre questo commento riportava come «misurati» anche
+   * valori che erano STIME: /50 a 3,07, /45 a 2,69, primary/70 a 3,06. Solo
+   * border-border (1,25) e muted (4,07) erano giusti. E chiamava /50 «il valore
+   * neutro più leggero che supera la soglia»: non è così, anche /45 la supera.
+   * /50 è stato scelto su quella stima sbagliata; regge, con margine, ma /45
+   * non è stato valutato a occhio. Le altre due alternative erano state
+   * scartate per l'aspetto — primary/70 «virato di colore», muted «troppo
+   * marcato» — non per il contrasto.
    *
    * Il token globale resta com'è: lo usano card, filetti e separatori di tutto
    * il sito, dove è decorazione e 1.4.11 non si applica. Cambiarlo lì per
