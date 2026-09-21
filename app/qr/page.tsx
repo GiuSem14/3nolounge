@@ -42,14 +42,6 @@ export const metadata: Metadata = {
  */
 const QR_LOCALE = 'it';
 
-/*
- * Logo del brand. Nessun asset logo è ancora disponibile (loghi vettoriali
- * richiesti a Niccolò — vedi CLAUDE.md): fallback al wordmark testuale "3No".
- * Quando arriverà il logo, valorizzare logoSrc con il path in /public e verrà
- * mostrato al posto del testo.
- */
-const logoSrc: string | null = null;
-
 const BUTTON_BASE =
   'flex min-h-14 w-full items-center justify-center rounded-xl px-5 text-center ' +
   'font-ui text-base transition-colors focus-visible:outline-none ' +
@@ -139,16 +131,39 @@ export default async function QrPage() {
           `<h1>` e non `<span>`: la pagina non aveva NESSUN titolo, quindi per un
           lettore di schermo non aveva un nome — e ora ha anche dei sotto-titoli
           (le portate della carta), che senza un h1 sopra partirebbero da h2 nel
-          vuoto. Il wordmark è il titolo della pagina: dirlo nel markup costa
+          vuoto. Il logo è il titolo della pagina: dirlo nel markup costa
           zero e non cambia un pixel.
         */}
-        <h1 className="font-display text-qr-fg text-6xl font-semibold tracking-tight">
-          {logoSrc ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoSrc} alt="3No" className="h-16 w-auto" />
-          ) : (
-            '3No'
-          )}
+        {/*
+          IL LOGO, variante CHIARA (`3no-logo-chiaro.svg`, 4 KB): il fondo è blu
+          notte (`qr-bg`, rgb(10,28,34)): misurata lì sopra fa 16,54:1, la
+          variante scura 1,15:1 — invisibile. È la stessa di HeroSplit e del
+          footer. NON il PNG in `brand/`: è il
+          sorgente da 623 KB per i generatori, e questa pagina si apre al tavolo
+          su rete mobile.
+
+          `<img>` e non `next/image`: next/image non ottimizza gli SVG (li
+          serve così come sono) e porterebbe il suo codice client in una pagina
+          che oggi non ne ha bisogno. width/height veri del file, così il posto
+          è riservato prima che arrivi e i pulsanti non saltano.
+
+          Resta DENTRO l'h1: il nome della pagina per chi usa uno screen reader
+          è l'alt, «3No», come prima era il testo.
+
+          h-40 (160 px): il «3No» del logo occupa circa un quinto dell'altezza,
+          quindi a 160 px è alto ~34 px — leggibile a 375 px, con Menù e Prenota
+          ancora sopra la piega anche su uno schermo alto 667 px.
+        */}
+        <h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/3no-logo-chiaro.svg"
+            alt="3No"
+            width={569}
+            height={902}
+            fetchPriority="high"
+            className="block h-40 w-auto"
+          />
         </h1>
         <p className="font-ui text-qr-muted text-sm uppercase tracking-[0.25em]">Donnalucata</p>
       </header>
