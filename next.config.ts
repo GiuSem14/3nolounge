@@ -1,6 +1,7 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 import {assertConfigReadyForProduction} from '@repo/ui/guard';
+import {clientNamespaceIssues} from './lib/client-namespace-check';
 import {extraConfigIssues} from './lib/config-checks';
 import {restaurantConfig} from './lib/restaurant-config';
 
@@ -37,6 +38,24 @@ if (process.env.VERCEL_ENV === 'production' && restaurantConfig.preLaunch !== tr
     const lines = issues.map((issue) => `  • ${issue.field}: ${issue.message}`);
     throw new Error(['[3no] Config non pronta per la produzione:', ...lines].join('\n'));
   }
+}
+
+/*
+ * Controllo dei namespace i18n che arrivano al browser.
+ *
+ * I due provider passano al client solo `CLIENT_NAMESPACES`
+ * (lib/i18n-client-namespaces.ts). Se un componente client ne chiede uno fuori
+ * elenco, la pagina si rompe a RUNTIME e il compilatore non può vederlo: è una
+ * stringa. Questo lo legge dai sorgenti e lo dice adesso.
+ *
+ * ⚠️ NON è condizionato all'ambiente, a differenza delle guard qui sopra: non
+ * aspetta un dato dal cliente, guarda un'incoerenza del codice, e va vista al
+ * primo `next dev` invece che al deploy di produzione.
+ */
+const namespaceIssues = clientNamespaceIssues(process.cwd());
+if (namespaceIssues.length > 0) {
+  const lines = namespaceIssues.map((issue) => `  • ${issue.field}: ${issue.message}`);
+  throw new Error(['[3no] Namespace i18n non dichiarati per il client:', ...lines].join('\n'));
 }
 
 const nextConfig: NextConfig = {

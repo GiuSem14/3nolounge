@@ -5,6 +5,7 @@ import {Container, Heading, Section} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {SiteChrome} from '@/components/SiteChrome';
 import {hankenGrotesk} from '@/lib/fonts';
+import {pickClientMessages} from '@/lib/i18n-client-namespaces';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import './globals.css';
 
@@ -47,35 +48,6 @@ import './globals.css';
 
 const [IT, EN] = routing.locales;
 
-/*
- * I SOLI namespace che finiscono nel browser, e il motivo per cui l'elenco
- * esiste.
- *
- * `NextIntlClientProvider` senza prop `messages` prende quelle della richiesta,
- * cioè TUTTE, e le serializza nel payload. Questa pagina è la 404 globale, e
- * Next la include come confine d'errore nel payload di OGNI pagina statica del
- * sito: quel blocco pesava 29,5 KB su ogni HTML — misurato il 23/09/2026 — ed
- * era il 51% della /qr, una pagina che si apre al tavolo su rete mobile e che
- * di next-intl nel browser non ha alcun bisogno.
- *
- * Dentro ci finivano anche `Privacy` e `CookiePolicy`, da soli 13,6 KB: i testi
- * integrali delle due informative, resi da componenti SERVER, spediti al
- * browser di chiunque aprisse qualunque pagina.
- *
- * ⚠️ QUESTO ELENCO DEVE CONTENERE TUTTI I NAMESPACE CHIESTI DA UN COMPONENTE
- * CLIENT sotto questa pagina — oggi quelli dentro `SiteChrome`: header e nav,
- * banner dei cookie, modulo di prenotazione. Se ne manca uno, la 404 si rompe a
- * RUNTIME e solo lì: il compilatore non può accorgersene. L'elenco si riverifica
- * con
- *   grep -rln "'use client'" components | xargs grep -o "useTranslations('[A-Za-z]*'"
- * (vale anche per gli hook importati da un componente client, come
- * use-nav-items.ts, che il `'use client'` non ce l'ha scritto sopra).
- *
- * I testi della 404 stessa NON stanno qui: `NotFound` lo legge questa pagina,
- * che è un componente server, e arriva al browser già come HTML.
- */
-const CLIENT_NAMESPACES = ['Nav', 'Cta', 'Header', 'Consent', 'Reservation'] as const;
-
 export async function generateMetadata(): Promise<Metadata> {
   const [tMeta, tNotFound] = await Promise.all([
     getTranslations({locale: IT, namespace: 'Metadata'}),
@@ -105,15 +77,7 @@ export default async function GlobalNotFound() {
     getMessages({locale: IT})
   ]);
 
-  // Solo i namespace dell'elenco qui sopra, e solo quelli che esistono davvero:
-  // una chiave rimasta indietro rispetto a messages/it.json finirebbe altrimenti
-  // nel payload come `undefined`.
-  const clientMessages = Object.fromEntries(
-    CLIENT_NAMESPACES.filter((namespace) => allMessages[namespace] != null).map((namespace) => [
-      namespace,
-      allMessages[namespace]
-    ])
-  );
+  const clientMessages = pickClientMessages(allMessages);
 
   const isLive = restaurantConfig.preLaunch !== true;
 
@@ -164,6 +128,10 @@ export default async function GlobalNotFound() {
       data-hero="attuale"
     >
       <body className="bg-background text-foreground font-body antialiased">
+        {/* Al browser vanno i soli namespace di CLIENT_NAMESPACES, non l'intero
+            dizionario: il perché, e l'elenco, stanno in
+            lib/i18n-client-namespaces.ts. Sono gli stessi che passa il layout
+            del sito, perché la cornice montata qui sotto è la stessa. */}
         <NextIntlClientProvider locale={IT} messages={clientMessages}>
           {isLive ? <SiteChrome locale={IT}>{content}</SiteChrome> : content}
         </NextIntlClientProvider>

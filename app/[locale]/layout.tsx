@@ -1,10 +1,11 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
-import {getTranslations, setRequestLocale} from 'next-intl/server';
+import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {buildRestaurantJsonLd} from '@repo/ui';
 import {routing} from '@/i18n/routing';
 import {hankenGrotesk} from '@/lib/fonts';
+import {pickClientMessages} from '@/lib/i18n-client-namespaces';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {buildRouteMetadata, OG_IMAGE_PATH} from '@/lib/seo';
 import {absoluteUrl} from '@/lib/site-url';
@@ -99,6 +100,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const t = await getTranslations({locale, namespace: 'Metadata'});
+  const clientMessages = pickClientMessages(await getMessages({locale}));
 
   /*
    * Dati strutturati schema.org `Restaurant`. Montati QUI, nel layout: esce
@@ -174,7 +176,13 @@ export default async function LocaleLayout({
       data-hero="attuale"
     >
       <body className="bg-background text-foreground font-body antialiased">
-        <NextIntlClientProvider>
+        {/* Al browser vanno i SOLI namespace che un componente client chiede —
+            header, nav, banner dei cookie, modulo di prenotazione — e non
+            l'intero dizionario, che il provider serializzerebbe nel payload di
+            ogni pagina: 29,5 KB, dentro cui anche i testi integrali delle due
+            informative, resi da componenti server. L'elenco e il controllo che
+            lo tiene onesto stanno in lib/i18n-client-namespaces.ts. */}
+        <NextIntlClientProvider locale={locale} messages={clientMessages}>
           {isLive ? <SiteChrome locale={locale}>{children}</SiteChrome> : children}
         </NextIntlClientProvider>
         <script
