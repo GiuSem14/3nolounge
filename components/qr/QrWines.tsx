@@ -58,9 +58,16 @@ export interface QrWinesProps {
   glassPrefix: string;
   /** Note obbligatorie, già risolte dall'i18n dalla pagina server. */
   notes: readonly string[];
+  /** Locale del formato prezzi ('it-IT', 'en-GB'), deciso dalla pagina. */
+  priceLocale: string;
 }
 
-export default function QrWines({sectionLabels, glassPrefix, notes}: QrWinesProps) {
+export default function QrWines({
+  sectionLabels,
+  glassPrefix,
+  notes,
+  priceLocale
+}: QrWinesProps) {
   return (
     <>
       {WINE_SECTIONS.map((section) => (
@@ -82,9 +89,11 @@ export default function QrWines({sectionLabels, glassPrefix, notes}: QrWinesProp
                   <MenuRow
                     key={wine.id}
                     name={wine.label ?? group.producer}
-                    price={formatPrice(wine.bottle)}
+                    price={formatPrice(wine.bottle, priceLocale)}
                     secondaryPrice={
-                      wine.glass != null ? `${glassPrefix} ${formatPrice(wine.glass)}` : undefined
+                      wine.glass != null
+                        ? `${glassPrefix} ${formatPrice(wine.glass, priceLocale)}`
+                        : undefined
                     }
                   />
                 ))}

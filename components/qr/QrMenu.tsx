@@ -69,15 +69,27 @@ const QrWines = dynamic(() => import('./QrWines'), {
 
 type TabId = 'cucina' | 'cocktail' | 'vini';
 
-const ALL_TABS: readonly {id: TabId; label: string}[] = [
-  {id: 'cucina', label: 'Cucina'},
-  {id: 'cocktail', label: 'Cocktail'},
-  {id: 'vini', label: 'Vini'}
-];
+/*
+ * L'ORDINE delle linguette, che è l'unica cosa che resta qui: si mangia, si
+ * beve, si sceglie il vino. Le ETICHETTE arrivano invece dalle props — erano
+ * scritte qui in italiano, e da quando la /qr è bilingue la lingua la conosce
+ * solo la pagina (vedi lib/qr-lang.ts).
+ */
+const TAB_ORDER: readonly TabId[] = ['cucina', 'cocktail', 'vini'];
 
 export interface QrMenuProps {
-  /** Etichetta del bottone (aperto/chiuso), e testo del gruppo di schede. */
-  labels: {open: string; close: string; tablist: string};
+  /**
+   * Etichetta del bottone (aperto/chiuso), testo del gruppo di schede e nomi
+   * delle tre linguette: tutto già nella lingua della pagina.
+   */
+  labels: {
+    open: string;
+    close: string;
+    tablist: string;
+    tabs: Readonly<Record<TabId, string>>;
+  };
+  /** Locale del formato prezzi, passato alle due carte caricate a richiesta. */
+  priceLocale: string;
   /** Carta cibo già risolta dalla pagina server: nomi da i18n, prezzi formattati. */
   dishCourses: readonly QrDishCourse[];
   /** Note per scheda, già risolte dall'i18n. */
@@ -110,6 +122,7 @@ export interface QrMenuProps {
 
 export function QrMenu({
   labels,
+  priceLocale,
   dishCourses,
   notes,
   wineSectionLabels,
@@ -127,7 +140,10 @@ export function QrMenu({
    * non c'è. `active` non può valere 'vini' quando è nascosta — parte da
    * 'cucina' e cambia solo per selezione di una linguetta resa.
    */
-  const tabs = showWines ? ALL_TABS : ALL_TABS.filter((tab) => tab.id !== 'vini');
+  const tabs = (showWines ? TAB_ORDER : TAB_ORDER.filter((id) => id !== 'vini')).map((id) => ({
+    id,
+    label: labels.tabs[id]
+  }));
 
   const baseId = useId();
   const panelId = `${baseId}-panel`;
@@ -268,7 +284,9 @@ export function QrMenu({
             {active === 'cucina' ? (
               <QrDishes courses={dishCourses} notes={notes.cucina} />
             ) : null}
-            {active === 'cocktail' ? <QrCocktails notes={notes.cocktail} /> : null}
+            {active === 'cocktail' ? (
+              <QrCocktails notes={notes.cocktail} priceLocale={priceLocale} />
+            ) : null}
             {/* `showWines &&`: seconda rete. `active` non può valere 'vini'
                 senza la linguetta, ma questo ramo è ciò che monta davvero il
                 componente — e quindi ciò che scarica il chunk con i prezzi.
@@ -279,6 +297,7 @@ export function QrMenu({
                 sectionLabels={wineSectionLabels}
                 glassPrefix={wineGlassPrefix}
                 notes={notes.vini}
+                priceLocale={priceLocale}
               />
             ) : null}
           </div>

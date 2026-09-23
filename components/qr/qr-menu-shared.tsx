@@ -16,22 +16,31 @@ import type {ReactNode} from 'react';
  */
 
 /*
- * Prezzi in euro, formato italiano ('12,00 €'). `Intl` e non `useFormatter` di
- * next-intl: qui non c'è provider e non serve — la /qr è monolingua italiana
- * per costruzione (vedi app/qr/layout.tsx), quindi la lingua del formato non è
- * una variabile. È la stessa cosa che `useFormatter().number()` fa dentro.
+ * Prezzi in euro, nel formato della lingua della pagina: '12,00 €' in italiano,
+ * '€12.00' in inglese. `Intl` e non `useFormatter` di next-intl: qui non c'è
+ * provider, la /qr non monta next-intl a runtime — è la stessa cosa che
+ * `useFormatter().number()` fa dentro.
  *
- * Costruito UNA volta a livello di modulo: `new Intl.NumberFormat` a ogni riga
- * costa, e qui le righe sono sessanta.
+ * (Il formato era fisso su 'it-IT', perché la /qr era monolingua italiana. Ora
+ * il locale arriva dalla pagina, che è l'unica a sapere quale delle due URL è
+ * stata chiesta.)
+ *
+ * I formattatori si costruiscono una volta per locale e restano in cache:
+ * `new Intl.NumberFormat` a ogni riga costa, e qui le righe sono sessanta.
  */
-const PRICE = new Intl.NumberFormat('it-IT', {
-  style: 'currency',
-  currency: 'EUR',
-  minimumFractionDigits: 2
-});
+const PRICE_FORMATS = new Map<string, Intl.NumberFormat>();
 
-export function formatPrice(value: number): string {
-  return PRICE.format(value);
+export function formatPrice(value: number, locale: string): string {
+  let format = PRICE_FORMATS.get(locale);
+  if (format == null) {
+    format = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2
+    });
+    PRICE_FORMATS.set(locale, format);
+  }
+  return format.format(value);
 }
 
 /**

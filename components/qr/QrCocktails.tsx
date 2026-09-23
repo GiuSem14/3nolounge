@@ -43,14 +43,20 @@ import {formatPrice, MenuGroup, MenuNotes, MenuRow} from './qr-menu-shared';
 export interface QrCocktailsProps {
   /** Note obbligatorie, già risolte dall'i18n dalla pagina server. */
   notes: readonly string[];
+  /** Locale del formato prezzi ('it-IT', 'en-GB'), deciso dalla pagina. */
+  priceLocale: string;
 }
 
-export default function QrCocktails({notes}: QrCocktailsProps) {
+export default function QrCocktails({notes, priceLocale}: QrCocktailsProps) {
   return (
     <>
       <MenuGroup>
         {COCKTAILS.map((drink) => (
-          <MenuRow key={drink.id} name={drink.name} price={formatPrice(drink.price)} />
+          <MenuRow
+            key={drink.id}
+            name={drink.name}
+            price={formatPrice(drink.price, priceLocale)}
+          />
         ))}
       </MenuGroup>
       <MenuNotes notes={notes} />

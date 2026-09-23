@@ -1,46 +1,82 @@
 import type {Metadata} from 'next';
+import {notFound} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
 import {FOOD_COURSES} from '@/lib/food-menu';
+import {DEFAULT_QR_LANG, isQrLang, QR_LANGS, QR_UI, type QrLang} from '@/lib/qr-lang';
 import {qrLinks} from '@/lib/qr-links';
 import {WINE_LIST_VERIFIED} from '@/lib/wine-list';
+import {QrAutoLang} from '@/components/qr/QrAutoLang';
+import {QrLangSwitcher} from '@/components/qr/QrLangSwitcher';
 import {QrMenu} from '@/components/qr/QrMenu';
 import type {QrDishCourse} from '@/components/qr/QrDishes';
-
-export const metadata: Metadata = {
-  title: '3No · Contatti e link',
-  // Pagina utility (link-in-bio via QR): fuori dall'indice dei motori di ricerca.
-  robots: {index: false, follow: false}
-};
 
 /*
  * ── LA LINGUA DELLA /qr, E PERCHÉ NON SI SPOSTA DENTRO [locale] ─────────────
  *
- * Questa pagina è monolingua italiana: `<html lang="it">` fisso nel suo layout,
- * etichette dei bottoni scritte a mano in `lib/qr-links.ts`, nessun prefisso di
- * lingua nell'URL (il middleware la lascia passare intatta — è nei
- * STANDALONE_PATHS). I NOMI DEI PIATTI però stanno nell'i18n, perché sono
- * descrizioni da tradurre e non nomi propri, e nella home vanno mostrati anche
- * in inglese.
+ * Questa pagina è BILINGUE da settembre 2026, ma non nel modo del resto del
+ * sito: vive fuori dall'albero `[locale]`, il middleware la lascia passare
+ * intatta (è nei STANDALONE_PATHS) e i suoi due URL sono `/qr` — italiano,
+ * quello stampato sui QR dei tavoli — e `/qr/en`.
  *
- * Sembrava un aut-aut: o si duplicano i quindici nomi in un file della /qr, o
- * si porta la pagina dentro l'albero `[locale]`. Non è né l'uno né l'altro.
+ * (Qui c'era scritto che la pagina era monolingua italiana con `QR_LOCALE` a
+ * 'it'. Era vero fino al selettore di lingua, e il commento diceva già quale
+ * sarebbe stata la strada: «aggiungere un selettore che passi un locale a
+ * questa funzione e alle etichette di qr-links. L'URL stampato deve restare
+ * /qr». È esattamente ciò che è stato fatto.)
  *
- * `getTranslations({locale: 'it', namespace})` funziona OVUNQUE lato server,
- * anche fuori da `[locale]`: il locale glielo si passa, non lo deve dedurre
- * dalla rotta. In questo repo il precedente c'è già ed è app/not-found.tsx, che
- * vive fuori da `[locale]` e legge i testi in due lingue nello stesso render.
+ * I NOMI DEI PIATTI stanno nell'i18n, perché sono descrizioni da tradurre e
+ * nella home vanno mostrati in entrambe le lingue.
+ * `getTranslations({locale, namespace})` funziona OVUNQUE lato server, anche
+ * fuori da `[locale]`: il locale glielo si passa, non lo deve dedurre dalla
+ * rotta. Il precedente in questo repo è app/not-found.tsx, che legge i testi in
+ * due lingue nello stesso render.
  *
  * Quindi: il join fra `FOOD_COURSES` (id, prezzi) e i nomi lo fa QUESTA pagina,
  * che è un componente server, e ai componenti client arrivano righe già pronte.
- * Nessuna copia dei testi, nessun next-intl nel bundle del browser, `lang="it"`
- * resta vero. La /qr NON si sposta in `[locale]`: spostarla le cambierebbe
- * l'URL — e quell'URL è stampato su un QR che sta già sui tavoli.
+ * Nessuna copia dei testi, nessun next-intl nel bundle del browser. Le stringhe
+ * che esistono solo qui — bottoni, linguette, titolo — stanno in lib/qr-lang.ts.
  *
- * ⚠️ Il giorno in cui la /qr dovrà essere bilingue, la strada NON è spostarla:
- * è aggiungere un selettore che passi un `locale` a questa funzione e alle
- * etichette di qr-links. L'URL stampato deve restare `/qr`.
+ * ⛔ LA /qr NON SI SPOSTA IN `[locale]`, nemmeno ora che ha due lingue:
+ * spostarla le cambierebbe l'URL, e quell'URL è stampato sui tavoli.
  */
-const QR_LOCALE = 'it';
+
+/*
+ * Le due rotte, e SOLO quelle: `/qr` e `/qr/en`. Con `dynamicParams = false`
+ * qualunque altro segmento (`/qr/fr`, `/qr/en/x`) è 404 senza codice nostro,
+ * invece di rendere la pagina in una lingua che non esiste.
+ */
+export function generateStaticParams(): {lang: string[]}[] {
+  return QR_LANGS.map((lang) => (lang.code === DEFAULT_QR_LANG ? {lang: []} : {lang: [lang.code]}));
+}
+
+export const dynamicParams = false;
+
+type QrPageProps = {params: Promise<{lang?: string[]}>};
+
+/** Lingua della richiesta: assente ⇒ la predefinita, che è quella di `/qr`. */
+function langOf(segments: string[] | undefined): QrLang {
+  if (segments == null || segments.length === 0) return DEFAULT_QR_LANG;
+  const code = segments[0];
+  if (segments.length > 1 || code == null || !isQrLang(code)) notFound();
+  return code;
+}
+
+export async function generateMetadata({params}: QrPageProps): Promise<Metadata> {
+  const {lang} = await params;
+  return {
+    title: QR_UI[langOf(lang)].metaTitle,
+    /*
+     * Pagina utility (link-in-bio via QR): fuori dall'indice dei motori di
+     * ricerca, in TUTTE le lingue. Per questo non ci sono canonical né
+     * hreflang: sono dichiarazioni rivolte a un crawler a cui abbiamo appena
+     * chiesto di non indicizzare, e Google ignora gli hreflang delle pagine che
+     * non indicizza. Stessa scelta delle pagine legali di Al Fogher. Se un
+     * domani la /qr diventasse indicizzabile, le due versioni andrebbero
+     * dichiarate l'una alternativa dell'altra — e la /qr entrerebbe in sitemap.
+     */
+    robots: {index: false, follow: false}
+  };
+}
 
 const BUTTON_BASE =
   'flex min-h-14 w-full items-center justify-center rounded-xl px-5 text-center ' +
@@ -59,11 +95,16 @@ const BUTTON_PRIMARY = `${BUTTON_BASE} bg-qr-teal text-qr-teal-fg font-semibold 
 const BUTTON_SECONDARY = `${BUTTON_BASE} bg-qr-surface text-qr-fg border border-qr-border font-medium hover:bg-qr-surface/70`;
 
 // Server component: mobile-first, pila verticale di bottoni grandi (link-in-bio).
-export default async function QrPage() {
+export default async function QrPage({params}: QrPageProps) {
+  const {lang} = await params;
+  const locale = langOf(lang);
+  const ui = QR_UI[locale];
+  const priceLocale = QR_LANGS.find((item) => item.code === locale)?.priceLocale ?? 'it-IT';
+
   const [tFood, tCocktail, tWine] = await Promise.all([
-    getTranslations({locale: QR_LOCALE, namespace: 'MenuFood'}),
-    getTranslations({locale: QR_LOCALE, namespace: 'Cocktail'}),
-    getTranslations({locale: QR_LOCALE, namespace: 'Wine'})
+    getTranslations({locale, namespace: 'MenuFood'}),
+    getTranslations({locale, namespace: 'Cocktail'}),
+    getTranslations({locale, namespace: 'Wine'})
   ]);
 
   /*
@@ -76,7 +117,7 @@ export default async function QrPage() {
    * anche i numeri grezzi vorrebbe dire spedire un formattatore che le altre due
    * schede si costruiscono da sé (vedi formatPrice in qr-menu-shared).
    */
-  const priceFormat = new Intl.NumberFormat('it-IT', {
+  const priceFormat = new Intl.NumberFormat(priceLocale, {
     style: 'currency',
     currency: 'EUR',
     minimumFractionDigits: 2
@@ -125,7 +166,30 @@ export default async function QrPage() {
   const links = qrLinks.filter((link) => link.href !== null);
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 py-14">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 pb-14 pt-[max(1.5rem,env(safe-area-inset-top))]">
+      {/*
+        L'auto-rilevamento gira SOLO sulla pagina in lingua predefinita, e solo
+        se non c'è una scelta registrata: il perché, e perché non può rimbalzare
+        all'infinito, stanno in cima a QrAutoLang.
+      */}
+      {locale === DEFAULT_QR_LANG ? <QrAutoLang /> : null}
+
+      {/*
+        Selettore in alto a destra, sopra il logo. Il padding destro legge la
+        safe-area orizzontale: su un telefono in orizzontale con la tacca, senza
+        quello la pillola finisce sotto l'angolo arrotondato dello schermo.
+
+        ⚠️ NON scrivere il nome di quella classe abbreviato in un commento: il
+        motore di Tailwind 4 scandaglia il sorgente per TESTO, commenti
+        compresi, e da una forma come `pr-[env(…)]` scritta qui aveva generato
+        davvero una regola `padding-right: env(...)`, con tanto di warning
+        «Unexpected token» in fase di build. Le classi si nominano intere o non
+        si nominano.
+      */}
+      <div className="mb-6 flex justify-end pr-[env(safe-area-inset-right)]">
+        <QrLangSwitcher current={locale} />
+      </div>
+
       <header className="mb-10 flex flex-col items-center gap-2 text-center">
         {/*
           `<h1>` e non `<span>`: la pagina non aveva NESSUN titolo, quindi per un
@@ -168,7 +232,7 @@ export default async function QrPage() {
         <p className="font-ui text-qr-muted text-sm uppercase tracking-[0.25em]">Donnalucata</p>
       </header>
 
-      <nav aria-label="Contatti e link" className="flex w-full flex-col gap-3">
+      <nav aria-label={ui.navLabel} className="flex w-full flex-col gap-3">
         {/*
           Il Menù è il PRIMO e non è un link: è un pannello che si apre qui
           sotto. Sta dentro la stessa <nav> e riceve le stesse classi degli
@@ -177,7 +241,13 @@ export default async function QrPage() {
           non una forma diversa.
         */}
         <QrMenu
-          labels={{open: 'Menù', close: 'Menù', tablist: 'Sezioni del menù'}}
+          labels={{
+            open: ui.menuButton,
+            close: ui.menuButton,
+            tablist: ui.menuTablist,
+            tabs: ui.menuTabs
+          }}
+          priceLocale={priceLocale}
           dishCourses={dishCourses}
           notes={notes}
           wineSectionLabels={tWine.raw('sections') as Record<string, string>}
@@ -214,7 +284,7 @@ export default async function QrPage() {
               className={link.primary ? BUTTON_PRIMARY : BUTTON_SECONDARY}
               {...(external ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
             >
-              {link.label}
+              {link.label[locale]}
             </a>
           );
         })}

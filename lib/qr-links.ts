@@ -10,8 +10,11 @@
  * Pescheria Conti & Figli invece che a 3No.
  *
  * L'indipendenza che serve alla /qr è DUE cose, ed entrambe restano intatte:
- *   1. dall'i18n — le etichette sono italiane e stanno qui, la pagina non monta
- *      next-intl e non ha un `[locale]` nell'URL;
+ *   1. dall'i18n — le etichette stanno qui, una per lingua, e la pagina non
+ *      monta next-intl né ha un `[locale]` nell'URL. (Erano solo italiane
+ *      finché la /qr era monolingua; il dizionario delle lingue è in
+ *      lib/qr-lang.ts, che è anche il posto dove sta scritto come aggiungerne
+ *      una.);
  *   2. da routing e stile del sito — `app/qr/` ha layout e CSS propri, fuori
  *      dal `[locale]` e dalla cornice di SiteChrome.
  *
@@ -28,6 +31,7 @@
  */
 import {buildDirectionsUrl} from '@repo/ui';
 import {GOOGLE_REVIEW_WRITE_URL} from '@/lib/google-review-url';
+import {type QrLang} from '@/lib/qr-lang';
 import {restaurantConfig} from '@/lib/restaurant-config';
 
 /*
@@ -43,8 +47,13 @@ const directionsHref = buildDirectionsUrl(restaurantConfig) ?? null;
 export interface QrLink {
   /** Chiave stabile — usata come React key. */
   id: string;
-  /** Etichetta visualizzata sul bottone. */
-  label: string;
+  /**
+   * Etichetta del bottone, una per lingua. `Record<QrLang, string>` e non una
+   * stringa: il compilatore pretende ogni lingua dichiarata in `QR_LANGS`,
+   * quindi aggiungerne una senza tradurre i bottoni non compila — invece di
+   * lasciare in pagina un bottone in italiano dentro un menù inglese.
+   */
+  label: Record<QrLang, string>;
   /** Destinazione. `null` = non ancora disponibile → non renderizzato. */
   href: string | null;
   /** Se true, bottone evidenziato come CTA principale. */
@@ -78,7 +87,7 @@ export const qrLinks: readonly QrLink[] = [
    */
   {
     id: 'reserve',
-    label: 'Prenota',
+    label: {it: 'Prenota', en: 'Book a table'},
     href: `tel:${restaurantConfig.reservation.location.phone.e164}`,
     primary: true
   },
@@ -117,16 +126,21 @@ export const qrLinks: readonly QrLink[] = [
    */
   {
     id: 'website',
-    label: 'Visita il nostro sito',
+    label: {it: 'Visita il nostro sito', en: 'Visit our website'},
     href: restaurantConfig.preLaunch === true ? null : '/'
   },
   {
     id: 'instagram',
-    label: 'Instagram',
+    label: {it: 'Instagram', en: 'Instagram'},
     href: 'https://instagram.com/3no.lounge',
     external: true
   },
-  {id: 'directions', label: 'Come arrivare', href: directionsHref, external: true},
+  {
+    id: 'directions',
+    label: {it: 'Come arrivare', en: 'How to get here'},
+    href: directionsHref,
+    external: true
+  },
   /*
    * URL di SCRITTURA: apre il form "lascia una recensione" già sulla scheda di
    * 3No. È una risorsa DIVERSA da `reviews.googleUrl` nel config, che è l'URL
@@ -141,9 +155,9 @@ export const qrLinks: readonly QrLink[] = [
    */
   {
     id: 'review',
-    label: 'Lascia una recensione su Google',
+    label: {it: 'Lascia una recensione su Google', en: 'Leave a Google review'},
     href: GOOGLE_REVIEW_WRITE_URL,
     external: true
   },
-  {id: 'vcard', label: 'Salva contatto', href: '/qr/vcard'}
+  {id: 'vcard', label: {it: 'Salva contatto', en: 'Save contact'}, href: '/qr/vcard'}
 ];

@@ -1,17 +1,47 @@
 import {NextResponse, type NextRequest} from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import {routing} from './i18n/routing';
+import {DEFAULT_QR_LANG} from './lib/qr-lang';
 import {restaurantConfig} from './lib/restaurant-config';
 
 // Middleware di next-intl: rilevamento del locale e redirect con prefisso lingua.
 const intlMiddleware = createMiddleware(routing);
 
-/*
- * Rotte utility STANDALONE, fuori dall'albero i18n: hanno routing e stile propri
- * e non devono ricevere il prefisso di lingua di next-intl. Sono sempre
- * raggiungibili, anche in pre-apertura (sono l'unica vetrina attiva del sito).
+/**
+ * Il ramo STANDALONE `/qr`: la pagina link-in-bio nelle sue lingue (`/qr` e
+ * `/qr/en`) e la vCard. Vive fuori dall'albero i18n — routing e stile propri,
+ * nessun prefisso di lingua — ed è sempre raggiungibile, anche in pre-apertura
+ * (è l'unica vetrina attiva del sito).
+ *
+ * ⚠️ `/qr/en` HA UN SEGMENTO CHE ASSOMIGLIA A UN PREFISSO DI LINGUA, ma non lo
+ * è: è una rotta di un albero che next-intl non governa. Senza questo controllo
+ * il middleware la tratterebbe come una pagina del sito e la redirigerebbe a
+ * `/it/qr/en`.
+ *
+ * Passa TUTTO il ramo, anche ciò che non esiste: `/qr/fr` deve dare 404 sulla
+ * /qr — dove le rotte valide sono fissate da `generateStaticParams` +
+ * `dynamicParams = false` — e non essere prima rediretto a `/it/qr/fr`, cioè a
+ * un URL del sito che non è mai esistito, per dare 404 lì.
+ *
+ * (Era un insieme di percorsi esatti. Un prefisso dice la stessa cosa e in più
+ * non lascia scoperto ciò che sotto /qr non c'è.)
  */
-const STANDALONE_PATHS = new Set(['/qr', '/qr/vcard']);
+function isQrPath(pathname: string): boolean {
+  return pathname === '/qr' || pathname.startsWith('/qr/');
+}
+
+/**
+ * `/qr/it` → `/qr`, 308.
+ *
+ * La lingua predefinita NON ha un segmento: il suo URL è `/qr`, quello stampato
+ * sui QR dei tavoli. `/qr/it` però è la cosa che si scrive per simmetria con
+ * `/qr/en` — e un 404 su un indirizzo del genere sembra un sito rotto, non un
+ * indirizzo sbagliato. Permanente perché è una regola, non una scelta del
+ * momento: l'italiano sta su /qr e ci resta.
+ */
+function redirectToDefaultQr(pathname: string): boolean {
+  return pathname === `/qr/${DEFAULT_QR_LANG}`;
+}
 
 /*
  * Rotta di anteprima della home completa (app/[locale]/anteprima), per guardare
@@ -53,8 +83,12 @@ function isLegalPath(pathname: string): boolean {
 export default function middleware(request: NextRequest): NextResponse {
   const {pathname} = request.nextUrl;
 
-  // 1. /qr e /qr/vcard: bypassano next-intl (nessun prefisso locale).
-  if (STANDALONE_PATHS.has(pathname)) {
+  // 1. Il ramo /qr — pagina, lingue e vCard: bypassa next-intl (nessun prefisso
+  //    di lingua), compreso ciò che non esiste, che deve dare 404 lì e non qui.
+  if (isQrPath(pathname)) {
+    if (redirectToDefaultQr(pathname)) {
+      return NextResponse.redirect(new URL('/qr', request.url), 308);
+    }
     return NextResponse.next();
   }
 
