@@ -60,6 +60,19 @@ export interface QrLink {
   primary?: boolean;
   /** Se true, link esterno → apertura in nuova scheda + rel di sicurezza. */
   external?: boolean;
+  /**
+   * Se true, la pagina aggiunge `data-reserve` al bottone e il form di
+   * prenotazione lo intercetta: toccandolo si apre il modulo, non parte la
+   * telefonata.
+   *
+   * ⚠️ L'`href` RESTA UN `tel:`, e non è un residuo. È il comportamento senza
+   * JavaScript: il form è un componente client, e se non arriva — rete del
+   * lungomare, browser vecchio — il bottone deve comunque fare qualcosa di
+   * utile per chi è seduto al tavolo. Con JS apre il modulo (il listener fa
+   * `preventDefault`), senza JS chiama. Il comportamento peggiore è quello di
+   * prima: un bottone che non fa niente.
+   */
+  reserve?: boolean;
 }
 
 /*
@@ -80,16 +93,27 @@ export interface QrLink {
  */
 export const qrLinks: readonly QrLink[] = [
   /*
-   * ⚠️ FUORI DAL PERIMETRO CHIESTO, stessa classe di bug: questo `tel:` era una
-   * copia a mano di `reservation.location.phone.e164`. Un numero cambiato nel
-   * config e non qui manda le prenotazioni nel vuoto, in silenzio. Ora è letto
-   * dalla fonte. Se preferisci tenerlo cablato, è la riga da tornare indietro.
+   * PRENOTA — dal 29/09/2026 apre lo STESSO modulo del sito (nome, persone,
+   * data, ora, telefono, note, consenso, invio su WhatsApp), non più una
+   * telefonata secca.
+   *
+   * (Qui c'era scritto che il bottone era un `tel:` e basta, e il form lo
+   * diceva a sua volta nel commento sul listener. Era vero fino a quel giorno:
+   * chi voleva prenotare dal tavolo poteva solo chiamare, anche mentre il sito
+   * offriva il modulo a chiunque altro.)
+   *
+   * Il numero resta letto dalla FONTE, non ricopiato: prima era una copia a
+   * mano di `reservation.location.phone.e164`, e un numero cambiato nel config
+   * e non qui manda le prenotazioni nel vuoto, in silenzio. Ora quel `tel:` ha
+   * due mestieri: è il ripiego senza JavaScript (vedi `reserve` nel tipo) ed è
+   * il bersaglio del "Chiama" dentro il modulo.
    */
   {
     id: 'reserve',
     label: {it: 'Prenota', en: 'Book a table'},
     href: `tel:${restaurantConfig.reservation.location.phone.e164}`,
-    primary: true
+    primary: true,
+    reserve: true
   },
   /*
    * "Visita il nostro sito" — compare SOLO a sito aperto.

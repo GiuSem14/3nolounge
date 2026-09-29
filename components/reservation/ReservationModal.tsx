@@ -7,9 +7,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent
 } from 'react';
-import {useTranslations} from 'next-intl';
-import {Link} from '@/i18n/navigation';
-import {PRIVACY_POLICY_EXISTS, PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
+import {PRIVACY_POLICY_EXISTS} from '@/lib/legal-pages';
 
 /*
  * Form di prenotazione, aperto da TUTTI i "Prenota"/"Prenota un tavolo".
@@ -23,14 +21,35 @@ import {PRIVACY_POLICY_EXISTS, PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
  * intercetta i click su quei link, previene la navigazione e apre il form. Così
  * i componenti condivisi (Header, Hero) restano invariati e il sito pubblico e
  * l'anteprima si comportano uguale. Senza JS il link non fa nulla (nessuna
- * sezione #prenota in pagina).
+ * sezione #prenota in pagina) — tranne sulla /qr, dove il "Prenota" è un `tel:`
+ * con `data-reserve`: con JS apre questo form, senza JS chiama. Vedi più sotto.
+ *
+ * ── DUE PAGINE, UN COMPONENTE: I TESTI ARRIVANO COME PROPS ─────────────────
+ *
+ * Questo form è montato dal SITO (albero [locale], next-intl) e dalla /qr, che
+ * next-intl non lo monta affatto. Perciò non legge le traduzioni da sé: le
+ * riceve in `labels`, già risolte da chi lo monta —
+ * `ReservationModalI18n` per il sito, la pagina server per la /qr. Il
+ * componente non sa da dove vengano, e non c'è un secondo form da tenere
+ * allineato al primo.
+ *
+ * ⛔ I TESTI RESTANO UNA COPIA SOLA, in messages/*.json: anche la /qr li legge
+ * da lì, sul server. Non sono stati ricopiati nel dizionario della /qr, e non è
+ * un dettaglio di comodo — il testo del consenso deve dire le stesse cose
+ * dell'informativa (vedi qui sotto), e due copie di quel paragrafo sono due
+ * cose che possono divergere senza che nessuno se ne accorga.
  *
  * ── FORMA: BOTTOM SHEET SU TELEFONO, RIQUADRO SU DESKTOP ───────────────────
  *
  * Su mobile il pannello è ancorato al bordo inferiore e sale da lì: è dove sta
  * il pollice, ed è la forma che su un telefono si legge come "pannello che si
  * apre" invece che come "pagina nuova". Da sm in su torna un riquadro centrato.
- * Le due entrate sono in globals.css, agganciate a `data-reservation-sheet`.
+ * Le due entrate sono in app/reservation-tokens.css, agganciate a
+ * `data-reservation-sheet`, e da lì le importano SIA globals.css SIA il foglio
+ * della /qr: il pannello sale allo stesso modo nei due posti. (Stavano solo in
+ * globals.css, e sulla /qr — che quel foglio non lo carica — il pannello
+ * compariva di colpo, senza sfondo e senza velo: le utility dei suoi colori non
+ * venivano nemmeno generate.)
  *
  * `max-h` + `overflow-y-auto` sul PANNELLO e non sul contenitore: con la
  * tastiera del telefono aperta il viewport si dimezza, e un pannello che non
@@ -61,6 +80,22 @@ import {PRIVACY_POLICY_EXISTS, PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
 /** Digits-only per wa.me. */
 function digits(raw: string): string {
   return raw.replace(/\D/g, '');
+}
+
+/**
+ * 'yyyy-mm-dd' → giorno della settimana come `Date.getDay()` (0 = domenica),
+ * o `null` se la stringa non è una data.
+ *
+ * ⚠️ `T12:00:00` e non la stringa nuda: `new Date('2026-09-30')` viene letta
+ * come UTC e su un fuso a ovest di Greenwich torna indietro di un giorno —
+ * cioè proporrebbe gli orari del giorno prima. Con l'ora esplicita la data è
+ * LOCALE, e mezzogiorno è lontano da entrambi i bordi, cambi d'ora compresi.
+ * (Stessa riga, e stessa ragione, del form condiviso di Al Fogher.)
+ */
+function weekdayOf(value: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const parsed = new Date(`${value}T12:00:00`);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.getDay();
 }
 
 /** yyyy-mm-dd → dd/mm/yyyy (più leggibile nel messaggio). Altrimenti invariato. */
@@ -117,7 +152,70 @@ function focusOrFallback(node: HTMLElement | null): void {
   fallback?.focus();
 }
 
+/**
+ * Tutti i testi del form, già nella lingua della pagina che lo monta.
+ *
+ * Le chiavi sono quelle di `Reservation.form` in messages/*.json: chi monta il
+ * componente le prende da lì (il sito via next-intl, la /qr via
+ * `getTranslations` sul server) e le passa qui. Tenerle in un tipo esplicito
+ * serve a una cosa sola, ma importante: aggiungendo un testo al form il
+ * compilatore obbliga ENTRAMBI i punti di montaggio a fornirlo, invece di
+ * lasciarne uno con una scritta mancante che si scopre in pagina.
+ */
+export interface ReservationLabels {
+  title: string;
+  intro: string;
+  callOnlyIntro: string;
+  name: string;
+  guests: string;
+  date: string;
+  time: string;
+  /** Prima voce del menu a tendina degli orari ('Scegli un orario'). */
+  timePlaceholder: string;
+  /** Perché l'elenco degli orari è vuoto: manca la data. */
+  timeNeedsDate: string;
+  /** Perché l'elenco degli orari è vuoto: quel giorno è di chiusura. */
+  closedDay: string;
+  /** Riga sotto il campo Ora, con `{range}` al posto della fascia del giorno. */
+  openingLine: string;
+  phone: string;
+  notes: string;
+  notesPlaceholder: string;
+  submit: string;
+  call: string;
+  close: string;
+  greeting: string;
+  required: string;
+  consentBefore: string;
+  consentLink: string;
+  consentAfter: string;
+  consentNoPolicy: string;
+  consentRequired: string;
+  dataNote: string;
+}
+
 export interface ReservationModalProps {
+  /** I testi del form, già tradotti. Vedi `ReservationLabels`. */
+  labels: ReservationLabels;
+  /**
+   * Percorso dell'informativa CON il prefisso di lingua ('/it/privacy').
+   *
+   * Esplicito e non costruito qui: il `Link` di next-intl aggiungeva il
+   * prefisso da sé, ma la /qr non ha un locale di routing da cui dedurlo. Chi
+   * monta il form sa in che lingua sta, e lo dice.
+   */
+  privacyHref: string;
+  /**
+   * Orari prenotabili per giorno della settimana, indice = `Date.getDay()`
+   * (0 = domenica), già calcolati da `lib/booking-slots.ts` a partire da
+   * `restaurantConfig.hours`. Array vuoto = giorno di chiusura.
+   */
+  slotsByWeekday: readonly (readonly string[])[];
+  /**
+   * La fascia di apertura di ogni giorno, già formattata ('17:30–01:00'),
+   * stesso indice degli slot. Stringa vuota = chiuso.
+   */
+  openingByWeekday: readonly string[];
   /**
    * Numero WhatsApp (con prefisso, cifre o formattato) a cui inviare la
    * prenotazione, da `reservation.location.whatsappPhone` del config.
@@ -139,11 +237,34 @@ export interface ReservationModalProps {
   callDisplay: string;
 }
 
-export function ReservationModal({whatsappNumber, callHref, callDisplay}: ReservationModalProps) {
-  const t = useTranslations('Reservation');
-  const f = (key: string) => t(`form.${key}`);
+export function ReservationModal({
+  labels,
+  privacyHref,
+  slotsByWeekday,
+  openingByWeekday,
+  whatsappNumber,
+  callHref,
+  callDisplay
+}: ReservationModalProps) {
+  const f = (key: keyof ReservationLabels) => labels[key];
 
   const [open, setOpen] = useState(false);
+  /*
+   * La data scelta è STATO, non un valore letto solo all'invio: da lei
+   * dipendono gli orari proposti, e il campo Ora deve cambiare nel momento in
+   * cui la data cambia.
+   */
+  const [date, setDate] = useState('');
+  /*
+   * Anche l'ora è STATO, e non un valore letto dal DOM all'invio: cambiando la
+   * data cambia l'elenco, e un orario scelto per il giorno prima deve sparire
+   * invece di restare selezionato su una lista che non lo contiene più. Con un
+   * campo non controllato quel valore sopravvive alla sostituzione delle
+   * opzioni, e il messaggio WhatsApp partirebbe con un orario che il form non
+   * mostra. Oggi 3No ha lo stesso turno tutti i giorni, quindi non capiterebbe
+   * mai: è la config a poterlo cambiare, non questo file.
+   */
+  const [time, setTime] = useState('');
   const [error, setError] = useState(false);
   // Consenso: parte SEMPRE da false. Una checkbox pre-spuntata non è un
   // consenso (art. 4(11) GDPR, e la sentenza Planet49 lo dice per esteso).
@@ -164,6 +285,10 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
     // Il consenso NON si conserva fra un'apertura e l'altra: chi riapre il form
     // ricomincia da capo, come se non avesse mai spuntato niente.
     setConsent(false);
+    // E con lui la data: riaprendo, il campo Ora non deve mostrare gli orari
+    // di una data che nel modulo non si vede più.
+    setDate('');
+    setTime('');
   }, []);
 
   // Handler CONDIVISO: un solo form, aperto da TUTTI i punti di prenotazione
@@ -175,9 +300,11 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
   // onClick attraverso @repo/ui.
   //
   // `href$="#prenota"` copre anche un href risolto col locale ('/it#prenota');
-  // `[data-reserve]` è l'aggancio per trigger non-àncora (es. un <button>).
-  // Restano ESCLUSI, come voluto: il "Chiama" dentro il form e il "Prenota" di
-  // /qr, entrambi `tel:` (niente #prenota né data-reserve).
+  // `[data-reserve]` è l'aggancio per trigger non-àncora, e dal 29/09/2026 è
+  // anche quello del "Prenota" della /qr: là il link resta un `tel:` — così
+  // senza JavaScript chiama, invece di non fare niente — e `data-reserve` fa sì
+  // che con JavaScript apra questo form. L'unico `tel:` che resta escluso è il
+  // "Chiama" dentro il form, che non ha né l'ancora né l'attributo.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -288,6 +415,22 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
   // Canale WhatsApp attivo solo con un numero reale in config (vedi props).
   const hasWhatsApp = whatsappNumber != null && whatsappNumber.trim() !== '';
 
+  /*
+   * GLI ORARI DIPENDONO DAL GIORNO, ed è il motivo per cui la data si sceglie
+   * prima. `hours` è per giorno della settimana: finché la data non c'è non
+   * esiste un elenco da proporre, e proporne uno qualsiasi vorrebbe dire
+   * offrire un orario che quel giorno potrebbe non esserci.
+   *
+   * Oggi 3No è aperto tutti i giorni, quindi `closedDay` non si vede mai: resta
+   * perché è la config a deciderlo, non questo file — il giorno che in `hours`
+   * comparisse un giorno vuoto, il form lo direbbe da sé.
+   */
+  const weekday = weekdayOf(date);
+  const slots = weekday == null ? [] : (slotsByWeekday[weekday] ?? []);
+  const closedDay = weekday != null && slots.length === 0;
+  const timeUnavailable = slots.length === 0;
+  const openingRange = weekday == null ? '' : (openingByWeekday[weekday] ?? '');
+
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     // Guardia: senza numero il form non è nemmeno reso, ma se un domani lo
@@ -297,13 +440,11 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
     const data = new FormData(form);
     const name = String(data.get('name') ?? '').trim();
     const guests = String(data.get('guests') ?? '').trim();
-    const date = String(data.get('date') ?? '').trim();
-    const time = String(data.get('time') ?? '').trim();
     const phone = String(data.get('phone') ?? '').trim();
     const notes = String(data.get('notes') ?? '').trim();
 
     // Validazione minima: i cinque campi non opzionali.
-    if (!name || !guests || !date || !time || !phone) {
+    if (!name || !guests || !date.trim() || !time.trim() || !phone) {
       setError(true);
       return;
     }
@@ -325,8 +466,8 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
       '',
       `${f('name')}: ${name}`,
       `${f('guests')}: ${guests}`,
-      `${f('date')}: ${prettyDate(date)}`,
-      `${f('time')}: ${time}`,
+      `${f('date')}: ${prettyDate(date.trim())}`,
+      `${f('time')}: ${time.trim()}`,
       `${f('phone')}: ${phone}`
     ];
     // Nel messaggio la nota va senza il "(facoltativo)" dell'etichetta di form.
@@ -343,6 +484,7 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
   const consentId = 'rf-consent';
   const consentErrorId = 'rf-consent-error';
   const dataNoteId = 'rf-data-note';
+  const timeNoteId = 'rf-time-note';
   /*
    * ⚠️ `border-foreground/50` e NON `border-border`.
    *
@@ -352,8 +494,11 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
    * pannello, quindi senza contorno visibile non si vede dove finisce il
    * bersaglio da toccare.
    *
-   * MISURATO su 3nolounge.it il 18 settembre 2026, sul bordo di un campo del
-   * form (fondo rgb(247,249,250), alpha composto):
+   * MISURATO sul bordo di un campo del form (fondo rgb(247,249,250), alpha
+   * composto): la prima volta su 3nolounge.it il 18 settembre 2026, e di nuovo
+   * il 29 settembre sulla /qr, dove il form ora si apre. I valori valgono per
+   * ENTRAMBE le pagine perché il pannello è lo stesso e i suoi token arrivano
+   * dallo stesso file (app/reservation-tokens.css):
    *
    *   border-border   1,25      foreground/50   3,91   ← in uso
    *   foreground/45   3,32      muted           4,07
@@ -470,13 +615,82 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
               <label className={labelClass} htmlFor="rf-date">
                 {f('date')}
               </label>
-              <input id="rf-date" name="date" type="date" required className={fieldClass} />
+              <input
+                id="rf-date"
+                name="date"
+                type="date"
+                required
+                value={date}
+                onChange={(event) => {
+                  setDate(event.target.value);
+                  // L'orario scelto vale per il giorno in cui è stato scelto:
+                  // cambiando data si riparte dal segnaposto.
+                  setTime('');
+                }}
+                className={fieldClass}
+              />
             </div>
+            {/*
+              ORA: un menu a tendina con gli orari del giorno scelto, al posto
+              dell'`<input type="time">` libero. Quello accettava le 03:00 di
+              un locale che alle 01:00 ha chiuso, e chi prenotava lo scopriva
+              solo dalla risposta su WhatsApp. Gli orari vengono da
+              lib/booking-slots.ts, cioè da `hours` del config.
+
+              ⚠️ `aria-disabled` E NON `disabled`, come il bottone d'invio senza
+              consenso e per lo stesso motivo: un `<select disabled>` esce
+              dall'ordine di tabulazione, quindi chi naviga da tastiera ci passa
+              sopra senza sapere che esiste e non sente mai la spiegazione. Così
+              il campo resta raggiungibile, si annuncia come non disponibile e
+              `aria-describedby` porta al motivo. Il gate vero è in `onSubmit`,
+              che senza `time` non invia.
+            */}
             <div>
               <label className={labelClass} htmlFor="rf-time">
                 {f('time')}
               </label>
-              <input id="rf-time" name="time" type="time" required className={fieldClass} />
+              <select
+                id="rf-time"
+                name="time"
+                required
+                value={time}
+                onChange={(event) => setTime(event.target.value)}
+                aria-disabled={timeUnavailable || undefined}
+                aria-describedby={timeNoteId}
+                className={`${fieldClass} min-h-[44px] ${timeUnavailable ? 'cursor-not-allowed opacity-60' : ''}`}
+              >
+                <option value="">{f('timePlaceholder')}</option>
+                {slots.map((slot) => (
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
+                ))}
+              </select>
+
+              {/*
+                UN SOLO nodo per i tre messaggi — manca la data, giorno chiuso,
+                oppure la fascia di apertura del giorno scelto — così l'id a cui
+                punta `aria-describedby` esiste sempre e il campo non resta a
+                puntare nel vuoto.
+
+                `role="alert"` SOLO sul giorno di chiusura: è un esito inatteso
+                di un'azione appena compiuta e va annunciato subito. Gli altri
+                due descrivono uno stato normale, e gridarli a ogni apertura del
+                form sarebbe rumore.
+              */}
+              <p
+                id={timeNoteId}
+                {...(closedDay ? {role: 'alert'} : {})}
+                className={`font-body mt-2 text-sm leading-relaxed ${
+                  closedDay ? 'text-danger' : 'text-foreground/70'
+                }`}
+              >
+                {closedDay
+                  ? f('closedDay')
+                  : timeUnavailable
+                    ? f('timeNeedsDate')
+                    : f('openingLine').replace('{range}', openingRange)}
+              </p>
             </div>
             <div className="sm:col-span-2">
               <label className={labelClass} htmlFor="rf-notes">
@@ -520,8 +734,8 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
                 {PRIVACY_POLICY_EXISTS ? (
                   <>
                     {f('consentBefore')}
-                    <Link
-                      href={PRIVACY_POLICY_PATH}
+                    <a
+                      href={privacyHref}
                       target="_blank"
                       /*
                        * `rel` esplicito come ovunque nel repo. I browser
@@ -561,7 +775,7 @@ export function ReservationModal({whatsappNumber, callHref, callDisplay}: Reserv
                       className="text-primary focus-visible:ring-primary rounded-sm font-medium underline underline-offset-2 outline-none focus-visible:ring-2"
                     >
                       {f('consentLink')}
-                    </Link>
+                    </a>
                     {f('consentAfter')}
                   </>
                 ) : (

@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import '@repo/config-tailwind/shared.css';
 @import '@repo/config-tailwind/animations.css';
+/* I token e l'animazione del modulo di prenotazione: li carica anche il foglio
+   della /qr, dove lo stesso form è montato. Vedi reservation-tokens.css. */
+@import './reservation-tokens.css';
 
 /* Includiamo i sorgenti del pacchetto UI nella scansione delle classi. */
 @source '../../../packages/ui/src';
@@ -12,10 +15,12 @@
  * I nomi dei token coincidono con quelli usati dal pacchetto @repo/ui.
  */
 @theme {
-  --color-background: #f7f9fa; /* bianco sporco */
-  --color-foreground: #16282f;
-  --color-primary: #1b6e86; /* teal-azzurro profondo — 5,5:1 su background (AA) */
-  --color-primary-foreground: #f7f9fa;
+  /* I sette token del modulo di prenotazione — background, foreground, primary,
+     primary-foreground, border, danger, surface-dark — e --font-body stanno in
+     reservation-tokens.css, importato qui sopra: li usa anche il foglio della
+     /qr, e una seconda copia dei valori sarebbe una seconda verità sul colore
+     del sito. Restano token di questo tema a tutti gli effetti: le fasce
+     `data-band` più sotto continuano a ridefinirli. */
   --color-secondary: #e0c9a6; /* sabbia */
   --color-secondary-foreground: #16282f; /* scuro sulla sabbia chiara */
   --color-accent: #e2603f; /* corallo */
@@ -25,7 +30,6 @@
    * è esattamente il testo che non ci si può permettere di far leggere male.
    * Questo è lo stesso rosso portato in profondità finché non passa.
    */
-  --color-danger: #a8331a;
   /*
    * ORO delle stelle nelle card recensione. NON è la sabbia
    * (`--color-secondary`, #e0c9a6): quella su bianco pieno sta attorno a
@@ -35,8 +39,6 @@
    */
   --color-gold: #a8790a;
   --color-muted: #6b7d83;
-  --color-border: #d9e2e5; /* grigio-azzurro tra background e muted */
-  --color-surface-dark: #10222b; /* blu notte marino */
 
   /*
    * Azzurro chiaro: SOLO fondali e fasce (bg-sky), MAI testo su bianco —
@@ -88,7 +90,6 @@
    * leggibile che esista a 16px, a costo zero. Il carattere caricato serve ai
    * titoli, dove il disegno si vede.
    */
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
@@ -317,170 +318,11 @@ body {
 /*
  * ─── FORM DI PRENOTAZIONE: ENTRATA ────────────────────────────────
  *
- * Due entrate diverse per due forme diverse, agganciate a un data-attribute
- * come le fasce e il menu mobile: su TELEFONO il pannello è un bottom sheet e
- * sale dal bordo inferiore; da sm in su è un riquadro centrato, e farlo salire
- * da fuori schermo sarebbe un viaggio lungo e inutile — gli basta un accenno.
- *
- * Perché in CSS e non in Tailwind: servono DUE animazioni diverse allo stesso
- * elemento a due larghezze diverse. Con le utility bisognerebbe sovrascrivere
- * la proprietà `animation` a `sm:`, e chi vince dipende dall'ordine in cui
- * Tailwind emette le due classi — una cosa che non si controlla dal componente.
- * Una media query fa la stessa cosa dicendola.
- *
- * `prefers-reduced-motion` avvolge TUTTO: chi ha chiesto meno movimento vede il
- * pannello già al suo posto, senza salti. Non c'è uno stato iniziale da
- * annullare, perché senza l'animazione non viene mai applicato.
+ * Due entrate diverse per due forme diverse — bottom sheet su telefono,
+ * riquadro centrato da sm in su — e i token del pannello: stanno in
+ * `reservation-tokens.css`, importato in cima a questo file. Sono lì e non qui
+ * perché lo stesso form è montato anche dalla /qr, che carica un foglio suo.
  */
-@keyframes rt-sheet-up {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes rt-sheet-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-reservation-sheet] {
-    animation: rt-sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  @media (min-width: 40rem) {
-    [data-reservation-sheet] {
-      animation: rt-sheet-in 200ms ease-out both;
-    }
-  }
-}
-
-/*
- * ─── MENU MOBILE: LA VARIANTE 'panel', VESTITA DI SCURO ────────────────
- *
- * Stessa tecnica delle fasce qui sopra, applicata a un id invece che a un
- * `data-band`: `#mobile-menu` è scritto dentro `MobileMenu` (@repo/ui) ed è
- * l'aggancio che permette di ricolorare il pannello SENZA toccare il pacchetto
- * condiviso — cioè senza toccare Al Fogher, che la stessa variante 'panel' la
- * usa chiara e in produzione. Questa regola vive nel CSS di 3No: l'altra app
- * non la vede nemmeno.
- *
- * ⚠️ L'AGGANCIO È UN ID DI UN ALTRO PACCHETTO. Se un domani `MobileMenu`
- * rinomina o toglie quell'id, qui non si rompe niente in modo rumoroso: il
- * menu torna semplicemente chiaro. È il prezzo di non aver aggiunto una terza
- * variante al componente condiviso, ed è un prezzo accettabile perché l'id non
- * è decorativo — lo usa `aria-controls` dell'hamburger, quindi non può sparire
- * senza che si rompa anche l'accessibilità del componente stesso.
- *
- * `--color-background` si può ridefinire qui senza la cautela che vale per le
- * fasce: nel menu non c'è nessun carosello, quindi nessuna icona colorata con
- * `text-background` da far sparire (vedi la nota sulle frecce più sopra).
- *
- * CONTRASTI: misurati nel browser a 375px, vedi il commento del commit.
- */
-#mobile-menu {
-  background-color: var(--color-sea);
-
-  /* Fondale anche come TOKEN: `bg-background` veste il guscio, e
-     `ring-offset-background` fa cadere sulla banda l'offset dei focus ring. */
-  --color-background: var(--color-sea);
-  --color-foreground: #f7f9fa;
-  --color-muted: #c3d6db;
-
-  /*
-   * Filetti: NON il bianco pieno delle fasce (#f7f9fa). Lì servivano a far
-   * leggere i bordi di ContactSection; qui sono separatori fra le voci, e a
-   * piena opacità attraverso tutta la larghezza diventerebbero righe che
-   * gridano più delle voci che separano. Un bianco al 25% resta un filetto.
-   */
-  --color-border: color-mix(in srgb, #f7f9fa 25%, transparent);
-
-  /*
-   * Il pulsante "Prenota un tavolo" usa `bg-primary`/`text-primary-foreground`:
-   * rimappandoli sulla sabbia diventa sabbia con testo scuro senza che lo slot
-   * nell'app scriva un colore. Stessa coppia delle fasce scure.
-   */
-  --color-primary: var(--color-secondary);
-  --color-primary-foreground: var(--color-secondary-foreground);
-
-  /*
-   * ANCHE L'ACCENTO, ed è l'unica riga di questa regola che non copia le fasce.
-   * `--color-accent` è il corallo #e2603f, ed è il colore dei focus ring in
-   * tutta l'app (`focus-visible:ring-accent`). MISURATO sul teal: 2,17:1,
-   * sotto i 3:1 che WCAG 1.4.11 chiede agli indicatori di focus — un anello
-   * che si vede male è esattamente ciò che un anello non deve essere.
-   * La sabbia sullo stesso fondo fa 4,74:1, ed è già il colore che questa
-   * regola dà al pulsante: il pannello resta a due colori invece di tre.
-   *
-   * NB: il ring resta staccato dal pulsante anche quando sono dello stesso
-   * colore, perché in mezzo c'è l'offset di 2px, che è color pannello.
-   */
-  --color-accent: var(--color-secondary);
-}
-
-/*
- * ─── LEGGIBILITÀ DELL'HEADER SOPRA L'HERO ───────────────────────────────────
- *
- * L'header è trasparente finché non si scrolla (`data-solid="false"`) e i suoi
- * testi sono chiari (`text-background`). Sopra la fascia teal si leggono; sopra
- * il VIDEO no.
- *
- * E il video è proprio lì. Misurato a 375px: il contenitore del video occupa
- * 0–667px, l'header è `fixed` a 0–81px, quindi al primo caricamento l'header
- * sta INTERAMENTE sopra il video — che è uno scatto luminoso, mare e piatto
- * bianco. Il risultato non è un header mancante ma un header invisibile: appare
- * "solo scrollando" perché a 50px `data-solid` passa a true e prende un fondo.
- * Non è un bug di stato: `data-solid` a scrollY 0 vale correttamente "false".
- *
- * Anche su desktop il problema c'è, più contenuto: la colonna video parte a
- * 632px e la CTA "Prenota" sta a 1130–1233px, cioè sopra il video. Il logo (a
- * sinistra, sul teal) si legge già.
- *
- * Rimedio: una velatura dietro l'header trasparente — costante dove sta il
- * testo, sfumata solo sotto. NON un fondo pieno su tutta l'altezza, che
- * spegnerebbe l'effetto "header sospeso sull'hero" voluto.
- *
- * Vive QUI e non in @repo/ui di proposito: `data-solid` è esposto dal
- * componente condiviso apposta per essere agganciato dal CSS dell'app (lo dice
- * il suo commento), e toccare l'Header condiviso significherebbe toccare anche
- * Al Fogher, che è in produzione e non ha questo problema — là l'hero è una
- * foto scura a tutta pagina.
- */
-header[data-solid='false']::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  /*
-   * COSTANTE sopra il testo, sfumata solo sotto. Il primo tentativo era una
-   * sfumatura che decadeva su tutta l'altezza: bella, ma inutile — il testo sta
-   * a metà header, dove il gradiente è già dimezzato. Misurato su un fotogramma
-   * chiaro: 3,77:1 partendo dal 55%, e alla riga del testo ancora meno (2,1:1).
-   * Una velatura che si dissolve ATTRAVERSO il testo non lo stacca da niente.
-   *
-   * Al 70% tenuto fino al 70% dell'altezza il caso peggiore — testo #f7f9fa su
-   * un fotogramma quasi bianco — sta a 6,06:1 (misurato nel browser), e la
-   * dissolvenza finale evita lo stacco netto contro l'hero. Il testo cade al
-   * ~15-50% dell'altezza, cioè dentro il tratto a opacità costante: se un
-   * domani l'header diventasse più alto, va rialzata quella soglia del 70%.
-   */
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-surface-dark) 70%, transparent) 0%,
-    color-mix(in srgb, var(--color-surface-dark) 70%, transparent) 70%,
-    transparent 100%
-  );
-}
 
 /*
  * ─── MARCHIO NELL'HEADER ────────────────────────────────────────────────────

@@ -133,13 +133,18 @@ export const restaurantConfig: RestaurantConfig = {
    * Orari REALI: aperto tutti i giorni, turno unico serale 17:30–01:00.
    * NIENTE servizio pranzo — 3No fa solo sera, quindi nessuna fascia 'lunch'.
    *
-   * ⚠️ Il turno SCAVALCA LA MEZZANOTTE (`closes` 01:00 < `opens` 17:30). Nel
-   * repo oggi non è un problema — l'ho verificato: `opens`/`closes` non vengono
-   * MAI confrontati né sommati da nessuna parte. `formatWeekHours` li concatena
-   * ('17:30–01:00') e `toOpeningHoursSpecification` li copia verbatim nel
-   * JSON-LD, che è la convenzione accettata per gli orari oltre la mezzanotte.
-   * Se un giorno si aggiunge una logica "aperto ora" o un ordinamento per
-   * orario, VA GESTITO il caso closes < opens come "giorno successivo".
+   * ⚠️ Il turno SCAVALCA LA MEZZANOTTE (`closes` 01:00 < `opens` 17:30).
+   * `formatWeekHours` li concatena ('17:30–01:00') e
+   * `toOpeningHoursSpecification` li copia verbatim nel JSON-LD, che è la
+   * convenzione accettata per gli orari oltre la mezzanotte: quei due non li
+   * confrontano né li sommano.
+   *
+   * UNO CHE LI SOMMA ORA C'È, dal 29/09/2026: `lib/booking-slots.ts` ricava da
+   * qui gli orari prenotabili del modulo, e tratta `closes <= opens` come
+   * "giorno successivo". Era il caso che questo commento diceva di gestire
+   * quando fosse arrivato. Chi aggiunge un'altra logica sugli orari — un
+   * "aperto ora", un ordinamento — deve fare lo stesso: qui la mezzanotte si
+   * scavalca, e un intervallo calcolato per sottrazione viene negativo.
    */
   hours: {
     monday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],

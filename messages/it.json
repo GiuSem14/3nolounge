@@ -390,6 +390,10 @@
       "guests": "Persone",
       "date": "Data",
       "time": "Ora",
+      "timePlaceholder": "Scegli un orario",
+      "timeNeedsDate": "Scegli prima la data: gli orari dipendono dal giorno.",
+      "closedDay": "Quel giorno siamo chiusi. Scegli un’altra data, oppure chiamaci.",
+      "openingLine": "Apertura: {range}. L’ultimo tavolo si prenota un’ora prima della chiusura.",
       "phone": "Telefono",
       "notes": "Note (facoltativo)",
       "notesPlaceholder": "Allergie, seggiolone, occasione…",
@@ -645,7 +649,7 @@
       {
         "heading": "La pagina del codice QR",
         "paragraphs": [
-          "I codici QR sui tavoli portano a una pagina di soli collegamenti, con il menù, il telefono e le indicazioni. Quella pagina non carica niente da server esterni: il menù che si apre è già dentro la pagina. E di suo non scrive cookie: si limita a leggere la lingua del tuo browser per mostrarti la versione italiana o quella inglese. L’unica eccezione è il selettore della lingua in alto: se lo usi, la tua scelta viene ricordata con NEXT_LOCALE, lo stesso cookie tecnico descritto sopra, che il browser cancella quando lo chiudi.",
+          "I codici QR sui tavoli portano a una pagina di collegamenti, con il menù, il telefono, le indicazioni e il modulo per chiedere un tavolo — lo stesso del sito, e quello che ci scrivi finisce nello stesso posto, cioè in un messaggio WhatsApp che invii tu (il dettaglio è nell’informativa privacy). Quella pagina non carica niente da server esterni: il menù e il modulo che si aprono sono già dentro la pagina, e WhatsApp si apre solo quando premi «Invia su WhatsApp». E di suo non scrive cookie: si limita a leggere la lingua del tuo browser per mostrarti la versione italiana o quella inglese. L’unica eccezione è il selettore della lingua in alto: se lo usi, la tua scelta viene ricordata con NEXT_LOCALE, lo stesso cookie tecnico descritto sopra, che il browser cancella quando lo chiudi.",
           "Non ricorda invece quale scheda del menù avevi aperto, e da noi non resta niente della tua visita."
         ]
       },

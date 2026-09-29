@@ -1,0 +1,93 @@
+/*
+ * I token e l'animazione del MODULO DI PRENOTAZIONE, condivisi fra i due fogli
+ * di stile di 3No.
+ *
+ * ── PERCHÉ ESISTE QUESTO FILE ───────────────────────────────────────────────
+ *
+ * Il modulo (`components/reservation/ReservationModal.tsx`) è montato da due
+ * alberi con CSS diversi: il SITO, che carica `app/globals.css`, e la pagina
+ * `/qr`, che ha un foglio suo (`app/qr/qr.css`) con la sola palette `qr-*`.
+ * Le classi del modulo — `bg-background`, `text-foreground`, `bg-primary`,
+ * `border-border`, `text-danger`, `bg-surface-dark`, `font-body` — nascono da
+ * questi token: dove i token non ci sono, Tailwind 4 non genera nemmeno le
+ * utility, e il pannello esce SENZA SFONDO. Non è un'ipotesi: è quello che
+ * faceva sulla /qr quando il modulo ci è stato montato, con la pagina che si
+ * vedeva attraverso il form.
+ *
+ * Stanno qui, importati da entrambi i fogli, invece di essere ricopiati nel
+ * secondo: una copia dei valori sarebbe una seconda verità sul colore del
+ * sito, e il giorno che il primo cambia il modulo della /qr resterebbe del
+ * colore di prima senza che niente si rompa in modo visibile.
+ *
+ * ── COSA NON STA QUI ────────────────────────────────────────────────────────
+ *
+ * Solo ciò che serve al modulo. Il resto della tavolozza del sito (secondary,
+ * muted, sea, accent, le fasce `data-band`, il tema dei menu) resta in
+ * globals.css: la /qr non lo carica e non deve caricarlo — la sua palette è
+ * un'altra, ed è `qr-*` in qr.css.
+ *
+ * ⚠️ Chi cambia uno di questi valori cambia il colore del modulo su ENTRAMBE
+ * le pagine. È il comportamento voluto: è lo stesso form.
+ */
+
+@theme {
+  --color-background: #f7f9fa; /* bianco sporco */
+  --color-foreground: #16282f;
+  --color-primary: #1b6e86; /* teal-azzurro profondo — 5,5:1 su background (AA) */
+  --color-primary-foreground: #f7f9fa;
+  --color-border: #d9e2e5; /* grigio-azzurro tra background e muted */
+  --color-danger: #a8331a;
+  --color-surface-dark: #10222b; /* blu notte marino */
+  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/*
+ * ── L'ENTRATA DEL PANNELLO ──────────────────────────────────────────────────
+ *
+ * Su telefono sale dal bordo inferiore (è un bottom sheet), da sm in su compare
+ * al centro con una sfumatura breve.
+ *
+ * Perché in CSS e non in Tailwind: servono DUE animazioni diverse allo stesso
+ * elemento a due larghezze diverse. Con le utility bisognerebbe sovrascrivere
+ * la proprietà `animation` a `sm:`, e chi vince dipende dall'ordine in cui
+ * Tailwind emette le due classi — una cosa che non si controlla dal componente.
+ * Una media query fa la stessa cosa dicendola.
+ *
+ * `prefers-reduced-motion` avvolge TUTTO: chi ha chiesto meno movimento vede il
+ * pannello già al suo posto, senza salti. Non c'è uno stato iniziale da
+ * annullare, perché senza l'animazione non viene mai applicato.
+ *
+ * (Stava in globals.css, quindi sulla /qr il pannello compariva di colpo. È
+ * qui per lo stesso motivo dei token: è il comportamento dello stesso form.)
+ */
+@keyframes rt-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rt-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reservation-sheet] {
+    animation: rt-sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @media (min-width: 40rem) {
+    [data-reservation-sheet] {
+      animation: rt-sheet-in 200ms ease-out both;
+    }
+  }
+}

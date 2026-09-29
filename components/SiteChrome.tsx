@@ -11,6 +11,7 @@ import {
   PRIVACY_POLICY_EXISTS,
   PRIVACY_POLICY_PATH
 } from '@/lib/legal-pages';
+import {buildOpeningByWeekday, buildSlotsByWeekday} from '@/lib/booking-slots';
 import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {isSectionLive} from '@/lib/sections';
 import {FOOTER_LINK_CLASS, SiteFooter} from '@/components/SiteFooter';
@@ -18,7 +19,7 @@ import {Header} from '@/components/header/Header';
 import {ConsentProvider} from '@/components/consent/ConsentProvider';
 import {CookieBanner} from '@/components/consent/CookieBanner';
 import {CookiePreferencesButton} from '@/components/consent/CookiePreferencesButton';
-import {ReservationModal} from '@/components/reservation/ReservationModal';
+import {ReservationModalI18n} from '@/components/reservation/ReservationModalI18n';
 
 /**
  * Cornice del sito completo: header fisso + contenuto + footer. Componente
@@ -205,10 +206,18 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
 
           `whatsappNumber` viene dal config ed è undefined finché Niccolò non dà
           il numero: in quel caso la modale mostra SOLO il "Chiama". */}
-      <ReservationModal
+      {/* Il form legge i testi dall'i18n tramite il suo adattatore: la /qr, che
+          next-intl non lo monta, passa dalla stessa componente con le etichette
+          risolte sul server. Gli orari prenotabili sono derivati da
+          `restaurantConfig.hours` — vedi lib/booking-slots.ts — e arrivano già
+          calcolati perché il form è client e le prop devono essere
+          serializzabili. */}
+      <ReservationModalI18n
         whatsappNumber={whatsappNumber}
         callHref={`tel:${reservationConfig.location.phone.e164}`}
         callDisplay={reservationConfig.location.phone.display}
+        slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
+        openingByWeekday={buildOpeningByWeekday(restaurantConfig.hours)}
       />
     </ConsentProvider>
   );

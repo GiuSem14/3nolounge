@@ -1,13 +1,20 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
+import {buildOpeningByWeekday, buildSlotsByWeekday} from '@/lib/booking-slots';
 import {FOOD_COURSES} from '@/lib/food-menu';
+import {PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
+import {restaurantConfig} from '@/lib/restaurant-config';
 import {DEFAULT_QR_LANG, isQrLang, QR_LANGS, QR_UI, type QrLang} from '@/lib/qr-lang';
 import {qrLinks} from '@/lib/qr-links';
 import {WINE_LIST_VERIFIED} from '@/lib/wine-list';
 import {QrAutoLang} from '@/components/qr/QrAutoLang';
 import {QrLangSwitcher} from '@/components/qr/QrLangSwitcher';
 import {QrMenu} from '@/components/qr/QrMenu';
+import {
+  ReservationModal,
+  type ReservationLabels
+} from '@/components/reservation/ReservationModal';
 import type {QrDishCourse} from '@/components/qr/QrDishes';
 
 /*
@@ -101,11 +108,56 @@ export default async function QrPage({params}: QrPageProps) {
   const ui = QR_UI[locale];
   const priceLocale = QR_LANGS.find((item) => item.code === locale)?.priceLocale ?? 'it-IT';
 
-  const [tFood, tCocktail, tWine] = await Promise.all([
+  const [tFood, tCocktail, tWine, tReservation] = await Promise.all([
     getTranslations({locale, namespace: 'MenuFood'}),
     getTranslations({locale, namespace: 'Cocktail'}),
-    getTranslations({locale, namespace: 'Wine'})
+    getTranslations({locale, namespace: 'Wine'}),
+    getTranslations({locale, namespace: 'Reservation'})
   ]);
+
+  /*
+   * I TESTI DEL MODULO DI PRENOTAZIONE, risolti QUI, sul server.
+   *
+   * Non stanno in lib/qr-lang.ts insieme alle etichette dei bottoni, e la
+   * differenza non è di comodo: quelle scritte esistono SOLO sulla /qr, queste
+   * sono le stesse del sito. Ricopiarle vorrebbe dire avere due volte il testo
+   * del consenso — che deve dire quello che dice l'informativa, parola per
+   * parola sui tre punti che contano (allergie, consenso esplicito, art. 9) —
+   * e due copie di quel paragrafo sono due cose che divergono senza che nessuno
+   * se ne accorga.
+   *
+   * Leggerle con `getTranslations({locale})` NON monta next-intl nel browser:
+   * è la stessa cosa che questa pagina fa già per i nomi dei piatti, e ai
+   * componenti client arrivano stringhe già risolte.
+   */
+  const reservationLabels: ReservationLabels = {
+    title: tReservation('form.title'),
+    intro: tReservation('form.intro'),
+    callOnlyIntro: tReservation('form.callOnlyIntro'),
+    name: tReservation('form.name'),
+    guests: tReservation('form.guests'),
+    date: tReservation('form.date'),
+    time: tReservation('form.time'),
+    timePlaceholder: tReservation('form.timePlaceholder'),
+    timeNeedsDate: tReservation('form.timeNeedsDate'),
+    closedDay: tReservation('form.closedDay'),
+    openingLine: tReservation('form.openingLine'),
+    phone: tReservation('form.phone'),
+    notes: tReservation('form.notes'),
+    notesPlaceholder: tReservation('form.notesPlaceholder'),
+    submit: tReservation('form.submit'),
+    call: tReservation('form.call'),
+    close: tReservation('form.close'),
+    greeting: tReservation('form.greeting'),
+    required: tReservation('form.required'),
+    consentBefore: tReservation('form.consentBefore'),
+    consentLink: tReservation('form.consentLink'),
+    consentAfter: tReservation('form.consentAfter'),
+    consentNoPolicy: tReservation('form.consentNoPolicy'),
+    consentRequired: tReservation('form.consentRequired'),
+    dataNote: tReservation('form.dataNote')
+  };
+  const reservationPhone = restaurantConfig.reservation.location.phone;
 
   /*
    * JOIN carta cibo: la struttura e i prezzi da `FOOD_COURSES`, i nomi dall'i18n
@@ -283,12 +335,38 @@ export default async function QrPage({params}: QrPageProps) {
               href={link.href as string}
               className={link.primary ? BUTTON_PRIMARY : BUTTON_SECONDARY}
               {...(external ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
+              /* `data-reserve` sul solo "Prenota": è l'aggancio che il modulo
+                 intercetta. L'href resta il `tel:`, che è ciò che succede senza
+                 JavaScript — vedi il commento su `reserve` in lib/qr-links.ts. */
+              {...(link.reserve === true ? {'data-reserve': ''} : {})}
             >
               {link.label[locale]}
             </a>
           );
         })}
       </nav>
+
+      {/*
+        IL MODULO DI PRENOTAZIONE, lo stesso del sito: si apre toccando
+        "Prenota" qui sopra e non rende niente finché non lo si apre.
+
+        ⚠️ NON CARICA NIENTE DA FUORI, ed è la riga della cookie policy che
+        dice che questa pagina non contatta server esterni: i testi arrivano
+        già risolti dal server, gli orari pure, e wa.me si apre SOLO quando chi
+        prenota preme "Invia su WhatsApp".
+
+        `privacyHref` esplicito perché qui non c'è il routing i18n che lo
+        aggiungerebbe da sé: la /qr sta fuori da [locale], ma l'informativa no.
+      */}
+      <ReservationModal
+        labels={reservationLabels}
+        privacyHref={`/${locale}${PRIVACY_POLICY_PATH}`}
+        slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
+        openingByWeekday={buildOpeningByWeekday(restaurantConfig.hours)}
+        whatsappNumber={restaurantConfig.reservation.location.whatsappPhone}
+        callHref={`tel:${reservationPhone.e164}`}
+        callDisplay={reservationPhone.display}
+      />
     </main>
   );
 }

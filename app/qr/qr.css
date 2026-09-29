@@ -1,7 +1,25 @@
 @import 'tailwindcss';
+/*
+ * I token e l'animazione del MODULO DI PRENOTAZIONE, che dal 29/09/2026 si apre
+ * anche da questa pagina (il bottone "Prenota"). Sono gli stessi del sito, e si
+ * importano invece di ricopiarli: senza, Tailwind non genererebbe nemmeno le
+ * utility del pannello — `bg-background` e compagnia — e il form uscirebbe
+ * senza sfondo, con la /qr che si vede attraverso.
+ *
+ * ⚠️ NON portano qui la tavolozza del sito: sono otto dichiarazioni, usate
+ * SOLO dal modulo. La pagina resta vestita coi suoi `qr-*` qui sotto.
+ */
+@import '../reservation-tokens.css';
 
 /* Scansione delle classi usate nelle pagine della /qr (relativa a questo file). */
 @source './';
+/*
+ * E quelle del MODULO DI PRENOTAZIONE, che vive fuori da questa cartella ma è
+ * montato in questa pagina. Senza questa riga Tailwind non vedrebbe le sue
+ * classi mentre costruisce QUESTO foglio, e non genererebbe le utility: i
+ * token importati qui sopra ci sarebbero, ma nessuna regola li userebbe.
+ */
+@source '../../components/reservation';
 
 /*
  * Stile STANDALONE della /qr — indipendente dai token del sito (globals.css) e
