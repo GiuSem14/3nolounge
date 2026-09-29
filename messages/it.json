@@ -590,7 +590,7 @@
   },
   "CookiePolicy": {
     "title": "Cookie policy",
-    "updated": "Ultimo aggiornamento: 16 settembre 2026",
+    "updated": "Ultimo aggiornamento: 29 settembre 2026",
     "intro": "Questa pagina elenca i cookie che il sito usa davvero, uno per uno, con la finalità e la durata vere. Sono due, più quelli che può scrivere Google se scegli di caricare la mappa.",
     "sections": [
       {
@@ -645,8 +645,8 @@
       {
         "heading": "La pagina del codice QR",
         "paragraphs": [
-          "I codici QR sui tavoli portano a una pagina di soli collegamenti, con il menù, il telefono e le indicazioni. Quella pagina non scrive nessun cookie — nemmeno quello della lingua — e non carica niente da server esterni: il menù che si apre è già dentro la pagina.",
-          "Non ricorda nemmeno quale scheda del menù avevi aperto: chiusa la pagina, non resta niente né sul tuo telefono né da noi."
+          "I codici QR sui tavoli portano a una pagina di soli collegamenti, con il menù, il telefono e le indicazioni. Quella pagina non carica niente da server esterni: il menù che si apre è già dentro la pagina. E di suo non scrive cookie: si limita a leggere la lingua del tuo browser per mostrarti la versione italiana o quella inglese. L’unica eccezione è il selettore della lingua in alto: se lo usi, la tua scelta viene ricordata con NEXT_LOCALE, lo stesso cookie tecnico descritto sopra, che il browser cancella quando lo chiudi.",
+          "Non ricorda invece quale scheda del menù avevi aperto, e da noi non resta niente della tua visita."
         ]
       },
       {

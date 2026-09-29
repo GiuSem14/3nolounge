@@ -32,8 +32,9 @@ import type {RestaurantConfig} from '@repo/ui';
  *    Restano due DOMANDE aperte su di essa — due rosati sotto bianchi e rossi,
  *    e il produttore scritto 'Muruassicu' e 'Muruasiccu' — annotate in testa a
  *    quel file. Non bloccano niente: vanno solo chieste, non indovinate.
- *  ⛔ UNICO BLOCCO RIMASTO — `isDraft`: abbassarlo a false solo quando TUTTI i
- *    dati sono reali e verificati. È l'ultima voce di `pnpm check-config`.
+ *  Nessun blocco aperto: `isDraft` e `preLaunch` sono false dal lancio del
+ *  16/09/2026. Se un dato torna incerto, si rialza il flag che lo copre (vedi
+ *  la tabella dei flag in CLAUDE.md) e la guard di build si riarma da sola.
  *
  * (Questo elenco elencava fra i mancanti anche l'INFORMATIVA PRIVACY, dandola
  * per «l'ultimo blocco vero». Lo era fino al commit 4bea210, che l'ha scritta:
@@ -49,11 +50,11 @@ import type {RestaurantConfig} from '@repo/ui';
  * preLaunch: false + isDraft: false.
  */
 export const restaurantConfig: RestaurantConfig = {
-  // 3No non è ancora aperto: diversi dati sono ancora placeholder. Vedi @repo/ui/guard.
+  // false dal lancio (16/09/2026): nessun segnaposto nel config. Tornare a true
+  // riarma il blocco anti-placeholder di @repo/ui/guard sul build di produzione.
   isDraft: false,
-  // Pre-apertura: sito in holding (solo /qr + landing "prossima apertura").
-  // La guard sospende il blocco anti-placeholder; check-config continua a
-  // elencare i todo. All'apertura: preLaunch: false + isDraft: false.
+  // false dal lancio (16/09/2026): sito completo. Con true il sito torna in
+  // holding (solo /qr, landing "prossima apertura" e pagine legali).
   preLaunch: false,
   identity: {
     // Nome visualizzato confermato: '3No' (mai '3No Lounge' — 'lounge' vive
@@ -69,8 +70,8 @@ export const restaurantConfig: RestaurantConfig = {
   /*
    * Ordine di rendering E di navigazione: HomeContent legge le ancore da qui
    * (anchorOf), non le scrive a mano. Niente `wines` (nessuna cantina) e niente
-   * `events` (rimossa: un ristorante che non ha ancora aperto non ha un
-   * calendario eventi da mostrare — si rimette quando ci sarà davvero).
+   * `events` (rimossa prima dell'apertura perché non c'era un calendario eventi
+   * da mostrare — si rimette quando ci sarà davvero).
    *
    * `reserve` è fuori dalla nav: ha la sua CTA dedicata nell'header.
    * `reviews` è dichiarata qui pur essendo partita vuota — l'ancora ha così una
@@ -126,7 +127,7 @@ export const restaurantConfig: RestaurantConfig = {
   social: {
     // Handle Instagram reale ('lounge' vive qui e nel dominio, non nel brand a schermo).
     instagram: 'https://instagram.com/3no.lounge'
-    // TODO: eventuale profilo Facebook, se disponibile.
+    // Niente Facebook: 3No non ha una pagina (confermato dal cliente il 29/09/2026).
   },
   /*
    * Orari REALI: aperto tutti i giorni, turno unico serale 17:30–01:00.
@@ -617,12 +618,11 @@ export const restaurantConfig: RestaurantConfig = {
    * quelle sono dati sulla salute, art. 9 GDPR, e il consenso dev'essere
    * esplicito e informato.
    *
-   * ⛔ RESTA IL BLOCCO, ed è l'INFORMATIVA: 3No non ha ancora /privacy, e un
-   * consenso che rimanda a una pagina inesistente non è informato. Non è una
-   * nota da ricordarsi: il flag `PRIVACY_POLICY_EXISTS` in lib/legal-pages.ts
-   * tiene il link spento E fa fallire sia `check-config` sia il build di
-   * produzione (lib/config-checks.ts + next.config.ts). Scritta l'informativa,
-   * si alza quel flag e cadono insieme il blocco e il link mancante.
+   * INFORMATIVA: pubblicata dal 16/09/2026 (commit 4bea210), e il consenso ora
+   * rimanda a una pagina che esiste. La rete resta: il flag
+   * `PRIVACY_POLICY_EXISTS` in lib/legal-pages.ts tiene acceso il link e, se
+   * tornasse false, farebbe fallire sia `check-config` sia il build di
+   * produzione (lib/config-checks.ts + next.config.ts).
    *
    * Il flag NON sta qui dentro, e non per scelta: `reservation` è tipizzata
    * `ReservationConfig` da @repo/ui e un campo in più sarebbe un errore di

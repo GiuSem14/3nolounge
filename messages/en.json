@@ -590,7 +590,7 @@
   },
   "CookiePolicy": {
     "title": "Cookie policy",
-    "updated": "Last updated: 16 September 2026",
+    "updated": "Last updated: 29 September 2026",
     "intro": "This page lists the cookies the site actually uses, one by one, with their real purpose and duration. There are two, plus whatever Google may write if you choose to load the map.",
     "sections": [
       {
@@ -645,8 +645,8 @@
       {
         "heading": "The QR code page",
         "paragraphs": [
-          "The QR codes on the tables lead to a page of links only, with the menu, the phone number and directions. That page writes no cookies at all — not even the language one — and loads nothing from external servers: the menu it opens is already inside the page.",
-          "It does not even remember which menu tab you had open: close the page and nothing is left, neither on your phone nor with us."
+          "The QR codes on the tables lead to a page of links only, with the menu, the phone number and directions. That page loads nothing from external servers: the menu it opens is already inside the page. On its own it writes no cookies: it only reads your browser’s language to show you the Italian or the English version. The one exception is the language selector at the top: if you use it, your choice is remembered with NEXT_LOCALE, the same technical cookie described above, which your browser deletes when you close it.",
+          "It does not remember which menu tab you had open, and nothing of your visit is kept on our side."
         ]
       },
       {

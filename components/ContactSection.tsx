@@ -101,9 +101,9 @@ export interface ContactSectionProps {
     phoneLocation: ReservationLocation;
     callLabel: ReactNode;
     /**
-     * Email: resa SOLO se presente. Oggi in config non c'è (è un TODO), e lo
-     * slot esiste perché il giorno che arriva compaia da sé — senza che
-     * qualcuno debba ricordarsi anche di rimettere il posto dove va.
+     * Email: resa SOLO se presente. Dal 15/09/2026 in config c'è
+     * (3nolounge@gmail.com) e compare come mailto:; lo slot resta opzionale
+     * perché il tipo condiviso lo è.
      */
     email?: ContactLink;
     /** Instagram: reso SOLO se il profilo è in config. */
