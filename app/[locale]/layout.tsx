@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation';
 import {hasLocale, NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {buildRestaurantJsonLd} from '@repo/ui';
+import {SiteAnalytics} from '@repo/ui/client';
 import {routing} from '@/i18n/routing';
 import {hankenGrotesk} from '@/lib/fonts';
 import {pickClientMessages} from '@/lib/i18n-client-namespaces';
@@ -191,6 +192,9 @@ export default async function LocaleLayout({
           // nessuna interpolazione di stringhe.
           dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
         />
+        {/* Statistiche (visite + click su chiama/prenota/WhatsApp). Senza
+            cookie: non dipende dal consenso. Vedi packages/ui/src/analytics. */}
+        <SiteAnalytics />
       </body>
     </html>
   );

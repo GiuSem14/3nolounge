@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import {hankenGrotesk} from '@/lib/fonts';
+import {SiteAnalytics} from '@repo/ui/client';
 import {DEFAULT_QR_LANG, isQrLang} from '@/lib/qr-lang';
 import '../qr.css';
 
@@ -45,7 +46,12 @@ export default async function QrLayout({
        wordmark "3No" in cima alla pagina è proprio quel carattere. È lo stesso
        modulo, quindi è lo stesso file scaricato, non un secondo. */
     <html lang={htmlLang} className={hankenGrotesk.variable}>
-      <body className="bg-qr-bg text-qr-fg min-h-dvh antialiased">{children}</body>
+      <body className="bg-qr-bg text-qr-fg min-h-dvh antialiased">
+        {children}
+        {/* Anche qui: la /qr è quella dei tavoli, e i suoi click (Prenota,
+            Chiama, Instagram…) sono i più interessanti da contare. */}
+        <SiteAnalytics />
+      </body>
     </html>
   );
 }

@@ -7,6 +7,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent
 } from 'react';
+import {trackEvent} from '@repo/ui/client';
 import {PRIVACY_POLICY_EXISTS} from '@/lib/legal-pages';
 
 /*
@@ -475,6 +476,10 @@ export function ReservationModal({
 
     const url = `https://wa.me/${digits(whatsappNumber ?? '')}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener,noreferrer');
+    // Conta la prenotazione INVIATA, distinta da 'Apri prenotazione' (chi apre
+    // soltanto il modulo). La /qr monta questo stesso modulo: la proprietà
+    // `pagina` dice da dove è partita.
+    trackEvent('Prenotazione inviata', 'modulo');
     close();
   };
 
