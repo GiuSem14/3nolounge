@@ -277,7 +277,20 @@
       "In Donnalucata he brings the same idea of hospitality, made lighter: less formality, more sea, dishes that explain themselves.",
       "He works with local fishermen and with inland vegetable gardens: what gets cooked is decided in the morning, once you see what has come in."
     ],
-    "images": {}
+    "images": {
+      "niccolo": {"alt": "Niccolò Treno plating a raw fish dish in the kitchen, leaning over the steel counter"},
+      "pentola-acciaio": {"alt": "Niccolò Treno pouring from a steel pot at the kitchen counter"},
+      "niccolo-dettagli": {"alt": "Niccolò Treno finishing a salmon dish with tweezers"},
+      "impiatta-salmone-alto": {"alt": "Slices of salmon and ricotta on a plate, seen from above as they are finished"},
+      "impiatta-salsa": {"alt": "Raw fish in a curved white dish, dressed with a sauce"},
+      "impiatta-bottiglie": {"alt": "Final touches of colour on a raw fish dish, among sauce bottles on the counter"},
+      "impiatta-bottiglie-2": {"alt": "Niccolò Treno placing a thin slice of radish on raw fish"},
+      "niccolo-impiattamento": {"alt": "A drizzle of oil on croutons with green herbs, on a yellow plate"},
+      "controluce": {"alt": "Niccolò Treno in the dining room, backlit, talking with a guest"},
+      "niccolo-esterno": {"alt": "Niccolò Treno serving a dish at a table on the terrace"},
+      "servizio-sera-tavolo": {"alt": "Niccolò Treno at two guests' table on the terrace in the evening"},
+      "servizio-sera-finitura": {"alt": "Niccolò Treno finishing a dish at the service table in the evening"}
+    }
   },
   "Story": {
     "eyebrow": "The kitchen",
