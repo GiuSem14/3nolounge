@@ -3,7 +3,11 @@ import Image from 'next/image';
 import {getTranslations} from 'next-intl/server';
 import {getNavSections, isRouteHref} from '@repo/ui';
 import {Link} from '@/i18n/navigation';
-import {restaurantConfig} from '@/lib/restaurant-config';
+import {
+  EVENING_BOOKING_DEADLINE,
+  eveningByReservation,
+  restaurantConfig
+} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {
   COOKIE_POLICY_EXISTS,
@@ -35,6 +39,7 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
   const tFooter = await getTranslations({locale, namespace: 'Footer'});
   const tNav = await getTranslations({locale, namespace: 'Nav'});
   const tLegal = await getTranslations({locale, namespace: 'Legal'});
+  const tReservation = await getTranslations({locale, namespace: 'Reservation'});
 
   const {identity, address, email, legal, hours} = restaurantConfig;
 
@@ -209,15 +214,24 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
       {/* Il form legge i testi dall'i18n tramite il suo adattatore: la /qr, che
           next-intl non lo monta, passa dalla stessa componente con le etichette
           risolte sul server. Gli orari prenotabili sono derivati da
-          `restaurantConfig.hours` — vedi lib/booking-slots.ts — e arrivano già
+          `restaurantConfig.hours` più `eveningByReservation` (la sera, solo su
+          prenotazione) — vedi lib/booking-slots.ts — e arrivano già
           calcolati perché il form è client e le prop devono essere
           serializzabili. */}
       <ReservationModalI18n
         whatsappNumber={whatsappNumber}
         callHref={`tel:${reservationConfig.location.phone.e164}`}
         callDisplay={reservationConfig.location.phone.display}
-        slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours)}
-        openingByWeekday={buildOpeningByWeekday(restaurantConfig.hours)}
+        slotsByWeekday={buildSlotsByWeekday(restaurantConfig.hours, eveningByReservation)}
+        openingByWeekday={buildOpeningByWeekday(
+          restaurantConfig.hours,
+          eveningByReservation,
+          tReservation('form.eveningByReservation', {deadline: EVENING_BOOKING_DEADLINE})
+        )}
+        sameDayCutoff={{
+          deadline: EVENING_BOOKING_DEADLINE,
+          slotsByWeekday: buildSlotsByWeekday(eveningByReservation)
+        }}
       />
     </ConsentProvider>
   );

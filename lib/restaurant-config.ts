@@ -1,4 +1,4 @@
-import type {RestaurantConfig} from '@repo/ui';
+import type {RestaurantConfig, WeeklyHours} from '@repo/ui';
 
 /*
  * Contratto dati per-ristorante di 3No (Donnalucata), e IN USO DA TUTTO IL
@@ -130,30 +130,23 @@ export const restaurantConfig: RestaurantConfig = {
     // Niente Facebook: 3No non ha una pagina (confermato dal cliente il 29/09/2026).
   },
   /*
-   * Orari REALI: aperto tutti i giorni, turno unico serale 17:30–01:00.
-   * NIENTE servizio pranzo — 3No fa solo sera, quindi nessuna fascia 'lunch'.
+   * Orari REALI, comunicati da Damiano a novembre 2026 al posto del vecchio
+   * turno serale tutti i giorni (17:30–01:00): PRANZO venerdì, sabato e
+   * domenica 10:00–17:30; da lunedì a giovedì chiuso.
    *
-   * ⚠️ Il turno SCAVALCA LA MEZZANOTTE (`closes` 01:00 < `opens` 17:30).
-   * `formatWeekHours` li concatena ('17:30–01:00') e
-   * `toOpeningHoursSpecification` li copia verbatim nel JSON-LD, che è la
-   * convenzione accettata per gli orari oltre la mezzanotte: quei due non li
-   * confrontano né li sommano.
+   * Qui stanno SOLO le fasce in cui si entra senza prenotare, perché questo
+   * campo è la fonte di `openingHoursSpecification` nel JSON-LD e deve dire la
+   * stessa cosa della scheda Google, dove la sera NON è fra gli orari (Google
+   * la mostrerebbe "Aperto" e la gente arriverebbe senza prenotazione). La
+   * sera solo su prenotazione sta in `eveningByReservation`, qui sotto.
    *
-   * UNO CHE LI SOMMA ORA C'È, dal 29/09/2026: `lib/booking-slots.ts` ricava da
-   * qui gli orari prenotabili del modulo, e tratta `closes <= opens` come
-   * "giorno successivo". Era il caso che questo commento diceva di gestire
-   * quando fosse arrivato. Chi aggiunge un'altra logica sugli orari — un
-   * "aperto ora", un ordinamento — deve fare lo stesso: qui la mezzanotte si
-   * scavalca, e un intervallo calcolato per sottrazione viene negativo.
+   * Giorno assente = chiuso: i Contatti scrivono "Chiuso", il modulo dice
+   * `closedDay`.
    */
   hours: {
-    monday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
-    tuesday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
-    wednesday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
-    thursday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
-    friday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
-    saturday: [{service: 'dinner', opens: '17:30', closes: '01:00'}],
-    sunday: [{service: 'dinner', opens: '17:30', closes: '01:00'}]
+    friday: [{service: 'lunch', opens: '10:00', closes: '17:30'}],
+    saturday: [{service: 'lunch', opens: '10:00', closes: '17:30'}],
+    sunday: [{service: 'lunch', opens: '10:00', closes: '17:30'}]
   },
   address: {
     // Indirizzo reale: dentro lo Zafran Boutique Hotel a Donnalucata (RG).
@@ -672,3 +665,48 @@ export const restaurantConfig: RestaurantConfig = {
     channels: ['whatsapp', 'phone']
   }
 };
+
+/*
+ * LA SERA, SOLO SU PRENOTAZIONE — venerdì, sabato e domenica (Damiano, nov
+ * 2026). Fuori da `restaurantConfig.hours` di proposito: quel campo finisce
+ * nel JSON-LD come orario di apertura, e la sera per chi passa senza aver
+ * prenotato è chiusa. Sta qui, accanto, perché è un dato del locale come gli
+ * orari, e lo leggono solo il modulo di prenotazione (`lib/booking-slots.ts`,
+ * che ne ricava gli orari prenotabili) e la nota della scheda QUANDO.
+ *
+ * Fuori da `RestaurantConfig` anche per un'altra ragione: quel tipo sta in
+ * `packages/ui` e serve Al Fogher in produzione, e questa è una cosa solo di
+ * 3No.
+ *
+ * `closes` è la CHIUSURA DELLA CUCINA, 22:30: «una volta che siamo aperti, se
+ * abbiamo prenotazioni, la cucina chiude alle 22:30» (Damiano, 23/11/2026).
+ * È il dato che conta per il modulo, che da lì toglie il margine
+ * `LAST_SEATING_OFFSET_MINUTES`. A che ora chiuda il locale non lo sappiamo e
+ * non serve: non compare da nessuna parte.
+ *
+ * ⚠️ `opens` 17:30 È DA CONFERMARE CON DAMIANO: a che ora si apre la sera non
+ * l'ha detto. 17:30 è l'inizio del turno serale che il locale faceva prima,
+ * l'ultimo dato vero che abbiamo. Quando arriva la risposta si cambia QUI e
+ * basta.
+ */
+export const eveningByReservation: WeeklyHours = {
+  friday: [{service: 'dinner', opens: '17:30', closes: '22:30'}],
+  saturday: [{service: 'dinner', opens: '17:30', closes: '22:30'}],
+  sunday: [{service: 'dinner', opens: '17:30', closes: '22:30'}]
+};
+
+/*
+ * Entro che ora si prenota la sera dello STESSO giorno: «prenotazioni per la
+ * sera facciamo fino alla chiusura sopra indicata (17:30)» (Damiano,
+ * 23/11/2026) — cioè fino alla chiusura del pranzo.
+ *
+ * Una costante e non un valore ricavato da `hours`: Damiano l'ha detta come
+ * orario, 17:30, e non sappiamo se seguirebbe la chiusura del pranzo il giorno
+ * che questa cambiasse. Se cambia `hours`, chiedere anche questo.
+ *
+ * La leggono la nota della scheda QUANDO, la riga sotto il campo Ora e il
+ * modulo stesso (`sameDayCutoff`): dopo le 17:30, ora di Donnalucata, gli
+ * orari della sera di OGGI non si propongono più. Gli orari di
+ * `eveningByReservation` sono esattamente quelli soggetti alla scadenza.
+ */
+export const EVENING_BOOKING_DEADLINE = '17:30';

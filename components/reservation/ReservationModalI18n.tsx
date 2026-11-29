@@ -53,6 +53,7 @@ export function ReservationModalI18n(props: ReservationModalI18nProps) {
     timePlaceholder: f('timePlaceholder'),
     timeNeedsDate: f('timeNeedsDate'),
     closedDay: f('closedDay'),
+    dayPassed: f('dayPassed'),
     openingLine: f('openingLine'),
     phone: f('phone'),
     notes: f('notes'),

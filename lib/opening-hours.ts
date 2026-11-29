@@ -6,10 +6,13 @@ import type {RestaurantConfig} from '@repo/ui';
  *
  * ── PERCHÉ ESISTE ───────────────────────────────────────────────────────────
  *
- * 3No è aperto tutti i giorni con lo stesso turno (17:30–01:00). Scritto riga
- * per riga come fa il footer condiviso, diventano sette righe identiche: molto
- * spazio per dire una cosa sola. Nella scheda QUANDO dei Contatti e nella riga
- * del footer serve invece la forma corta, "tutti i giorni 17:30–01:00".
+ * Fino a novembre 2026 3No era aperto tutti i giorni con lo stesso turno
+ * (17:30–01:00). Scritto riga per riga come fa il footer condiviso, diventava
+ * sette righe identiche: molto spazio per dire una cosa sola. Nella scheda
+ * QUANDO dei Contatti e nella riga del footer serviva invece la forma corta,
+ * "tutti i giorni 17:30–01:00". Con gli orari di oggi (pranzo solo venerdì,
+ * sabato e domenica) la settimana non è uniforme e scatta il ramo per giorno:
+ * è il caso descritto qui sotto, e nessuno ha dovuto cambiare una frase.
  *
  * ── PERCHÉ CALCOLATA E NON SCRITTA A MANO ───────────────────────────────────
  *

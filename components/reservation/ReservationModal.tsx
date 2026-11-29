@@ -99,6 +99,30 @@ function weekdayOf(value: string): number | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.getDay();
 }
 
+/**
+ * Data e ora ADESSO a Donnalucata: { date: 'yyyy-mm-dd', time: 'HH:MM' }.
+ *
+ * Fuso Europe/Rome esplicito, e non quello del telefono: la scadenza delle
+ * 17:30 è l'ora del locale, e chi prenota dall'estero (o con il telefono
+ * ancora su un altro fuso) deve vedere gli stessi orari di chi prenota da
+ * Scicli. `en-CA` perché scrive la data già come yyyy-mm-dd, la stessa forma
+ * del campo Data; `h23` perché la mezzanotte sia 00 e non 24.
+ */
+function nowInRome(): {date: string; time: string} {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? '';
+  return {date: `${get('year')}-${get('month')}-${get('day')}`, time: `${get('hour')}:${get('minute')}`};
+}
+
 /** yyyy-mm-dd → dd/mm/yyyy (più leggibile nel messaggio). Altrimenti invariato. */
 function prettyDate(value: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -177,6 +201,11 @@ export interface ReservationLabels {
   timeNeedsDate: string;
   /** Perché l'elenco degli orari è vuoto: quel giorno è di chiusura. */
   closedDay: string;
+  /**
+   * Perché l'elenco degli orari è vuoto: la data è passata, oppure è oggi e gli
+   * orari rimasti sono finiti o scaduti. `{deadline}` = `sameDayCutoff.deadline`.
+   */
+  dayPassed: string;
   /** Riga sotto il campo Ora, con `{range}` al posto della fascia del giorno. */
   openingLine: string;
   phone: string;
@@ -213,10 +242,21 @@ export interface ReservationModalProps {
    */
   slotsByWeekday: readonly (readonly string[])[];
   /**
-   * La fascia di apertura di ogni giorno, già formattata ('17:30–01:00'),
-   * stesso indice degli slot. Stringa vuota = chiuso.
+   * Gli orari di ogni giorno, già formattati ('10:00–17:30 · la sera su
+   * prenotazione, entro le 17:30'), stesso indice degli slot. Stringa vuota =
+   * chiuso.
    */
   openingByWeekday: readonly string[];
+  /**
+   * Orari che per la data di OGGI si prenotano solo fino a `deadline` (ora di
+   * Donnalucata). Per 3No è la sera: «prenotazioni per la sera fino alle
+   * 17:30» (Damiano, 23/11/2026). `slotsByWeekday` ha lo stesso indice di
+   * quello sopra e contiene solo gli orari soggetti alla scadenza.
+   *
+   * Obbligatoria e non facoltativa: il form ha due punti di montaggio (sito e
+   * /qr), e così il compilatore li obbliga entrambi a passarla.
+   */
+  sameDayCutoff: {deadline: string; slotsByWeekday: readonly (readonly string[])[]};
   /**
    * Numero WhatsApp (con prefisso, cifre o formattato) a cui inviare la
    * prenotazione, da `reservation.location.whatsappPhone` del config.
@@ -243,6 +283,7 @@ export function ReservationModal({
   privacyHref,
   slotsByWeekday,
   openingByWeekday,
+  sameDayCutoff,
   whatsappNumber,
   callHref,
   callDisplay
@@ -262,8 +303,8 @@ export function ReservationModal({
    * invece di restare selezionato su una lista che non lo contiene più. Con un
    * campo non controllato quel valore sopravvive alla sostituzione delle
    * opzioni, e il messaggio WhatsApp partirebbe con un orario che il form non
-   * mostra. Oggi 3No ha lo stesso turno tutti i giorni, quindi non capiterebbe
-   * mai: è la config a poterlo cambiare, non questo file.
+   * mostra. Da novembre 2026 capita davvero: lunedì–giovedì non hanno orari, e
+   * per la data di oggi l'elenco si accorcia con il passare delle ore.
    */
   const [time, setTime] = useState('');
   const [error, setError] = useState(false);
@@ -320,6 +361,33 @@ export function ReservationModal({
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  /*
+   * IL MODULO SI APRE ANCHE DA UN LINK: 3nolounge.it/#prenota (o /it#prenota,
+   * /qr#prenota) apre la pagina col form già aperto. Serve a chi arriva da
+   * fuori — la bio di Instagram, un messaggio WhatsApp, un pulsante su un
+   * altro sito — e che altrimenti atterrerebbe sulla home e dovrebbe cercare
+   * il "Prenota".
+   *
+   * Anche su `hashchange`: chi incolla il link con la pagina già aperta.
+   * I "Prenota" dentro il sito NON passano di qui: il click qui sopra fa
+   * `preventDefault`, quindi l'ancora non cambia.
+   *
+   * L'ancora poi si TOGLIE dall'URL (`replaceState`, senza ricaricare): se
+   * restasse, chiudendo il form e ricaricando la pagina si riaprirebbe da
+   * solo, e copiando l'indirizzo per mandarlo a qualcuno partirebbe un link
+   * che apre il form invece della home.
+   */
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash !== '#prenota') return;
+      setOpen(true);
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    return () => window.removeEventListener('hashchange', openFromHash);
   }, []);
 
   /*
@@ -422,13 +490,44 @@ export function ReservationModal({
    * esiste un elenco da proporre, e proporne uno qualsiasi vorrebbe dire
    * offrire un orario che quel giorno potrebbe non esserci.
    *
-   * Oggi 3No è aperto tutti i giorni, quindi `closedDay` non si vede mai: resta
-   * perché è la config a deciderlo, non questo file — il giorno che in `hours`
-   * comparisse un giorno vuoto, il form lo direbbe da sé.
+   * Da novembre 2026 3No è chiuso da lunedì a giovedì, e `closedDay` lo dice
+   * da sé: lo decide la config (giorni senza fasce né in `hours` né in
+   * `eveningByReservation`), non questo file.
    */
   const weekday = weekdayOf(date);
-  const slots = weekday == null ? [] : (slotsByWeekday[weekday] ?? []);
-  const closedDay = weekday != null && slots.length === 0;
+  const daySlots = weekday == null ? [] : (slotsByWeekday[weekday] ?? []);
+
+  /*
+   * OGGI E LE DATE PASSATE. Il giorno della settimana dice quali orari
+   * esistono; per oggi conta anche che ore sono, a Donnalucata:
+   *  - gli orari già passati non si propongono;
+   *  - dopo `sameDayCutoff.deadline` spariscono anche quelli soggetti alla
+   *    scadenza (la sera), anche se sono ancora nel futuro.
+   * Una data già passata non ha orari. Con l'elenco vuoto per queste ragioni
+   * il messaggio è `dayPassed`, non `closedDay`: il locale quel giorno è
+   * aperto, è la prenotazione online che non si può più fare.
+   *
+   * Confronto fra stringhe 'HH:MM': vale perché nessun orario di oggi va
+   * oltre la mezzanotte. Se un turno tornasse a scavalcarla (com'era fino a
+   * novembre 2026, 17:30–01:00), gli orari dopo le 00:00 risulterebbero
+   * "passati" e andrebbe gestito qui.
+   *
+   * `nowInRome()` si legge a ogni render, e il form si rende solo da aperto e
+   * solo nel browser: niente differenze fra server e client, e l'ora si
+   * aggiorna a ogni interazione con il form.
+   */
+  const now = weekday == null ? null : nowInRome();
+  const lateSlots = new Set(weekday == null ? [] : (sameDayCutoff.slotsByWeekday[weekday] ?? []));
+  const slots =
+    now == null || date > now.date
+      ? daySlots
+      : date < now.date
+        ? []
+        : daySlots.filter(
+            (slot) => slot > now.time && !(now.time >= sameDayCutoff.deadline && lateSlots.has(slot))
+          );
+  const closedDay = weekday != null && daySlots.length === 0;
+  const dayPassed = !closedDay && weekday != null && slots.length === 0;
   const timeUnavailable = slots.length === 0;
   const openingRange = weekday == null ? '' : (openingByWeekday[weekday] ?? '');
 
@@ -444,8 +543,11 @@ export function ReservationModal({
     const phone = String(data.get('phone') ?? '').trim();
     const notes = String(data.get('notes') ?? '').trim();
 
-    // Validazione minima: i cinque campi non opzionali.
-    if (!name || !guests || !date.trim() || !time.trim() || !phone) {
+    // Validazione minima: i cinque campi non opzionali. L'ora deve essere
+    // ANCORA fra quelle proposte: chi ha scelto le 20:00 alle 17:25 e invia
+    // alle 17:31 non la vede più nell'elenco, e non deve partire lo stesso.
+    if (!slots.includes(time)) setTime('');
+    if (!name || !guests || !date.trim() || !slots.includes(time) || !phone) {
       setError(true);
       return;
     }
@@ -673,28 +775,31 @@ export function ReservationModal({
               </select>
 
               {/*
-                UN SOLO nodo per i tre messaggi — manca la data, giorno chiuso,
-                oppure la fascia di apertura del giorno scelto — così l'id a cui
-                punta `aria-describedby` esiste sempre e il campo non resta a
-                puntare nel vuoto.
+                UN SOLO nodo per i quattro messaggi — manca la data, giorno
+                chiuso, data passata o orari di oggi finiti, oppure la fascia di
+                apertura del giorno scelto — così l'id a cui punta
+                `aria-describedby` esiste sempre e il campo non resta a puntare
+                nel vuoto.
 
-                `role="alert"` SOLO sul giorno di chiusura: è un esito inatteso
-                di un'azione appena compiuta e va annunciato subito. Gli altri
-                due descrivono uno stato normale, e gridarli a ogni apertura del
-                form sarebbe rumore.
+                `role="alert"` SOLO su giorno chiuso e data passata: sono esiti
+                inattesi di un'azione appena compiuta e vanno annunciati subito.
+                Gli altri due descrivono uno stato normale, e gridarli a ogni
+                apertura del form sarebbe rumore.
               */}
               <p
                 id={timeNoteId}
-                {...(closedDay ? {role: 'alert'} : {})}
+                {...(closedDay || dayPassed ? {role: 'alert'} : {})}
                 className={`font-body mt-2 text-sm leading-relaxed ${
-                  closedDay ? 'text-danger' : 'text-foreground/70'
+                  closedDay || dayPassed ? 'text-danger' : 'text-foreground/70'
                 }`}
               >
                 {closedDay
                   ? f('closedDay')
-                  : timeUnavailable
-                    ? f('timeNeedsDate')
-                    : f('openingLine').replace('{range}', openingRange)}
+                  : dayPassed
+                    ? f('dayPassed').replace('{deadline}', sameDayCutoff.deadline)
+                    : timeUnavailable
+                      ? f('timeNeedsDate')
+                      : f('openingLine').replace('{range}', openingRange)}
               </p>
             </div>
             <div className="sm:col-span-2">

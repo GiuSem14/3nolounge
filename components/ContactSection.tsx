@@ -16,10 +16,12 @@ import {Container, Heading, PhoneLink, type ReservationLocation, Section} from '
  *    invece di tre colonne di testo appoggiate al bordo sinistro;
  *  - la MAPPA sta SOTTO, a tutta larghezza, invece che nella metà destra: è la
  *    cosa più grande della sezione e in mezza colonna restava un francobollo;
- *  - gli ORARI sono UNA RIGA ("tutti i giorni, 17:30–01:00") invece di sette
+ *  - gli ORARI, quando sono uguali tutta la settimana, sono UNA RIGA ("tutti
+ *    i giorni, 17:30–01:00", com'era fino a novembre 2026) invece di sette
  *    identiche. La riassunzione è calcolata, non scritta a mano: vedi
- *    `HomeContent` → `contactHours`. Se un giorno gli orari smetteranno di
- *    essere uguali per tutta la settimana, tornano le righe per giorno da sole.
+ *    `HomeContent` → `contactHours`. Con gli orari di oggi (pranzo solo
+ *    venerdì–domenica) la settimana non è uniforme e tornano le righe per
+ *    giorno, da sole.
  *
  * FASCIA TEAL. La sezione non si dipinge il fondo: lo eredita dal wrapper
  * `data-band="contatti"` di HomeContent, che ridefinisce i token di colore per
