@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container, Heading, Section} from '@repo/ui';
+import {Container, Heading, Section} from '@/ui';
 
 export interface AboutSectionProps {
   /** id ancora della sezione. */

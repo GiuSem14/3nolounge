@@ -1,12 +1,21 @@
 @import 'tailwindcss';
-@import '@repo/config-tailwind/shared.css';
-@import '@repo/config-tailwind/animations.css';
+@import './tailwind-shared.css';
+@import './animations.css';
 /* I token e l'animazione del modulo di prenotazione: li carica anche il foglio
    della /qr, dove lo stesso form è montato. Vedi reservation-tokens.css. */
 @import './reservation-tokens.css';
 
-/* Includiamo i sorgenti del pacchetto UI nella scansione delle classi. */
-@source '../../../packages/ui/src';
+/* I componenti di base in ui/ (ex pacchetto @repo/ui del monorepo) stanno fuori
+   da app/: li includiamo esplicitamente nella scansione delle classi. */
+@source '../ui';
+/*
+ * Fuori dalla scansione la documentazione e gli script: CLAUDE.md, i README e
+ * docs/ citano nomi di classi e di token (`--color-primary`, `bg-background`…)
+ * e Tailwind li prenderebbe per classi usate, gonfiando il foglio. Nel monorepo
+ * quei file stavano fuori dalla cartella dell'app e il problema non c'era.
+ */
+@source not '../**/*.md';
+@source not '../scripts';
 
 /*
  * 3No ha un'unica identità visiva (non usa il sistema multi-tema di

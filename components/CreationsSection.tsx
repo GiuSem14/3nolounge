@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container, Heading, Section} from '@repo/ui';
+import {Container, Heading, Section} from '@/ui';
 
 export type {CreationPhoto} from '@/components/creations-shared';
 

@@ -1,5 +1,5 @@
 import {useTranslations} from 'next-intl';
-import type {Review} from '@repo/ui';
+import type {Review} from '@/ui';
 import {ReviewsSection} from '@/components/ReviewsSection';
 import {GOOGLE_REVIEW_WRITE_URL} from '@/lib/google-review-url';
 import {restaurantConfig} from '@/lib/restaurant-config';

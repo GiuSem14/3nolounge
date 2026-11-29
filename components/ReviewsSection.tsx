@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container, Heading, Section, type Review} from '@repo/ui';
+import {Container, Heading, Section, type Review} from '@/ui';
 
 /*
  * Sezione "Recensioni" di 3No. Componente SERVER, presentazionale.

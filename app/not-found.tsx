@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
-import {Container, Heading, Section} from '@repo/ui';
+import {Container, Heading, Section} from '@/ui';
 import {routing} from '@/i18n/routing';
 import {SiteChrome} from '@/components/SiteChrome';
 import {hankenGrotesk} from '@/lib/fonts';

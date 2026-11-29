@@ -29,7 +29,7 @@
  * Nessuna terza copia: il config è la fonte, e dentro il config la posizione ha
  * a sua volta una fonte sola (`geo` + `map.placeId` → `buildDirectionsUrl`).
  */
-import {buildDirectionsUrl} from '@repo/ui';
+import {buildDirectionsUrl} from '@/ui';
 import {GOOGLE_REVIEW_WRITE_URL} from '@/lib/google-review-url';
 import {type QrLang} from '@/lib/qr-lang';
 import {restaurantConfig} from '@/lib/restaurant-config';

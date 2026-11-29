@@ -1,0 +1,34 @@
+/*
+ * Estensioni di base di Tailwind CSS v4: breakpoint 3xl, raggi, durata delle
+ * transizioni, colore WhatsApp. Importato da app/globals.css DOPO
+ * `@import 'tailwindcss'`; i token di colore e font del sito stanno invece in
+ * globals.css.
+ *
+ * Fino al 29/11/2026 era `@repo/config-tailwind/shared.css` del monorepo
+ * ristoranti-treno, condiviso con Al Fogher: ora è solo di 3No.
+ *
+ * L'elenco dei token che il sito DEVE definire (contratto di tema) è in
+ * ui/README.md ed è verificato da `pnpm check-tokens`.
+ */
+
+@theme {
+  /* Breakpoint custom: oltre ai default (sm 40rem … 2xl 96rem) aggiungiamo
+     un livello extra-large per gli schermi molto ampi delle gallerie. */
+  --breakpoint-3xl: 120rem;
+
+  /* Raggi di bordo coerenti su tutto il progetto */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+
+  /* Durata standard delle micro-transizioni della UI */
+  --default-transition-duration: 200ms;
+
+  /* Canale WhatsApp del modulo prenotazione: colore brand riconoscibile
+     + foreground scuro
+     perché il bianco su #25d366 non supera il contrasto AA. */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-foreground: #0c3b2a;
+}

@@ -1,6 +1,6 @@
 import type {NextConfig} from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
-import {assertConfigReadyForProduction} from '@repo/ui/guard';
+import {assertConfigReadyForProduction} from './ui/guard';
 import {clientNamespaceIssues} from './lib/client-namespace-check';
 import {extraConfigIssues} from './lib/config-checks';
 import {restaurantConfig} from './lib/restaurant-config';

@@ -1,7 +1,7 @@
 'use client';
 
 import {useLocale, useTranslations} from 'next-intl';
-import {getNavSections, isRouteHref, type NavItem} from '@repo/ui';
+import {getNavSections, isRouteHref, type NavItem} from '@/ui';
 import {restaurantConfig} from '@/lib/restaurant-config';
 import {isSectionLive} from '@/lib/sections';
 

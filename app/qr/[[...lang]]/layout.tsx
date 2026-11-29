@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import {hankenGrotesk} from '@/lib/fonts';
-import {SiteAnalytics} from '@repo/ui/client';
+import {SiteAnalytics} from '@/ui/client';
 import {DEFAULT_QR_LANG, isQrLang} from '@/lib/qr-lang';
 import '../qr.css';
 

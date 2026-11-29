@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container, Heading, Section} from '@repo/ui';
+import {Container, Heading, Section} from '@/ui';
 
 /**
  * Sezione "Cocktail": ritratti del barman a sinistra, drink a destra.

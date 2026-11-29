@@ -7,7 +7,7 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent
 } from 'react';
-import {trackEvent} from '@repo/ui/client';
+import {trackEvent} from '@/ui/client';
 import {PRIVACY_POLICY_EXISTS} from '@/lib/legal-pages';
 
 /*

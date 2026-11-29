@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import Image from 'next/image';
 import {getTranslations} from 'next-intl/server';
-import {getNavSections, isRouteHref} from '@repo/ui';
+import {getNavSections, isRouteHref} from '@/ui';
 import {Link} from '@/i18n/navigation';
 import {
   EVENING_BOOKING_DEADLINE,

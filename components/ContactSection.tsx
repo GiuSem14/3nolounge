@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container, Heading, PhoneLink, type ReservationLocation, Section} from '@repo/ui';
+import {Container, Heading, PhoneLink, type ReservationLocation, Section} from '@/ui';
 
 /*
  * Sezione "Contatti" di 3No. Componente SERVER, presentazionale.

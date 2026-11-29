@@ -20,6 +20,14 @@
  * token importati qui sopra ci sarebbero, ma nessuna regola li userebbe.
  */
 @source '../../components/reservation';
+/*
+ * I componenti di base in ui/ invece la /qr non li usa. Nel monorepo stavano
+ * fuori dalla cartella dell'app e Tailwind non li vedeva da sé; ora che sono
+ * dentro il progetto li troverebbe con la scansione automatica e metterebbe
+ * nel foglio della /qr le classi di header, hero e caroselli del sito — circa
+ * 20 KB in più su una pagina che si apre dal telefono, al tavolo.
+ */
+@source not '../../ui';
 
 /*
  * Stile STANDALONE della /qr — indipendente dai token del sito (globals.css) e

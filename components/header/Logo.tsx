@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import {useTranslations} from 'next-intl';
-import {cn} from '@repo/ui';
+import {cn} from '@/ui';
 import {Link} from '@/i18n/navigation';
 import {useHomeHref} from '@/lib/home-href';
 

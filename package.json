@@ -1,28 +1,40 @@
 {
-  "name": "3no",
+  "name": "3nolounge",
   "version": "0.0.0",
   "private": true,
+  "description": "Sito di 3No — ristorante di pesce a Donnalucata (RG), dentro lo Zafran Boutique Hotel",
   "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev --turbopack --port 3001",
     "build": "next build",
     "start": "next start --port 3001",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-theme-tokens.mjs && node scripts/check-client-namespaces.mjs",
     "typecheck": "tsc --noEmit",
-    "clean": "rimraf .next .turbo"
+    "check-config": "node scripts/check-config.mjs",
+    "check-tokens": "node scripts/check-theme-tokens.mjs",
+    "check-namespaces": "node scripts/check-client-namespaces.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "icons": "node scripts/generate-icons-3no.mjs",
+    "og": "node scripts/generate-og-image-3no.mjs",
+    "clean": "rimraf .next",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,css,md}\""
   },
   "dependencies": {
-    "@repo/ui": "workspace:*",
     "@vercel/analytics": "^2.0.1",
+    "clsx": "^2.1.1",
     "next": "^15.5.4",
     "next-intl": "^4.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.2"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
-    "@repo/config-tailwind": "workspace:*",
-    "@repo/config-ts": "workspace:*",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
@@ -30,8 +42,20 @@
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.5.4",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "jiti": "^2.4.2",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.11",
     "rimraf": "^6.0.1",
+    "sharp": "^0.33.5",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.7.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@tailwindcss/oxide",
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
   }
 }

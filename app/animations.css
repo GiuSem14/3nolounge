@@ -1,0 +1,87 @@
+/*
+ * Animazioni (solo CSS) del sito. Fino al 29/11/2026 era
+ * `@repo/config-tailwind/animations.css` del monorepo ristoranti-treno,
+ * condiviso con Al Fogher: ora è solo di 3No.
+ *
+ * Importato da app/globals.css DOPO tailwind-shared.css. Contiene SOLO i
+ * keyframes e le classi orchestrate PRIVE DI COLORE: così questo CSS condiviso
+ * non referenzia alcuna variabile di tema (che non esisterebbe in tutte le app).
+ * Le regole che dipendono dai colori del tema (overlay Hero, underline nav)
+ * restano nei componenti come utility Tailwind, compilate per-app.
+ *
+ * Le classi sono definite con `@utility` (Tailwind v4) così da poter applicare
+ * il variant nativo `motion-safe:` nei componenti: l'animazione parte solo con
+ * `prefers-reduced-motion: no-preference`, senza bisogno di un blocco @media.
+ *
+ * Fill-mode `both`: lo stato iniziale (opacity 0) è già applicato prima del
+ * delay, evitando flash. Easing morbidi, nessun bouncing.
+ */
+
+@keyframes rt-fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rt-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rt-scale-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Header: comparsa iniziale dall'alto. */
+@utility rt-header-enter {
+  animation: rt-fade-in-down 600ms ease-out 100ms both;
+}
+
+/* Hero: sequenza orchestrata di entrate. */
+@utility rt-hero-lockup {
+  animation: rt-fade-up 1200ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+@utility rt-hero-rule {
+  transform-origin: center;
+  animation: rt-scale-x 800ms ease-out 1200ms both;
+}
+
+@utility rt-hero-location {
+  animation: rt-fade-in 600ms ease-out 1600ms both;
+}
+
+@utility rt-hero-tagline {
+  animation: rt-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) 1900ms both;
+}
+
+@utility rt-hero-ctas {
+  animation: rt-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
+}

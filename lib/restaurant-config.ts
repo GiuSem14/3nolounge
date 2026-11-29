@@ -1,4 +1,4 @@
-import type {RestaurantConfig, WeeklyHours} from '@repo/ui';
+import type {RestaurantConfig, WeeklyHours} from '@/ui';
 
 /*
  * Contratto dati per-ristorante di 3No (Donnalucata), e IN USO DA TUTTO IL

@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container} from '@repo/ui';
+import {Container} from '@/ui';
 
 /*
  * Footer di 3No. Componente SERVER, presentazionale.

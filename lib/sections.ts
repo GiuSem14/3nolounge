@@ -1,4 +1,4 @@
-import {type RestaurantSectionId} from '@repo/ui';
+import {type RestaurantSectionId} from '@/ui';
 import {restaurantConfig} from './restaurant-config';
 
 /*

@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {Container, Heading, Section} from '@repo/ui';
+import {Container, Heading, Section} from '@/ui';
 
 /**
  * Impaginazione delle pagine legali di 3No (informativa privacy, cookie policy).

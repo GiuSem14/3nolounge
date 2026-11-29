@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import {useLocale, useTranslations} from 'next-intl';
-import {Header as SharedHeader} from '@repo/ui/client';
+import {Header as SharedHeader} from '@/ui/client';
 import {Link} from '@/i18n/navigation';
 import {useIsHome} from '@/lib/home-href';
 import {restaurantConfig} from '@/lib/restaurant-config';

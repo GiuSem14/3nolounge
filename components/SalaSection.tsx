@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import Image from 'next/image';
-import {Container, Heading, Section} from '@repo/ui';
+import {Container, Heading, Section} from '@/ui';
 
 /**
  * Sezione "La sala": la stessa sala di giorno e di sera, affiancate.

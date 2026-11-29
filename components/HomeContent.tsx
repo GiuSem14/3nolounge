@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import {useFormatter, useLocale, useTranslations} from 'next-intl';
-import {type CarouselImageRef, SplitSection, type SplitSectionImage} from '@repo/ui';
-import {buildDirectionsUrl} from '@repo/ui';
-import {AnimateOnScroll, ImageCarousel} from '@repo/ui/client';
+import {type CarouselImageRef, SplitSection, type SplitSectionImage} from '@/ui';
+import {buildDirectionsUrl} from '@/ui';
+import {AnimateOnScroll, ImageCarousel} from '@/ui/client';
 import {EVENING_BOOKING_DEADLINE, restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {COCKTAILS} from '@/lib/cocktail-menu';

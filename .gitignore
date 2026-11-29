@@ -1,0 +1,55 @@
+# Dipendenze
+node_modules/
+
+# Build di Next.js
+.next/
+out/
+
+# Variabili d'ambiente (mai committare segreti)
+.env
+.env.*
+!.env.example
+
+# Deploy Vercel
+.vercel/
+
+# Log
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# File di sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+*.swp
+
+# Immagini raster non ottimizzate — i master stanno su Google Drive,
+# nel repo solo versioni ottimizzate (WebP). Forzare con `git add -f` se serve un caso singolo.
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.heic
+*.raw
+
+# Cartelle dei master locali: input della pipeline immagini (`pnpm images:optimize`).
+# Qui Sem scarica i file dal Drive; nel repo va solo l'output ottimizzato in public/.
+images-src/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Anteprime di valutazione generate a mano (composizioni OG, confronti icone).
+# Materiale usa-e-getta per decidere, non asset del sito: quelli vivono in
+# public/. La barra iniziale limita la regola alla root del repo.
+/tmp/
+
+# Materiale di lavoro di una singola modifica, non del progetto: il messaggio di
+# commit preparato a parte (`git commit -F commitfile.txt`) e i diff esportati
+# per farli rileggere. Vivono quanto la modifica che descrivono.
+commitfile.txt
+*.diff

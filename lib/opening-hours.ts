@@ -1,5 +1,5 @@
-import {formatWeekHours} from '@repo/ui';
-import type {RestaurantConfig} from '@repo/ui';
+import {formatWeekHours} from '@/ui';
+import type {RestaurantConfig} from '@/ui';
 
 /**
  * Orari della settimana, riassunti quando si possono riassumere.
