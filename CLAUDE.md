@@ -55,28 +55,36 @@ stati separati: ognuno ha il suo repo e **non condividono più niente**.
   glieli passa `ReservationModalI18n`, sulla `/qr` la pagina server con `getTranslations`,
   quindi i testi restano una copia sola in `messages/*.json`. Il bottone resta un `tel:` con
   `data-reserve`: con JavaScript apre il modulo, senza JavaScript chiama.
-- **Orari da novembre 2026** (Damiano): pranzo venerdì, sabato e domenica 10:00–17:30, da
-  lunedì a giovedì chiuso; **la sera solo su prenotazione**, negli stessi tre giorni, da
-  prenotare entro le 17:30 dello stesso giorno (`EVENING_BOOKING_DEADLINE`), con la cucina
-  che chiude alle 22:30. `hours` del config contiene SOLO il pranzo, perché è la fonte del
-  JSON-LD e deve combaciare con la scheda Google, dove la sera non è fra gli orari. La sera
-  sta in `eveningByReservation` (stesso file), che leggono solo il modulo di prenotazione e
-  la nota della scheda QUANDO. Il modulo applica la scadenza (`sameDayCutoff`, ora di
-  Europe/Rome): per oggi non propone gli orari già passati né, dopo le 17:30, quelli della
-  sera; per una data passata nessuno.
+- **Orari** (Damiano): pranzo venerdì, sabato e domenica 10:00–17:30, da lunedì a giovedì
+  chiuso; **la sera solo su prenotazione**, negli stessi tre giorni, dalle 19:30
+  (`EVENING_OPENS`) con la cucina che chiude alle 22:00 (`EVENING_KITCHEN_CLOSES`, dal 4
+  dicembre 2026), da prenotare entro le 17:30 dello stesso giorno
+  (`EVENING_BOOKING_DEADLINE`). `hours` del config contiene SOLO il pranzo, perché è la
+  fonte del JSON-LD e deve combaciare con la scheda Google, dove la sera non è fra gli
+  orari. La sera sta in `eveningByReservation` (stesso file), che leggono solo il modulo di
+  prenotazione e la nota della scheda QUANDO. Il modulo applica la scadenza
+  (`sameDayCutoff`, ora di Europe/Rome): per oggi non propone gli orari già passati né, dopo
+  le 17:30, quelli della sera; per una data passata nessuno.
+- **Festivi e giorni speciali**: «venerdì, sabato, domenica e tutti i festivi». I giorni
+  fuori dalla settimana tipo stanno in `specialDays` (`lib/restaurant-config.ts`): 8
+  dicembre e 6 gennaio come un giorno del fine settimana, 31 dicembre solo la sera (cena di
+  Capodanno). Li legge solo il modulo (`bookingByDate`, da `buildBookingByDate`), dove
+  vincono sul giorno della settimana; sulla scheda Google vanno messi come orari speciali.
 - **`/#prenota` apre il modulo** anche arrivando da fuori (bio Instagram, WhatsApp):
   `ReservationModal` legge l'ancora al caricamento e su `hashchange`, poi la toglie dall'URL
   con `replaceState`.
 - **Gli orari del modulo sono derivati da `hours` + `eveningByReservation`**, non scritti a
-  mano: `lib/booking-slots.ts`. Tre valori ⚠️ **da confermare con Damiano**: il passo di 30
-  minuti, l'ultima prenotazione 60 minuti prima della chiusura (la sera la chiusura è la
-  cucina, 22:30: con 30 minuti l'ultimo tavolo sarebbe alle 22:00), e l'inizio della sera —
-  17:30 è il vecchio turno serale, perché Damiano non ha detto a che ora si apre. Con gli
-  orari di oggi: 23 orari nei giorni di apertura, 10:00–16:30 e 17:30–21:30.
+  mano: `lib/booking-slots.ts`. Due valori ⚠️ **da confermare con Damiano**: il passo di 30
+  minuti e l'ultima prenotazione 60 minuti prima della chiusura (la sera la chiusura è la
+  cucina, 22:00). Con gli orari di oggi: 18 orari nei giorni di apertura, 10:00–16:30 e
+  19:30–21:00.
 - `/anteprima` risponde 404 in produzione (`notFound()` quando
   `VERCEL_ENV === 'production'`) e funziona nei deploy di anteprima.
 - Le carte — cibo (`lib/food-menu.ts`), cocktail (`lib/cocktail-menu.ts`), vini
-  (`lib/wine-list.ts`) — sono moduli di dati senza import.
+  (`lib/wine-list.ts`) — sono moduli di dati senza import. La carta cibo di oggi è quella
+  d'inverno (lavagna, dicembre 2026), senza dolci e senza allergeni; in testa c'è il
+  **menù delle feste** (Natale, pranzo del 25/12; Capodanno, cena del 31/12), ⚠️ da togliere
+  dopo il 1° gennaio 2027 insieme al 31/12 di `specialDays`.
 - **Due domande aperte al cliente sulla carta dei vini**, scritte in testa a
   `lib/wine-list.ts`: due rosati fuori sezione, e il produttore scritto «Muruassicu» e
   «Muruasiccu». Non si risolvono indovinando.

@@ -5,8 +5,10 @@ import {getNavSections, isRouteHref} from '@/ui';
 import {Link} from '@/i18n/navigation';
 import {
   EVENING_BOOKING_DEADLINE,
+  EVENING_OPENS,
   eveningByReservation,
-  restaurantConfig
+  restaurantConfig,
+  specialDays
 } from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {
@@ -15,7 +17,7 @@ import {
   PRIVACY_POLICY_EXISTS,
   PRIVACY_POLICY_PATH
 } from '@/lib/legal-pages';
-import {buildOpeningByWeekday, buildSlotsByWeekday} from '@/lib/booking-slots';
+import {buildBookingByDate, buildOpeningByWeekday, buildSlotsByWeekday} from '@/lib/booking-slots';
 import {summarizeOpeningHours} from '@/lib/opening-hours';
 import {isSectionLive} from '@/lib/sections';
 import {FOOTER_LINK_CLASS, SiteFooter} from '@/components/SiteFooter';
@@ -226,12 +228,22 @@ export async function SiteChrome({locale, children}: {locale: string; children: 
         openingByWeekday={buildOpeningByWeekday(
           restaurantConfig.hours,
           eveningByReservation,
-          tReservation('form.eveningByReservation', {deadline: EVENING_BOOKING_DEADLINE})
+          tReservation('form.eveningByReservation', {
+            deadline: EVENING_BOOKING_DEADLINE,
+            from: EVENING_OPENS
+          })
         )}
         sameDayCutoff={{
           deadline: EVENING_BOOKING_DEADLINE,
           slotsByWeekday: buildSlotsByWeekday(eveningByReservation)
         }}
+        bookingByDate={buildBookingByDate(
+          specialDays,
+          tReservation('form.eveningByReservation', {
+            deadline: EVENING_BOOKING_DEADLINE,
+            from: EVENING_OPENS
+          })
+        )}
       />
     </ConsentProvider>
   );

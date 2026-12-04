@@ -1,13 +1,15 @@
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
-import {buildOpeningByWeekday, buildSlotsByWeekday} from '@/lib/booking-slots';
+import {buildBookingByDate, buildOpeningByWeekday, buildSlotsByWeekday} from '@/lib/booking-slots';
 import {FOOD_COURSES} from '@/lib/food-menu';
 import {PRIVACY_POLICY_PATH} from '@/lib/legal-pages';
 import {
   EVENING_BOOKING_DEADLINE,
+  EVENING_OPENS,
   eveningByReservation,
-  restaurantConfig
+  restaurantConfig,
+  specialDays
 } from '@/lib/restaurant-config';
 import {DEFAULT_QR_LANG, isQrLang, QR_LANGS, QR_UI, type QrLang} from '@/lib/qr-lang';
 import {qrLinks} from '@/lib/qr-links';
@@ -370,12 +372,22 @@ export default async function QrPage({params}: QrPageProps) {
         openingByWeekday={buildOpeningByWeekday(
           restaurantConfig.hours,
           eveningByReservation,
-          tReservation('form.eveningByReservation', {deadline: EVENING_BOOKING_DEADLINE})
+          tReservation('form.eveningByReservation', {
+            deadline: EVENING_BOOKING_DEADLINE,
+            from: EVENING_OPENS
+          })
         )}
         sameDayCutoff={{
           deadline: EVENING_BOOKING_DEADLINE,
           slotsByWeekday: buildSlotsByWeekday(eveningByReservation)
         }}
+        bookingByDate={buildBookingByDate(
+          specialDays,
+          tReservation('form.eveningByReservation', {
+            deadline: EVENING_BOOKING_DEADLINE,
+            from: EVENING_OPENS
+          })
+        )}
         whatsappNumber={restaurantConfig.reservation.location.whatsappPhone}
         callHref={`tel:${reservationPhone.e164}`}
         callDisplay={reservationPhone.display}

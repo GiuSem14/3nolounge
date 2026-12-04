@@ -52,96 +52,77 @@ export interface FoodCourse {
 }
 
 /**
- * ✓ PREZZI CONFERMATI DAL CLIENTE IL 15/09/2026.
+ * ✓ PREZZI CONFERMATI DAL CLIENTE.
  *
- * Venivano dalla carta FOTOGRAFATA IL 27/08/2026, e il cliente aveva detto che
- * alcuni sarebbero cambiati senza mai rimandarli: finché non lo ha fatto, il
- * flag è rimasto `false` e ha bloccato il build di produzione.
+ * Carta d'inverno (dicembre 2026): prezzi letti dalla lavagna fotografata il
+ * 2/12/2026; Damiano ha confermato i menù il 3/12/2026. Menù delle feste: dal
+ * file del cliente (70 € e 100 € a persona).
  *
- * Ora la lista è arrivata, e conferma che la foto era buona su DODICI voci su
- * quindici. Le tre che non lo erano, corrette qui:
- *   paccheri-stracciatella       25 → 22
- *   tiramisu                     10 →  8
- *   gelato-vaniglia-porto        12 → 10
- * Le altre dodici combaciano alla cifra, riverificate una per una.
- *
- * ⚠️ LA CONFERMA VALE SOLO PER I PREZZI. Gli ALLERGENI restano quelli della
- * lista dell'11/09 e NON si toccano: la carta fotografata ne porta di vecchi e
- * sbagliati, e il cliente lo ha ribadito passando questi prezzi. Vedi il blocco
- * ALLERGENI in fondo al file.
+ * La carta precedente (estate–autunno 2026) aveva i prezzi confermati il
+ * 15/09/2026 e gli allergeni della lista dell'11/09: la storia sta nel git.
  *
  * Resta della famiglia di `WINE_LIST_VERIFIED` e `PRIVACY_POLICY_EXISTS`: se
- * un domani la carta cambia, questo torna `false` e il blocco si riarma da sé
- * (lib/config-checks.ts + next.config.ts).
+ * un domani la carta cambia senza conferma, questo torna `false` e il blocco
+ * si riarma da sé (lib/config-checks.ts + next.config.ts).
  */
 export const FOOD_MENU_PRICES_VERIFIED: boolean = true;
 
 export const FOOD_COURSES: readonly FoodCourse[] = [
+  /*
+   * MENÙ DELLE FESTE (file "Menù delle Feste" del cliente; Damiano, 4/12/2026):
+   * Natale è il pranzo del 25 dicembre, 70 € a persona; Capodanno è la cena
+   * del 31 dicembre, 100 € a persona, bevande escluse. Ogni voce è un menù
+   * intero: le portate stanno nel nome (i18n), il prezzo è a persona.
+   * ⚠️ DA TOGLIERE DOPO IL 1° GENNAIO 2027, insieme ai testi
+   * `MenuFood.courses.feste` e al 31/12 di `specialDays`
+   * (lib/restaurant-config.ts): niente lo spegne da solo.
+   */
+  {
+    id: 'feste',
+    dishes: [
+      {id: 'natale', price: 70},
+      {id: 'capodanno', price: 100}
+    ]
+  },
+  /*
+   * CARTA D'INVERNO, dalla lavagna fotografata il 2/12/2026 (Damiano: «il menù
+   * della lavagna sostituisce l'attuale», dolci compresi, che quindi non ci
+   * sono più). Il Pesce del giorno NON va sul sito: lo scrivono sulla lavagna
+   * fuori dal locale.
+   * Nessun codice allergene: la lavagna non ne porta e il cliente non ne ha
+   * dati. Assenza = non detto, non "nessun allergene" (vedi in fondo).
+   */
   {
     id: 'antipasti',
     dishes: [
-      {id: 'parmigiana', price: 12, allergens: [7, 17]},
-      {id: 'cocktail-gamberi', price: 20, allergens: [2, 3, 10, 15, 16, 17]},
-      {id: 'carpaccio-salmone', price: 22, allergens: [4, 7, 12]},
-      /*
-       * ⚠️ IL 7 (latte) È AGGIUNTO SU CONFERMA ESPLICITA DEL CLIENTE
-       * dell'11/09/2026: la ricotta salata c'è, e sulla carta stampata il
-       * codice era saltato per errore. Non è una nostra deduzione dal nome del
-       * piatto — è la risposta di chi lo prepara a una domanda che gli abbiamo
-       * fatto.
-       */
-      {id: 'alici-marinate', price: 18, allergens: [4, 7, 15]},
-      {id: 'insalata-filetto', price: 22, allergens: [9, 15, 17]}
+      {id: 'tartare-vitello', price: 20},
+      {id: 'polpetta-tradizione', price: 18},
+      {id: 'insalata-gamberi-carciofi', price: 18}
     ]
   },
   {
     id: 'primi',
     dishes: [
-      /*
-       * ⚠️ Sulla carta stampata questo piatto aveva (14, 17, 4). La lista
-       * confermata l'11/09 dice (1, 2, 7, 10, 17): tre codici diversi su
-       * cinque, e il 4 (pesce) sparito da un piatto con la tartare di gambero
-       * — che è crostaceo, il 2. La stampa aveva errori, segnalati ad agosto.
-       * Vale la lista nuova, ed è il caso che spiega perché.
-       */
-      {id: 'paccheri-stracciatella', price: 22, allergens: [1, 2, 7, 10, 17]},
-      {id: 'tonnarelli-zafferano', price: 22, allergens: [1, 12, 14, 16]},
-      {id: 'pasta-ncasciata', price: 20, allergens: [1, 7, 9, 12, 17]}
+      {id: 'spaghetto-bottarga', price: 22},
+      {id: 'paccheri-seppie-burrata', price: 20},
+      {id: 'pasta-ncasciata', price: 18}
     ]
   },
   {
     id: 'secondi',
     dishes: [
-      {id: 'ventresca-tonno', price: 25, allergens: [4, 8, 17]},
-      {id: 'spada-mediterranea', price: 25, allergens: [4, 16, 17]},
-      {id: 'trasparenza-siciliana', price: 25, allergens: [4, 9]},
-      {id: 'filetto-manzo', price: 28, allergens: [7, 10, 12, 15]}
-    ]
-  },
-  {
-    id: 'dessert',
-    dishes: [
-      {id: 'tiramisu', price: 8, allergens: [1, 3, 7]},
-      {id: 'gelato-vaniglia-porto', price: 10, allergens: [3, 7, 12]},
-      // Senza codici: è l'unica voce della carta che non ne ha. Il cliente non
-      // ne ha indicati, e "frutta tagliata" non autorizza a dedurne zero.
-      {id: 'tagliata-frutta', price: 8}
+      {id: 'maialino-brace', price: 25},
+      {id: 'coscia-pollo', price: 20},
+      {id: 'hamburger', price: 15}
     ]
   }
 ];
 
 /*
- * ⚠️ ALLERGENI — LA LISTA CONFERMATA SOSTITUISCE QUELLA STAMPATA.
- *
- * I codici qui sopra vengono dalla lista che il cliente ha confermato
- * l'11/09/2026, NON dalla carta stampata: su diversi piatti le due non
- * coincidono, e la stampa aveva errori che gli avevamo segnalato ad agosto.
- * Due casi per capire la portata della differenza:
- *  - PACCHERI: stampa (14, 17, 4) → lista nuova (1, 2, 7, 10, 17);
- *  - COCKTAIL DI GAMBERI: quattro codici sulla stampa → SEI nella lista nuova
- *    (2, 3, 10, 15, 16, 17).
- * Se un giorno qualcuno riconfronta il sito con la carta appesa in sala e le
- * trova diverse, la risposta è questa: la carta è vecchia, non il sito.
+ * ⚠️ ALLERGENI. La carta d'inverno non ne porta: nessun piatto qui sopra ha
+ * codici, e sul sito vale la nota `MenuFood.notes.allergens` («chiedete al
+ * personale di sala»). La carta precedente aveva i codici della lista
+ * confermata l'11/09/2026 (nel git).
  *
  * ⛔ NON SI AGGIUNGONO, NON SI CORREGGONO, NON SI DEDUCONO — stessa regola dei
  * cocktail, e vale anche qui dove i nomi dei piatti sembrano dire tutto.
@@ -150,12 +131,10 @@ export const FOOD_COURSES: readonly FoodCourse[] = [
  *
  * ⛔ E NON VANNO A SCHERMO, come per i cocktail. La scala del locale è più
  * lunga di quella di legge — l'allegato II del Reg. UE 1169/2011 arriva a 14 e
- * qui si vedono 15, 16 e 17 — quindi senza la mappa numero → allergene
- * confermata dal cliente quei numeri non direbbero niente a nessuno, e i primi
- * quattordici non si possono dare per scontati. Il ragionamento per esteso sta
- * in cima a cocktail-menu.ts, che è dove è nato: non si ripete qui per non
- * averne due versioni che possono divergere.
+ * il locale usa anche 15, 16 e 17 — quindi senza la mappa numero → allergene
+ * confermata dal cliente quei numeri non direbbero niente a nessuno. Il
+ * ragionamento per esteso sta in cima a cocktail-menu.ts.
  *
- * Perciò il join in HomeContent mappa solo id, nome e prezzo: i codici restano
- * in questo file per COSTRUZIONE, non per dimenticanza.
+ * Perciò il join in HomeContent mappa solo id, nome e prezzo: i codici, quando
+ * ci sono, restano in questo file per COSTRUZIONE, non per dimenticanza.
  */

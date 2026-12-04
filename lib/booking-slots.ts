@@ -30,7 +30,7 @@ import type {DayOfWeek, WeeklyHours} from '@/ui';
  *
  * Il ramo `closes <= opens` (turno oltre la mezzanotte) è nato per 3No, che
  * fino a novembre 2026 faceva 17:30–01:00. Con gli orari di oggi (pranzo fino
- * alle 17:30, cucina della sera fino alle 22:30) nessuna fascia lo usa più:
+ * alle 17:30, cucina della sera fino alle 22:00) nessuna fascia lo usa più:
  * resta perché il giorno che un turno torna a scavalcare la mezzanotte, senza
  * di lui quel giorno risulterebbe chiuso.
  *
@@ -44,7 +44,7 @@ import type {DayOfWeek, WeeklyHours} from '@/ui';
  * Passo fra un orario e il successivo, in minuti.
  *
  * ⚠️ VALORE DA CONFERMARE CON DAMIANO. 30 minuti, con il margine qui sotto,
- * danno 14 orari a pranzo (10:00–16:30) e 9 la sera (17:30–21:30): 23 in un
+ * danno 14 orari a pranzo (10:00–16:30) e 4 la sera (19:30–21:00): 18 in un
  * giorno di apertura. A 15 minuti diventerebbero 45. E questa non è una prenotazione
  * garantita ma una richiesta che viene confermata su WhatsApp: la differenza
  * fra le 20:30 e le 20:45 si sistema lì, parlandosi.
@@ -57,12 +57,12 @@ export const SLOT_STEP_MINUTES = 30;
  * ⚠️ VALORE PROVVISORIO, DA CONFERMARE CON DAMIANO: non gliel'abbiamo ancora
  * chiesto. 60 minuti è una convenzione nostra, non un dato del locale. Con
  * gli orari di oggi l'ultimo orario proposto è 16:30 a pranzo (chiusura 17:30)
- * e 21:30 la sera.
+ * e 21:00 la sera (cucina fino alle 22:00, dal 4/12/2026).
  *
  * La domanda che stava qui — la chiusura della sera è quella della cucina o
  * del locale? — ha una risposta dal 23/11/2026: `closes` della sera
- * (`eveningByReservation`) è la cucina, 22:30. Resta da sapere solo se un
- * tavolo alle 22:00, mezz'ora prima che la cucina chiuda, va bene: se sì, qui
+ * (`eveningByReservation`) è la cucina, oggi 22:00. Resta da sapere solo se un
+ * tavolo alle 21:30, mezz'ora prima che la cucina chiuda, va bene: se sì, qui
  * si scrive 30. Per il pranzo non sappiamo se 17:30 sia cucina o locale.
  * Quando la risposta arriva si cambia QUESTO numero e basta: nessun orario è
  * scritto altrove.
@@ -194,4 +194,43 @@ export function buildOpeningByWeekday(
     const reservationOnly = (byReservation[day] ?? []).length > 0 ? [byReservationLabel] : [];
     return [...open, ...reservationOnly].filter((part) => part !== '').join(' · ');
   });
+}
+
+/** Un giorno con orari diversi dalla settimana tipo (vedi `specialDays`). */
+export interface BookingDay {
+  /** Tutti gli orari prenotabili del giorno, in ordine. Vuoto = chiuso. */
+  slots: readonly string[];
+  /** Gli orari soggetti alla scadenza dello stesso giorno (la sera). */
+  lateSlots: readonly string[];
+  /** La riga sotto il campo Ora, come `buildOpeningByWeekday`. */
+  opening: string;
+}
+
+/**
+ * Orari prenotabili per DATA, per i giorni di `specialDays` in
+ * lib/restaurant-config.ts (festività e aperture fuori settimana). Nel
+ * modulo vincono sul giorno della settimana. Stesse regole di
+ * `buildSlotsByWeekday` e `buildOpeningByWeekday`, applicate a un giorno solo:
+ * un orario non può essere calcolato in due modi.
+ */
+export function buildBookingByDate(
+  specialDays: Readonly<
+    Record<string, {hours: NonNullable<WeeklyHours['friday']>; byReservation: NonNullable<WeeklyHours['friday']>}>
+  >,
+  byReservationLabel = ''
+): Readonly<Record<string, BookingDay>> {
+  return Object.fromEntries(
+    Object.entries(specialDays).map(([date, day]) => {
+      const open = day.hours.map((service) => `${service.opens}–${service.closes}`);
+      const reservationOnly = day.byReservation.length > 0 ? [byReservationLabel] : [];
+      return [
+        date,
+        {
+          slots: slotsForDay([...day.hours, ...day.byReservation]),
+          lateSlots: slotsForDay(day.byReservation),
+          opening: [...open, ...reservationOnly].filter((part) => part !== '').join(' · ')
+        }
+      ];
+    })
+  );
 }

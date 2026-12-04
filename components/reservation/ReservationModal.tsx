@@ -9,6 +9,7 @@ import {
 } from 'react';
 import {trackEvent} from '@/ui/client';
 import {PRIVACY_POLICY_EXISTS} from '@/lib/legal-pages';
+import type {BookingDay} from '@/lib/booking-slots';
 
 /*
  * Form di prenotazione, aperto da TUTTI i "Prenota"/"Prenota un tavolo".
@@ -258,6 +259,15 @@ export interface ReservationModalProps {
    */
   sameDayCutoff: {deadline: string; slotsByWeekday: readonly (readonly string[])[]};
   /**
+   * Giorni con orari diversi dalla settimana tipo (festività, aperture fuori
+   * settimana), per data 'yyyy-mm-dd': per quella data vincono su
+   * `slotsByWeekday`, `sameDayCutoff.slotsByWeekday` e `openingByWeekday`.
+   * Li calcola `buildBookingByDate` da `specialDays` (lib/restaurant-config.ts).
+   * Obbligatoria per la stessa ragione di `sameDayCutoff`: due punti di
+   * montaggio, e il compilatore li obbliga entrambi a passarla.
+   */
+  bookingByDate: Readonly<Record<string, BookingDay>>;
+  /**
    * Numero WhatsApp (con prefisso, cifre o formattato) a cui inviare la
    * prenotazione, da `reservation.location.whatsappPhone` del config.
    *
@@ -284,6 +294,7 @@ export function ReservationModal({
   slotsByWeekday,
   openingByWeekday,
   sameDayCutoff,
+  bookingByDate,
   whatsappNumber,
   callHref,
   callDisplay
@@ -495,7 +506,11 @@ export function ReservationModal({
    * `eveningByReservation`), non questo file.
    */
   const weekday = weekdayOf(date);
-  const daySlots = weekday == null ? [] : (slotsByWeekday[weekday] ?? []);
+  // Un giorno di `specialDays` (festività, aperture fuori settimana) vince sul
+  // giorno della settimana: stessi tre dati, presi per data.
+  const special = weekday == null ? undefined : bookingByDate[date];
+  const daySlots =
+    weekday == null ? [] : special != null ? special.slots : (slotsByWeekday[weekday] ?? []);
 
   /*
    * OGGI E LE DATE PASSATE. Il giorno della settimana dice quali orari
@@ -517,7 +532,13 @@ export function ReservationModal({
    * aggiorna a ogni interazione con il form.
    */
   const now = weekday == null ? null : nowInRome();
-  const lateSlots = new Set(weekday == null ? [] : (sameDayCutoff.slotsByWeekday[weekday] ?? []));
+  const lateSlots = new Set(
+    weekday == null
+      ? []
+      : special != null
+        ? special.lateSlots
+        : (sameDayCutoff.slotsByWeekday[weekday] ?? [])
+  );
   const slots =
     now == null || date > now.date
       ? daySlots
@@ -529,7 +550,8 @@ export function ReservationModal({
   const closedDay = weekday != null && daySlots.length === 0;
   const dayPassed = !closedDay && weekday != null && slots.length === 0;
   const timeUnavailable = slots.length === 0;
-  const openingRange = weekday == null ? '' : (openingByWeekday[weekday] ?? '');
+  const openingRange =
+    weekday == null ? '' : special != null ? special.opening : (openingByWeekday[weekday] ?? '');
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

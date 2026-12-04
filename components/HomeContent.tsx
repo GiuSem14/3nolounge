@@ -3,7 +3,7 @@ import {useFormatter, useLocale, useTranslations} from 'next-intl';
 import {type CarouselImageRef, SplitSection, type SplitSectionImage} from '@/ui';
 import {buildDirectionsUrl} from '@/ui';
 import {AnimateOnScroll, ImageCarousel} from '@/ui/client';
-import {EVENING_BOOKING_DEADLINE, restaurantConfig} from '@/lib/restaurant-config';
+import {EVENING_BOOKING_DEADLINE, EVENING_OPENS, restaurantConfig} from '@/lib/restaurant-config';
 import {reservationConfig} from '@/lib/reservation-config';
 import {COCKTAILS} from '@/lib/cocktail-menu';
 import {FOOD_COURSES} from '@/lib/food-menu';
@@ -202,7 +202,7 @@ export function HomeContent() {
                   label: day.label,
                   hours: day.hours ?? tContact('closed')
                 })),
-          note: tContact('hoursNote', {deadline: EVENING_BOOKING_DEADLINE})
+          note: tContact('hoursNote', {deadline: EVENING_BOOKING_DEADLINE, from: EVENING_OPENS})
         };
   // Derivato: 3No non ha ancora `geo`, quindi ricade sul link esplicito del
   // config. Quando le coordinate arriveranno, il link si aggiornerà da sé —

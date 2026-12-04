@@ -232,39 +232,35 @@
       "freezing": "Solely to guarantee the highest quality of the ingredients used, the rapid-freezing technique is applied to some preparations (Reg. CE 853/04)."
     },
     "courses": {
+      "feste": {
+        "label": "Holiday menus",
+        "dishes": {
+          "natale": "Christmas lunch, 25 December, per person — Ricotta and wild asparagus flan · Artichoke salad with bagna cauda · «Sicilia» meatball, organic tomato and basil · Pasta ’ncasciata with wild fennel · Beef braised in Perricone, cocoa, mashed potatoes and beetroot · Toasted panettone with mascarpone cream · Ricotta and Moscato mousse with eucalyptus honey brittle",
+          "capodanno": "New Year’s Eve dinner, 31 December, per person, drinks excluded — Prawn salad, wasabi roe, sea urchin sauce and foie gras · Salmon carpaccio with its tartare, trout roe, capers and olives · Panzotti filled with Mediterranean fish, bisque and sea greens · Sturgeon, lardo d’Arnad, hazelnut pumpkin cream and artichoke · Tartlet with lemon cream and red berries · Toasted panettone · Lentils and cotechino"
+        }
+      },
       "antipasti": {
         "label": "Starters",
         "dishes": {
-          "parmigiana": "Aubergine parmigiana",
-          "cocktail-gamberi": "Prawn cocktail, “1980s” style",
-          "carpaccio-salmone": "Dry-aged salmon carpaccio scented with dill, with burrata and a rice wafer",
-          "alici-marinate": "Marinated anchovies with orange and salted ricotta",
-          "insalata-filetto": "Beef fillet salad"
+          "tartare-vitello": "Veal tartare with black truffle",
+          "polpetta-tradizione": "Traditional meatball with diced tomato",
+          "insalata-gamberi-carciofi": "Prawn and artichoke salad"
         }
       },
       "primi": {
         "label": "First courses",
         "dishes": {
-          "paccheri-stracciatella": "Paccheri with tomato, stracciatella and red prawn tartare with lime",
-          "tonnarelli-zafferano": "Saffron tonnarelli with clams and a hint of lemon",
+          "spaghetto-bottarga": "Spaghetto with bottarga",
+          "paccheri-seppie-burrata": "Paccheri with cuttlefish and burrata",
           "pasta-ncasciata": "Pasta ’ncasciata"
         }
       },
       "secondi": {
         "label": "Main courses",
         "dishes": {
-          "ventresca-tonno": "Tuna belly with Sicilian salad",
-          "spada-mediterranea": "Swordfish alla Mediterranea",
-          "trasparenza-siciliana": "Trasparenza Siciliana",
-          "filetto-manzo": "Beef fillet with a creole of toasted peppercorns"
-        }
-      },
-      "dessert": {
-        "label": "Desserts",
-        "dishes": {
-          "tiramisu": "Tiramisù",
-          "gelato-vaniglia-porto": "Vanilla ice cream with port and coffee",
-          "tagliata-frutta": "Sliced fresh fruit"
+          "maialino-brace": "Suckling pig with a hint of embers, mushrooms and truffle",
+          "coscia-pollo": "Spiced chicken leg with potatoes",
+          "hamburger": "Hamburger"
         }
       }
     }
@@ -371,7 +367,7 @@
     "directions": "Get directions",
     "hoursTitle": "When",
     "everyDay": "Every day",
-    "hoursNote": "Lunch. Evenings by reservation only, booked by {deadline} the same day",
+    "hoursNote": "Lunch, public holidays included. Evenings from {from} by reservation only, booked by {deadline} the same day",
     "closed": "Closed",
     "contactTitle": "Contact",
     "call": "Call {phone}",
@@ -408,7 +404,7 @@
       "closedDay": "We are closed that day. Pick another date, or give us a call.",
       "dayPassed": "This date can no longer be booked online: evenings must be booked by {deadline} the same day. Pick another date, or give us a call.",
       "openingLine": "Hours: {range}. The last table can be booked an hour before closing.",
-      "eveningByReservation": "evenings by reservation, booked by {deadline}",
+      "eveningByReservation": "evenings from {from} by reservation, booked by {deadline}",
       "phone": "Phone",
       "notes": "Notes (optional)",
       "notesPlaceholder": "Allergies, high chair, occasion…",

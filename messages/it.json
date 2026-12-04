@@ -232,39 +232,35 @@
       "freezing": "Al solo fine di garantire la massima qualità delle materie prime impiegate, per alcune preparazioni viene utilizzata la tecnica del congelamento rapido (Reg. CE 853/04)."
     },
     "courses": {
+      "feste": {
+        "label": "Menù delle feste",
+        "dishes": {
+          "natale": "Pranzo di Natale, 25 dicembre, a persona — Flan di ricotta e asparagi selvatici · Insalata di carciofi e bagna cauda · Polpetta Sicilia, pomodoro bio e basilico · Pasta N’casciata al finocchietto · Reale di manzo al perricone, cacao, purè di patate e barbabietole · Panettone tostato e crema al mascarpone · Mousse di ricotta al moscato e croccante al miele d’eucalipto",
+          "capodanno": "Cena di Capodanno, 31 dicembre, a persona, bevande escluse — Insalata di gamberi, uova al wasabi, salsa di riccio e foie gras · Carpaccio di salmone con la sua tartare, uova di trota, capperi e olive · Panzotti ripieni di pesce mediterraneo, bisque e alghe di mare · Lingotto di storione, lardo d’Arnad, crema di zucca nocciolata e carciofo · Tartelletta, crema di limone, frutti rossi · Panettone tostato · Lenticchie e cotechino"
+        }
+      },
       "antipasti": {
         "label": "Antipasti",
         "dishes": {
-          "parmigiana": "Parmigiana",
-          "cocktail-gamberi": "Cocktail di gamberi “Anni 80”",
-          "carpaccio-salmone": "Carpaccio di salmone A.Q al profumo di aneto con burrata e cialda di riso",
-          "alici-marinate": "Alici marinate con arancia e ricotta salata",
-          "insalata-filetto": "Insalata di filetto"
+          "tartare-vitello": "Tartare di vitello con tartufo nero",
+          "polpetta-tradizione": "Polpetta della tradizione con dadolata di pomodoro",
+          "insalata-gamberi-carciofi": "Insalata di gamberi e carciofi"
         }
       },
       "primi": {
         "label": "Primi piatti",
         "dishes": {
-          "paccheri-stracciatella": "Paccheri al pomodoro con stracciatella e tartare di gambero rosso al lime",
-          "tonnarelli-zafferano": "Tonnarelli allo zafferano con vongole e profumo di limone",
+          "spaghetto-bottarga": "Spaghetto con bottarga",
+          "paccheri-seppie-burrata": "Paccheri con seppie e burrata",
           "pasta-ncasciata": "Pasta N’casciata"
         }
       },
       "secondi": {
         "label": "Secondi piatti",
         "dishes": {
-          "ventresca-tonno": "Ventresca di tonno con insalata siciliana",
-          "spada-mediterranea": "Spada alla Mediterranea",
-          "trasparenza-siciliana": "Trasparenza Siciliana",
-          "filetto-manzo": "Filetto di manzo con creola di pepi tostati"
-        }
-      },
-      "dessert": {
-        "label": "Dessert",
-        "dishes": {
-          "tiramisu": "Tiramisù",
-          "gelato-vaniglia-porto": "Gelato vaniglia al porto e caffè",
-          "tagliata-frutta": "Tagliata di frutta"
+          "maialino-brace": "Maialino al sentore di brace, con funghi e tartufo",
+          "coscia-pollo": "Coscia di pollo speziata con patate",
+          "hamburger": "Hamburger"
         }
       }
     }
@@ -371,7 +367,7 @@
     "directions": "Come arrivare",
     "hoursTitle": "Quando",
     "everyDay": "Tutti i giorni",
-    "hoursNote": "A pranzo. La sera solo su prenotazione, entro le {deadline} dello stesso giorno",
+    "hoursNote": "A pranzo, anche nei giorni festivi. La sera dalle {from}, solo su prenotazione, entro le {deadline} dello stesso giorno",
     "closed": "Chiuso",
     "contactTitle": "Come",
     "call": "Chiama {phone}",
@@ -408,7 +404,7 @@
       "closedDay": "Quel giorno siamo chiusi. Scegli un’altra data, oppure chiamaci.",
       "dayPassed": "Per questa data non si prenota più online: la sera si prenota entro le {deadline} dello stesso giorno. Scegli un’altra data, oppure chiamaci.",
       "openingLine": "Orari: {range}. L’ultimo tavolo si prenota un’ora prima della chiusura.",
-      "eveningByReservation": "la sera su prenotazione, entro le {deadline}",
+      "eveningByReservation": "la sera dalle {from} su prenotazione, entro le {deadline}",
       "phone": "Telefono",
       "notes": "Note (facoltativo)",
       "notesPlaceholder": "Allergie, seggiolone, occasione…",

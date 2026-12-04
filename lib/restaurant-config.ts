@@ -678,21 +678,21 @@ export const restaurantConfig: RestaurantConfig = {
  * `packages/ui` e serve Al Fogher in produzione, e questa è una cosa solo di
  * 3No.
  *
- * `closes` è la CHIUSURA DELLA CUCINA, 22:30: «una volta che siamo aperti, se
- * abbiamo prenotazioni, la cucina chiude alle 22:30» (Damiano, 23/11/2026).
- * È il dato che conta per il modulo, che da lì toglie il margine
- * `LAST_SEATING_OFFSET_MINUTES`. A che ora chiuda il locale non lo sappiamo e
- * non serve: non compare da nessuna parte.
- *
- * ⚠️ `opens` 17:30 È DA CONFERMARE CON DAMIANO: a che ora si apre la sera non
- * l'ha detto. 17:30 è l'inizio del turno serale che il locale faceva prima,
- * l'ultimo dato vero che abbiamo. Quando arriva la risposta si cambia QUI e
- * basta.
+ * `opens` e `closes` dal 4 dicembre 2026 (Damiano): la sera si apre alle
+ * 19:30 (`EVENING_OPENS`) e la cucina chiude alle 22:00
+ * (`EVENING_KITCHEN_CLOSES`). Prima la cucina chiudeva alle 22:30 e l'apertura
+ * della sera non era stata detta (si usava 17:30, il vecchio turno serale).
+ * `closes` è la CUCINA: è il dato che conta per il modulo, che da lì toglie il
+ * margine `LAST_SEATING_OFFSET_MINUTES` — ultimo tavolo alle 21:00. A che ora
+ * chiuda il locale non lo sappiamo e non serve: non compare da nessuna parte.
  */
+export const EVENING_OPENS = '19:30';
+export const EVENING_KITCHEN_CLOSES = '22:00';
+
 export const eveningByReservation: WeeklyHours = {
-  friday: [{service: 'dinner', opens: '17:30', closes: '22:30'}],
-  saturday: [{service: 'dinner', opens: '17:30', closes: '22:30'}],
-  sunday: [{service: 'dinner', opens: '17:30', closes: '22:30'}]
+  friday: [{service: 'dinner', opens: EVENING_OPENS, closes: EVENING_KITCHEN_CLOSES}],
+  saturday: [{service: 'dinner', opens: EVENING_OPENS, closes: EVENING_KITCHEN_CLOSES}],
+  sunday: [{service: 'dinner', opens: EVENING_OPENS, closes: EVENING_KITCHEN_CLOSES}]
 };
 
 /*
@@ -710,3 +710,34 @@ export const eveningByReservation: WeeklyHours = {
  * `eveningByReservation` sono esattamente quelli soggetti alla scadenza.
  */
 export const EVENING_BOOKING_DEADLINE = '17:30';
+
+
+/*
+ * GIORNI CON ORARI DIVERSI DALLA SETTIMANA TIPO, 'yyyy-mm-dd' nel fuso del
+ * locale. «Venerdì, sabato, domenica e tutti i festivi» (Damiano, 2/12/2026):
+ * un festivo che non cade nel fine settimana si apre come un giorno del fine
+ * settimana, pranzo per tutti e sera su prenotazione. Il 31 dicembre (giovedì,
+ * non festivo) si apre SOLO la sera, per il menù di Capodanno (Damiano,
+ * 4/12/2026). Il 24 dicembre è chiuso: è giovedì, e la settimana tipo lo dice
+ * già. Natale (venerdì), Santo Stefano (sabato) e Capodanno (venerdì) cadono in
+ * giorni di apertura e non serve scriverli.
+ *
+ * Li legge solo il modulo di prenotazione (`buildBookingByDate` in
+ * lib/booking-slots.ts): vince sul giorno della settimana. Il JSON-LD e la
+ * scheda QUANDO restano sulla settimana tipo; sulla scheda Google questi giorni
+ * vanno messi come orari speciali. Le date passate si possono togliere con
+ * calma: non fanno niente.
+ */
+const WEEKEND_LUNCH = restaurantConfig.hours.friday ?? [];
+const WEEKEND_EVENING = eveningByReservation.friday ?? [];
+
+export const specialDays: Readonly<
+  Record<string, {hours: NonNullable<WeeklyHours['friday']>; byReservation: NonNullable<WeeklyHours['friday']>}>
+> = {
+  // Immacolata, martedì.
+  '2026-12-08': {hours: WEEKEND_LUNCH, byReservation: WEEKEND_EVENING},
+  // 31 dicembre, giovedì: solo la cena di Capodanno.
+  '2026-12-31': {hours: [], byReservation: WEEKEND_EVENING},
+  // Epifania, mercoledì.
+  '2027-01-06': {hours: WEEKEND_LUNCH, byReservation: WEEKEND_EVENING}
+};
