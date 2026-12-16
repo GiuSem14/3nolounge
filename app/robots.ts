@@ -51,8 +51,11 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Endpoint interni di Next: non c'è niente da scansionare.
-        disallow: ['/api/', '/_next/']
+        // Solo `/api/`. `/_next/` NON va bloccato: lì stanno i CSS, i JS e le foto
+        // ottimizzate (`/_next/image`), e Google scarica quei file per vedere la
+        // pagina come la vede un cliente. Bloccati fino al 16/12/2026: Google
+        // riceveva il testo senza grafica e senza foto.
+        disallow: ['/api/']
       }
     ],
     sitemap: absoluteUrl('/sitemap.xml')

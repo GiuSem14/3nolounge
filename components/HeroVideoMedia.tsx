@@ -13,7 +13,7 @@ export interface HeroVideoMediaProps {
   poster: string;
   /** Alt del poster. */
   alt: string;
-  /** Sorgenti video in ordine di preferenza (webm prima, mp4 poi). */
+  /** Sorgenti video in ordine di preferenza: la più leggera prima. */
   sources: readonly HeroVideoSource[];
 }
 

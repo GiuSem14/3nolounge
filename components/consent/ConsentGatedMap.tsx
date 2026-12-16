@@ -54,10 +54,13 @@ export function ConsentGatedMap({embedUrl, title}: {embedUrl: string; title: str
         <circle cx="12" cy="10" r="2.5" />
       </svg>
       <p className="font-body text-foreground/80 max-w-sm text-sm leading-relaxed">{t('blocked')}</p>
+      {/* `text-foreground` e non `text-primary`: sulla fascia teal `primary` è la
+          sabbia, che sul fondo di questo riquadro (teal + `secondary/8`) misura
+          4,14:1, sotto i 4,5:1 di WCAG AA. Il bordo resta sabbia (soglia 3:1). */}
       <button
         type="button"
         onClick={() => decide('accepted')}
-        className="font-ui border-primary text-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-accent focus-visible:ring-offset-background inline-flex min-h-[48px] items-center justify-center rounded-full border px-6 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
+        className="font-ui border-primary text-foreground hover:bg-primary hover:text-primary-foreground focus-visible:ring-accent focus-visible:ring-offset-background inline-flex min-h-[48px] items-center justify-center rounded-full border px-6 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2"
       >
         {t('load')}
       </button>

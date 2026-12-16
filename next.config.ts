@@ -59,7 +59,16 @@ if (namespaceIssues.length > 0) {
 }
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true
+  reactStrictMode: true,
+  // I video dell'hero restano 30 giorni nella memoria del browser: chi torna sul
+  // sito non li riscarica. Di base i file di public/ vanno ricontrollati a ogni
+  // visita. ⚠️ Per questo un video nuovo va caricato con un NOME nuovo.
+  headers: async () => [
+    {
+      source: '/video/:path*',
+      headers: [{key: 'Cache-Control', value: 'public, max-age=2592000'}]
+    }
+  ]
 };
 
 export default withNextIntl(nextConfig);

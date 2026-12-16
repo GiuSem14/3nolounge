@@ -139,7 +139,11 @@ export function ImageCarousel({
             </svg>
           </button>
 
-          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2">
+          {/* Pallini. Il BOTTONE è 24×24px (il minimo per il dito, WCAG 2.5.8), il
+              pallino che si vede è lo span dentro, 10px. Finché bottone e
+              pallino erano la stessa cosa, l'area da toccare era 8px. `bottom-1`
+              e non `bottom-3`: il centro dei pallini resta a 16px dal bordo. */}
+          <div className="absolute inset-x-0 bottom-1 flex justify-center">
             {images.map((img, i) => (
               <button
                 key={img.src}
@@ -148,10 +152,18 @@ export function ImageCarousel({
                 aria-label={l.goToImage.replace('{n}', String(i + 1))}
                 aria-current={i === index ? 'true' : undefined}
                 className={cn(
-                  'focus-visible:ring-secondary h-2 rounded-full ring-offset-1 transition-all focus-visible:outline-none focus-visible:ring-2',
-                  i === index ? 'bg-secondary w-6' : 'w-2 bg-white/60 hover:bg-white'
+                  'group flex h-6 items-center justify-center focus-visible:outline-none',
+                  i === index ? 'w-9' : 'w-6'
                 )}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'group-focus-visible:ring-secondary h-2.5 rounded-full ring-offset-1 transition-all group-focus-visible:ring-2',
+                    i === index ? 'bg-secondary w-7' : 'w-2.5 bg-white/60 group-hover:bg-white'
+                  )}
+                />
+              </button>
             ))}
           </div>
         </>

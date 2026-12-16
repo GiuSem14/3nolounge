@@ -38,7 +38,7 @@ export function LanguageSwitcher({className}: {className?: string}) {
               className={cn(
                 'rounded-sm uppercase outline-none transition-opacity',
                 'focus-visible:ring-accent focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
-                isActive ? 'font-semibold opacity-100' : 'opacity-50 hover:opacity-80'
+                isActive ? 'font-semibold opacity-100' : 'opacity-70 hover:opacity-100'
               )}
             >
               {locale}
