@@ -352,17 +352,19 @@ export function HomeContent() {
          * questo: senza, dovrebbe scaricare per scoprirlo.
          *   AV1   2,0 MB  Chrome, Edge, Firefox, Android, iPhone recenti
          *   HEVC  2,3 MB  gli altri iPhone e Mac
-         *   H.264 5,0 MB  tutto il resto (è il file di partenza, non toccato)
+         *   H.264 3,0 MB  tutto il resto
          * Stessa risoluzione (720×1280) e stessi fotogrammi. Fino al 16/12/2026 il
          * primo era un WebM VP9 da 3,8 MB, meno fedele all'originale (SSIM 0,983
-         * contro 0,986 dell'AV1 e 0,984 dell'HEVC).
+         * contro 0,986 dell'AV1, 0,984 dell'HEVC e 0,985 dell'H.264).
+         * `public/video/hero.mp4` (5,0 MB) è il file di partenza da cui si ricavano
+         * gli altri: il sito non lo carica, ma non va cancellato.
          * ⚠️ I file stanno in cache 30 giorni (next.config.ts): se il video
          * cambia, cambia anche il NOME del file.
          */
         sources={[
           {src: '/video/hero-av1.mp4', type: 'video/mp4; codecs="av01.0.05M.08"'},
           {src: '/video/hero-hevc.mp4', type: 'video/mp4; codecs="hvc1.1.6.L93.90"'},
-          {src: '/video/hero.mp4', type: 'video/mp4'}
+          {src: '/video/hero-h264.mp4', type: 'video/mp4'}
         ]}
         wave={{colorClassName: 'text-background'}}
       />
